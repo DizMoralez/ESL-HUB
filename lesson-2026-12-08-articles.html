@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Articles: a / an / the · A1</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&amp;family=Bricolage+Grotesque:wght@600;800&amp;display=swap">
+<style>
+:root{color-scheme:light;--ink:#111;--paper:#fff;--soft:#F5F5F4;--line:#D9D9D6;--green:#0A7B34;--green-t:#E5F6EC;--red:#C4122F;--red-t:#FDE9EC;--purple:#C4122F;--purple-t:#FDE9EC;--mute:#555}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 'Atkinson Hyperlegible',system-ui,sans-serif;padding:0 14px}
+.wrap{max-width:1180px;margin:0 auto;padding:44px 0 48px}
+h1,h2,h3,p{margin:0}
+/* header card */
+.hdr{background:var(--ink);color:#fff;border-radius:18px;padding:18px 24px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.hdr h1{font-size:1.8rem;line-height:1.1;letter-spacing:-.01em}
+.hdr p{color:#cfcfcf;margin-top:6px}
+.meta{text-align:right;color:#cfcfcf;font-size:.95rem}
+.meta b{color:#fff}
+/* tabs */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 6px}
+.tab{border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:6px 15px;font:inherit;font-weight:700;cursor:pointer}
+.tab.on{background:var(--ink);color:#fff}
+.pane{display:none}.pane.on{display:block}
+/* section headings */
+h2.sec{display:flex;align-items:center;gap:10px;font-size:1.05rem;text-transform:uppercase;letter-spacing:.07em;border-bottom:3px solid var(--ink);padding-bottom:6px;margin:22px 0 10px}
+.n{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;align-items:center;justify-content:center;font-size:.9rem;letter-spacing:0;flex:none}
+.say{color:var(--mute);font-style:italic;margin:0 0 10px}
+/* two columns */
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 26px;align-items:start}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+/* formula */
+.formula{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;border:2px solid var(--ink);border-radius:14px;padding:12px;background:var(--soft);margin-bottom:8px}
+.part{flex:1 1 130px;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:8px 10px;text-align:center}
+.part b{display:block;font-size:1.25rem}
+.lab{display:inline-block;background:var(--purple-t);color:#8E0D22;border-radius:6px;padding:0 7px;font-size:.74rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-top:4px}
+.plus{align-self:center;font-weight:700;font-size:1.3rem}
+/* active -> passive */
+.swap{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin-top:10px}
+@media(max-width:640px){.swap{grid-template-columns:1fr}.swap .arr{transform:rotate(90deg);justify-self:center}}
+.card{border:2px solid var(--ink);border-radius:12px;padding:10px 12px}
+.u{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+.arr{font-size:1.6rem;font-weight:700}
+/* rule cards */
+.cheat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:560px){.cheat{grid-template-columns:minmax(0,1fr)}}
+.term{border:2px solid var(--ink);border-radius:14px;padding:10px 12px;background:#fff}
+.term h3{font-size:1.1rem;margin-bottom:6px}
+.rule{display:flex;gap:9px;align-items:flex-start;border-radius:8px;padding:5px 9px;margin:5px 0;font-size:.95rem}
+.rule i{font-style:normal;font-weight:800;font-size:1.1rem;line-height:1.25}
+.rule.ok{background:var(--green-t);border-left:5px solid var(--green)}.rule.ok i{color:var(--green)}
+.rule.no{background:var(--red-t);border-left:5px solid var(--red)}.rule.no i{color:var(--red)}
+.ex-line{font-style:italic;margin-top:6px;font-size:.94rem}
+/* question order */
+.order{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.order .part{flex:0 1 auto;padding:6px 12px;min-width:96px}
+.order .part b{font-size:1.05rem}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.9rem;margin:10px 0 0}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.sw{width:14px;height:14px;border-radius:4px;display:inline-block}
+/* words + text */
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.w{border:2px solid var(--ink);border-radius:12px;padding:8px 12px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.w b{font-size:1.05rem}.w span.ru{color:var(--mute)}
+.reading{font-size:1.1rem;line-height:1.7;max-width:70ch;border-left:5px solid var(--ink);padding-left:16px}
+/* practice items */
+.exbox{margin-bottom:14px}
+.item{position:relative;border:2px solid var(--ink);border-radius:12px;padding:9px 46px 9px 13px;margin:9px 0;background:#fff}
+.item.ok{border-color:var(--green);background:var(--green-t)}
+.item.no{border-color:var(--red);background:var(--red-t)}
+.item.ok::after,.item.no::after{position:absolute;right:13px;top:6px;font-weight:800;font-size:1.4rem;line-height:1.3}
+.item.ok::after{content:"✓";color:var(--green)}
+.item.no::after{content:"✗";color:var(--red)}
+.ans{margin-top:4px;font-weight:700;color:var(--green)}
+.opts{display:inline-flex;gap:6px;vertical-align:middle;margin:0 3px;flex-wrap:wrap}
+.opt{border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:0 12px;font:inherit;font-weight:700;cursor:pointer}
+.opt.on{background:var(--ink);color:#fff}
+select.gap{font:inherit;font-weight:700;border:2px solid var(--ink);border-radius:8px;padding:1px 6px;background:#fff;max-width:100%}
+input.gap{font:inherit;font-weight:700;border:0;border-bottom:3px solid var(--ink);background:var(--soft);border-radius:6px 6px 0 0;padding:1px 8px;width:9em;max-width:100%}
+input.gap:focus{outline:3px solid var(--purple);outline-offset:1px}
+.bank{display:flex;gap:8px;flex-wrap:wrap;border:2px dashed var(--ink);border-radius:12px;padding:9px;min-height:50px}
+.chip{background:var(--ink);color:#fff;border-radius:10px;padding:3px 11px;font-weight:700;cursor:grab;user-select:none;border:2px solid var(--ink)}
+.chip.sel{outline:3px solid var(--purple);outline-offset:1px}
+.slot{display:inline-block;min-width:7.5em;min-height:1.8em;border-bottom:3px solid var(--ink);background:var(--soft);border-radius:6px 6px 0 0;margin:0 4px;text-align:center;vertical-align:bottom;padding:0 4px}
+.slot.over{background:var(--purple-t)}
+.slot .chip{padding:0 9px;cursor:pointer}
+textarea.wr{width:100%;min-height:110px;font:inherit;border:2px solid var(--ink);border-radius:12px;padding:9px 12px;resize:vertical}
+.bar2{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.btn{background:var(--ink);color:#fff;border:2px solid var(--ink);border-radius:12px;padding:7px 16px;font:inherit;font-weight:700;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--ink)}
+.score{font-weight:800;border:2px solid var(--ink);border-radius:999px;padding:0 14px}
+.score.perfect{background:var(--green);border-color:var(--green);color:#fff}
+.score:empty{display:none}
+.badge{display:inline-flex;gap:6px;align-items:center;border:2px dashed var(--ink);border-radius:999px;padding:0 12px;font-weight:700;font-size:.92rem}
+.hint{font-size:.9rem;color:var(--mute);margin-top:6px}
+.tip{border:3px solid var(--green);background:var(--green-t);border-radius:14px;padding:11px 15px}
+.tip h3{font-size:1.05rem;margin-bottom:3px}
+/* curtain */
+.grab{position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:50;background:var(--ink);color:#fff;border:0;border-radius:0 0 16px 16px;padding:calc(6px + env(safe-area-inset-top,0px)) 20px 8px;font:inherit;cursor:grab;touch-action:none;display:flex;flex-direction:column;gap:4px;align-items:center;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.grab .lbl{font-size:.78rem;font-weight:700;letter-spacing:.02em;line-height:1}
+.grab .bar{width:30px;height:4px;border-radius:2px;background:#fff;opacity:.8}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:55;opacity:0;pointer-events:none;transition:opacity .28s}
+.scrim.open{opacity:1;pointer-events:auto}
+.curtain{position:fixed;left:0;right:0;top:0;z-index:60;height:min(80vh,740px);height:min(80dvh,740px);transform:translateY(-102%);visibility:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s .3s;display:flex;justify-content:center;padding:0 10px;pointer-events:none}
+.curtain.open{transform:translateY(0);visibility:visible;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s;pointer-events:auto}
+.curtain.drag{transition:none;visibility:visible}
+.cpanel{padding-top:env(safe-area-inset-top,0px);width:min(1180px,100%);height:100%;background:#fff;border:3px solid var(--ink);border-top:0;border-radius:0 0 24px 24px;display:flex;flex-direction:column;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.chead{display:flex;gap:8px;align-items:center;padding:14px 16px 6px;flex-wrap:wrap}
+.chead .ttl{font-weight:800;margin-right:auto}
+.seg{border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:3px 14px;font:inherit;font-weight:700;cursor:pointer}
+.seg.on{background:var(--ink);color:#fff}
+.cbody{flex:1;overflow:auto;overscroll-behavior:contain;padding:0 16px 10px}
+.cfoot{padding:8px 0 10px;display:flex;justify-content:center;touch-action:none;cursor:grab;border:0;background:none}
+.cfoot .bar{width:54px;height:5px;background:var(--ink);border-radius:3px}
+@media(prefers-reduced-motion:reduce){.curtain,.scrim{transition:none}}
+
+.readwrap{margin-top:18px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:22px;align-items:start}
+@media(max-width:900px){.readwrap{grid-template-columns:minmax(0,1fr)}}
+.pic{margin:0}
+.pic img{width:100%;display:block;border:3px solid var(--ink);border-radius:16px}
+.pic figcaption{font-size:.88rem;color:var(--mute);margin-top:6px}
+.sendbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:3px solid var(--ink);border-radius:16px;padding:12px 16px;margin-top:22px;background:var(--soft)}
+.sendbar b{margin-right:auto}
+.sendbar input{font:inherit;border:2px solid var(--ink);border-radius:10px;padding:6px 10px;min-width:12em}
+.sendmsg{flex-basis:100%;font-weight:700}
+.note{font-size:.92rem;color:var(--mute)}
+@media(max-width:640px){.meta{text-align:left}.hdr h1{font-size:1.45rem}.hdr{padding:16px 18px}.wrap{padding-top:44px}}
+@media(max-width:640px){.chead .ttl{display:none}.chead .seg{flex:1}.formula{flex-direction:column}.formula .plus{align-self:center;line-height:1}.part{flex:0 0 auto}}
+
+.exh{font-size:1.02rem;margin:4px 0 2px}
+.opts.stack{display:flex;flex-direction:column;align-items:stretch;margin:6px 0 0;gap:6px}
+.opts.stack .opt{text-align:left;border-radius:12px;padding:5px 12px}
+.item.talk{padding-right:13px}
+.item.can{display:flex;gap:12px;align-items:center;cursor:pointer;padding-right:13px}
+.item.can input{width:24px;height:24px;accent-color:var(--green);flex:none}
+.hero img{max-height:340px;object-fit:cover}
+.hero{margin-bottom:6px}
+.linkbtn{display:inline-block;text-decoration:none;margin-top:16px}
+table.v3{width:100%;border-collapse:collapse;border:2px solid var(--ink);border-radius:10px;overflow:hidden;font-size:.95rem}
+table.v3 th{background:var(--ink);color:#fff;padding:4px 8px;text-align:left}
+table.v3 td{padding:4px 8px;border-top:1px solid var(--line)}
+table.v3 .v3c{font-weight:800}
+table.v3 .ru{color:var(--mute)}
+.v3wrap h3{margin:4px 0 6px}
+.cols .exbox{min-width:0}
+.cols .pic{align-self:start}
+
+
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+@media(max-width:820px){.three{grid-template-columns:minmax(0,1fr)}}
+.term img{width:100%;max-height:210px;object-fit:cover;display:block;border:2px solid var(--ink);border-radius:10px;margin-bottom:8px}
+.term h3 .lab{margin-left:6px;vertical-align:middle}
+.wordtab{overflow-x:auto}
+.hero{max-width:760px}
+.hero img{max-height:none;object-fit:contain}
+.pic{max-width:760px;margin-bottom:10px}
+
+.bld{display:block;margin-top:8px}
+.bld .line{min-height:48px;border:2px solid var(--ink);border-radius:12px;padding:6px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;background:var(--soft)}
+.bld .pool{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;border:2px dashed var(--ink);border-radius:12px;padding:8px;min-height:48px}
+.bld .chip{cursor:pointer}
+.bld .punct{font-weight:800;font-size:1.25rem;margin-left:2px}
+.bld .qline{display:flex;align-items:center;gap:6px}
+.sit{font-weight:700;margin:0 0 4px}
+.sit span{display:inline-block;background:var(--purple-t);color:#8E0D22;border-radius:6px;padding:0 7px;font-size:.74rem;letter-spacing:.05em;text-transform:uppercase;margin-right:8px}
+.cw{white-space:nowrap}
+input.cwi{font:inherit;font-weight:700;border:0;border-bottom:3px solid var(--ink);background:var(--soft);border-radius:6px 6px 0 0;padding:0 3px;text-align:left;letter-spacing:.04em}
+input.cwi:focus{outline:3px solid var(--purple);outline-offset:1px}
+input.cwi.ok{background:var(--green-t);border-bottom-color:var(--green)}
+input.cwi.no{background:var(--red-t);border-bottom-color:var(--red)}
+.cwans{color:var(--green);font-weight:700;font-size:.8rem;margin-left:2px}
+.cwpara{font-size:1.1rem;line-height:2.3;max-width:72ch}
+.post{border:2px solid var(--ink);border-radius:12px;padding:10px 14px;margin:8px 0;background:#fff}
+.post b.who{display:inline-block;background:var(--ink);color:#fff;border-radius:6px;padding:0 8px;font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;margin-bottom:4px}
+table.fmt td:first-child{font-weight:800;white-space:nowrap}
+.trn{color:var(--mute);font-weight:600}
+
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif}
+.item .gap.full{width:100%;display:block;margin-top:6px}
+.near{color:var(--green);font-weight:700}.far{color:var(--red);font-weight:700}
+table.v3.chart td{font-size:1.05rem;vertical-align:top}
+table.v3.chart td b{font-size:1.35rem;display:block}
+.frame{border:3px solid var(--ink);border-radius:14px;padding:10px 14px;margin:10px 0}
+.frame h3{margin-bottom:4px}.frame p{margin:3px 0}
+.bad{color:var(--red);text-decoration:line-through}
+.good{color:var(--green)}
+</style>
+</head>
+<body>
+<button class="grab" id="grab" type="button" aria-expanded="false" aria-controls="curtain"><span class="bar"></span><span class="lbl">Words · Rules · Text</span></button>
+<div class="scrim" id="scrim"></div>
+<div class="curtain" id="curtain" role="dialog" aria-label="Quick look">
+  <div class="cpanel">
+    <div class="chead">
+      <span class="ttl">Quick look</span>
+      <button class="seg on" data-seg="words" type="button">Words</button>
+      <button class="seg" data-seg="rules" type="button">Rules</button>
+      <button class="seg" data-seg="text" type="button">Text</button>
+    </div>
+    <div class="cbody" id="cbody"></div>
+    <button class="cfoot" id="cfoot" type="button" aria-label="Close"><span class="bar"></span></button>
+  </div>
+</div>
+<div class="wrap">
+<header class="hdr"><div><h1>Articles: a / an / the</h1><p>Артикли: когда ставить a, an и the.</p></div><div class="meta">Level: <b>A1</b><br>Track: <b>General English</b></div></header>
+<nav class="tabs" id="tabs"><button class="tab" data-p="w" type="button">Welcome</button><button class="tab" data-p="u" type="button">Warm-up</button><button class="tab" data-p="v" type="button">Vocabulary</button><button class="tab" data-p="g" type="button">Grammar</button><button class="tab" data-p="s" type="button">Speaking</button><button class="tab" data-p="c" type="button">Cool-down</button></nav>
+<section class="pane" id="p-w">
+<h2 class="sec"><span class="n">1</span>Что будет на уроке</h2>
+<p class="say">Сегодня учим <b>артикли</b>: <b>a, an, the</b>. В русском языке их нет, поэтому это важная тема.</p>
+<div class="cheat">
+<div class="term"><h3>Warm-up</h3><p class="ex-line">Вопросы о твоих вещах и короткий текст.</p></div>
+<div class="term"><h3>Vocabulary</h3><p class="ex-line">12 слов: apple, egg, island, window и другие.</p></div>
+<div class="term"><h3>Grammar</h3><p class="ex-line">a или an? a или the? Когда артикль не нужен.</p></div>
+<div class="term"><h3>Speaking</h3><p class="ex-line">Что у тебя в сумке и в комнате.</p></div>
+</div>
+<div class="tip" style="margin-top:14px"><h3>Открой эту страницу в настоящем браузере: Safari или Chrome.</h3><p>Не открывай её во встроенном браузере Telegram: там ответы могут пропасть.</p></div>
+<div class="tip" style="margin-top:10px"><h3>Ответы сохраняются сами.</h3><p>Можно переключать вкладки и приложения. Полоска <b>«Words · Rules · Text»</b> сверху экрана открывает слова, правила и текст: нажми на неё или потяни вниз.</p></div>
+<div class="tip" style="margin-top:10px"><h3>В конце обязательно нажми «Скопировать мои ответы» и отправь их учителю.</h3><p>Без этого учитель не увидит твою работу. Кнопка внизу, на вкладке Cool-down.</p></div>
+<p class="note" id="nostore" hidden>В этом браузере сохранение недоступно. Не закрывай страницу и в конце скопируй свои ответы.</p>
+</section>
+<section class="pane" id="p-u">
+<h2 class="sec"><span class="n">1</span>Warm-up</h2>
+<div class="exbox" data-ex="Warm-up Ex 1"><h3 class="exh">Warm-up Ex 1</h3><p class="say">Ответь на вопросы <b>полными предложениями</b>.</p><div class="item"><b>1.</b> What is in your bag now?<textarea class="wr" style="min-height:52px;margin-top:6px"></textarea></div><div class="item"><b>2.</b> Do you have a pet?<textarea class="wr" style="min-height:52px;margin-top:6px"></textarea></div><div class="item"><b>3.</b> What is there in your kitchen?<textarea class="wr" style="min-height:52px;margin-top:6px"></textarea></div></div>
+<div data-ref="text"><h2 class="sec"><span class="n">2</span>Reading</h2><p class="reading">I have a cat and a dog. The cat is black. The dog is very big.</p>
+<div class="exbox" data-ex="Warm-up Ex 2"><h3 class="exh">Warm-up Ex 2</h3><p class="say">Прочитай текст. Посмотри на слова <b>a</b> и <b>the</b>. Почему сначала <b>a cat</b>, а потом <b>the cat</b>? Напиши свою идею по-русски.</p><div class="item"><textarea class="wr" style="min-height:70px;margin-top:6px"></textarea></div></div></div>
+</section>
+<section class="pane" id="p-v">
+<div data-ref="words"><h2 class="sec"><span class="n">1</span>Articles. Wordlist</h2>
+<p class="say">Прочитай слова и примеры <b>до заданий</b>.</p><div class="wordtab"><table class="v3"><tr><th>Word</th><th>Перевод</th><th>Example</th></tr>
+<tr><td class="v3c">apple</td><td class="ru">яблоко</td><td>I eat an apple every day.</td></tr>
+<tr><td class="v3c">egg</td><td class="ru">яйцо</td><td>There is an egg in the fridge.</td></tr>
+<tr><td class="v3c">orange</td><td class="ru">апельсин; оранжевый</td><td>I want an orange.</td></tr>
+<tr><td class="v3c">onion</td><td class="ru">лук</td><td>Cut an onion, please.</td></tr>
+<tr><td class="v3c">banana</td><td class="ru">банан</td><td>A banana is yellow.</td></tr>
+<tr><td class="v3c">cup</td><td class="ru">чашка</td><td>There is a cup on the table.</td></tr>
+<tr><td class="v3c">idea</td><td class="ru">идея</td><td>That's a good idea!</td></tr>
+<tr><td class="v3c">island [айлэнд]</td><td class="ru">остров</td><td>I want to live on an island.</td></tr>
+<tr><td class="v3c">window</td><td class="ru">окно</td><td>Open the window, please.</td></tr>
+<tr><td class="v3c">door</td><td class="ru">дверь</td><td>Someone is at the door.</td></tr>
+<tr><td class="v3c">dog</td><td class="ru">собака</td><td>My friend has a dog.</td></tr>
+<tr><td class="v3c">cat</td><td class="ru">кошка, кот</td><td>The cat is on the sofa.</td></tr>
+</table></div></div><h2 class="sec"><span class="n">2</span>Practice</h2>
+<div class="exbox" data-ex="Vocabulary Ex 1"><h3 class="exh">Vocabulary Ex 1</h3><p class="say">Соедини слово и объяснение. Перетащи слово в пропуск. На телефоне и iPad: <b>нажми на слово, потом на пропуск</b>. Нажми на слово в пропуске, чтобы вернуть его.</p><div class="bank"><span class="chip" data-w="apple">apple</span><span class="chip" data-w="egg">egg</span><span class="chip" data-w="orange">orange</span><span class="chip" data-w="onion">onion</span><span class="chip" data-w="banana">banana</span><span class="chip" data-w="cup">cup</span><span class="chip" data-w="idea">idea</span><span class="chip" data-w="island">island</span><span class="chip" data-w="window">window</span><span class="chip" data-w="door">door</span><span class="chip" data-w="dog">dog</span><span class="chip" data-w="cat">cat</span></div>
+<div class="item" data-a="island"><b>1.</b> <span class="slot gap"></span> land with water all around it</div>
+<div class="item" data-a="door"><b>2.</b> <span class="slot gap"></span> You open it and go into a room.</div>
+<div class="item" data-a="banana"><b>3.</b> <span class="slot gap"></span> a long yellow fruit</div>
+<div class="item" data-a="egg"><b>4.</b> <span class="slot gap"></span> A chicken gives it. <span class="trn">chicken = курица</span></div>
+<div class="item" data-a="cup"><b>5.</b> <span class="slot gap"></span> You drink tea or coffee from it.</div>
+<div class="item" data-a="dog"><b>6.</b> <span class="slot gap"></span> an animal. It says "woof".</div>
+<div class="item" data-a="window"><b>7.</b> <span class="slot gap"></span> You look outside through it.</div>
+<div class="item" data-a="onion"><b>8.</b> <span class="slot gap"></span> a vegetable. You cry when you cut it.</div>
+<div class="item" data-a="idea"><b>9.</b> <span class="slot gap"></span> a new thought or plan</div>
+<div class="item" data-a="cat"><b>10.</b> <span class="slot gap"></span> an animal. It says "meow".</div>
+<div class="item" data-a="apple"><b>11.</b> <span class="slot gap"></span> a red or green fruit</div>
+<div class="item" data-a="orange"><b>12.</b> <span class="slot gap"></span> a round fruit, and also a colour</div>
+<div class="bar2"><button class="btn chk" type="button">Проверить</button><button class="btn ghost shw" type="button" hidden>Показать ответы</button><span class="score" aria-live="polite"></span></div></div>
+<div class="exbox" data-ex="Vocabulary Ex 2"><h3 class="exh">Vocabulary Ex 2</h3><p class="say">Перетащи слово в пропуск. На телефоне и iPad: <b>нажми на слово, потом на пропуск</b>. Нажми на слово в пропуске, чтобы вернуть его.</p><div class="bank"><span class="chip" data-w="window">window</span><span class="chip" data-w="cup">cup</span><span class="chip" data-w="idea">idea</span><span class="chip" data-w="egg">egg</span><span class="chip" data-w="island">island</span><span class="chip" data-w="dog">dog</span><span class="chip" data-w="onion">onion</span><span class="chip" data-w="door">door</span><span class="chip" data-w="banana">banana</span><span class="chip" data-w="cat">cat</span></div>
+<div class="item" data-a="window"><b>1.</b> It's hot in here. Open the <span class="slot gap"></span>, please.</div>
+<div class="item" data-a="cup"><b>2.</b> I want a <span class="slot gap"></span> of coffee.</div>
+<div class="item" data-a="idea"><b>3.</b> Let's go to the park! Good <span class="slot gap"></span>!</div>
+<div class="item" data-a="egg"><b>4.</b> For breakfast I eat an <span class="slot gap"></span> and some bread.</div>
+<div class="item" data-a="island"><b>5.</b> Bali is an <span class="slot gap"></span>.</div>
+<div class="item" data-a="dog"><b>6.</b> I walk my <span class="slot gap"></span> in the park every morning.</div>
+<div class="item" data-a="onion"><b>7.</b> I'm cutting an <span class="slot gap"></span>, and now I'm crying.</div>
+<div class="item" data-a="door"><b>8.</b> Someone is knocking at the <span class="slot gap"></span>.</div>
+<div class="item" data-a="banana"><b>9.</b> Monkeys love to eat a <span class="slot gap"></span>.</div>
+<div class="item" data-a="cat"><b>10.</b> The <span class="slot gap"></span> sleeps on my bed all day.</div>
+<div class="bar2"><button class="btn chk" type="button">Проверить</button><button class="btn ghost shw" type="button" hidden>Показать ответы</button><span class="score" aria-live="polite"></span></div></div>
+<div class="exbox" data-ex="Vocabulary Ex 3"><h3 class="exh">Vocabulary Ex 3</h3><p class="say">Выбери подходящее слово. Потом нажми «Проверить».</p>
+<div class="item" data-a="apple"><b>1.</b> An <span class="opts gap"><button class="opt" type="button" data-v="apple">apple</button><button class="opt" type="button" data-v="door">door</button></span> a day keeps the doctor away.</div>
+<div class="item" data-a="orange"><b>2.</b> My new jacket is <span class="opts gap"><button class="opt" type="button" data-v="island">island</button><button class="opt" type="button" data-v="orange">orange</button></span>.</div>
+<div class="item" data-a="door"><b>3.</b> Close the <span class="opts gap"><button class="opt" type="button" data-v="door">door</button><button class="opt" type="button" data-v="egg">egg</button></span>, please. It's cold.</div>
+<div class="item" data-a="cup"><b>4.</b> There is tea in the <span class="opts gap"><button class="opt" type="button" data-v="dog">dog</button><button class="opt" type="button" data-v="cup">cup</button></span>.</div>
+<div class="bar2"><button class="btn chk" type="button">Проверить</button><button class="btn ghost shw" type="button" hidden>Показать ответы</button><span class="score" aria-live="polite"></span></div></div>
+</section>
+<section class="pane" id="p-g">
+<div data-ref="rules"><h2 class="sec"><span class="n">1</span>Articles. Grammar</h2>
+<p class="say">Перед предметом в английском почти всегда стоит маленькое слово: <b>a</b>, <b>an</b> или <b>the</b>. Это <b>артикль</b>.</p>
+<div class="wordtab"><table class="v3 chart"><tr><th>Артикль</th><th>Когда</th><th>Пример</th></tr>
+<tr><td><b class="near">a</b></td><td><b>один</b>, какой-то, говорим <b>в первый раз</b></td><td>a cat, a cup, a key</td></tr>
+<tr><td><b class="near">an</b></td><td>то же, что <b>a</b>, но перед <b>гласным звуком</b> (a, e, i, o, u)</td><td>an apple, an egg, an idea</td></tr>
+<tr><td><b class="far">the</b></td><td><b>тот самый</b>: мы оба знаем, о каком предмете речь</td><td>the cat, the door, the window</td></tr>
+<tr><td><b>—</b></td><td><b>много</b> предметов вообще: артикль <b>a</b> не нужен</td><td>cats, apples, keys</td></tr></table></div>
+<div class="frame"><h3>1. a или an</h3><p><b>a</b> + согласный звук: <b>a</b> banana, <b>a</b> dog, <b>a</b> window</p><p><b>an</b> + гласный звук: <b>an</b> apple, <b>an</b> orange, <b>an</b> onion, <b>an</b> island</p><p>Так легче говорить: <span class="bad">a apple</span> → <span class="good">an apple</span></p></div>
+<div class="frame"><h3>2. Сначала a, потом the</h3><p>I have <b>a</b> cat. <b>The</b> cat is black.</p><p>Первый раз: <b>a</b> (какая-то кошка). Второй раз: <b>the</b> (та самая кошка).</p></div>
+<div class="frame"><h3>3. the: мы оба знаем, какой предмет</h3><p>Open <b>the</b> window, please. (В комнате одно окно, мы оба его видим.)</p><p>Close <b>the</b> door. Where is <b>the</b> key?</p><p>Проверка: если по-русски можно сказать <b>«этот самый»</b>, ставь <b>the</b>.</p></div>
+<div class="frame"><h3>4. Без артикля</h3><p class="good">✓ I like cats. ✓ These are apples.</p><p><span class="bad">I like a cats.</span> <b>a</b> = один, а cats = много.</p><p>С <b>my, your, this, that</b> артикль не нужен:</p><p class="good">✓ This is my cup.</p><p><span class="bad">This is the my cup.</span></p></div>
+<div class="frame"><h3>5. Профессия</h3><p>I am <b>a</b> musician. She is <b>an</b> artist. He is <b>a</b> teacher.</p><p>По-русски «я музыкант», а по-английски <b>a</b> нужен.</p></div>
+</div><h2 class="sec"><span class="n">2</span>Practice</h2>
+<div class="exbox" data-ex="Grammar Ex 1"><h3 class="exh">Grammar Ex 1</h3><p class="say">Выбери: <b>a</b> или <b>an</b>. Потом нажми «Проверить».</p>
+<div class="item" data-a="an"><b>1.</b> <span class="opts gap"><button class="opt" type="button" data-v="a">a</button><button class="opt" type="button" data-v="an">an</button></span> egg</div>
+<div class="item" data-a="a"><b>2.</b> <span class="opts gap"><button class="opt" type="button" data-v="a">a</button><button class="opt" type="button" data-v="an">an</button></span> window</div>
+<div class="item" data-a="an"><b>3.</b> <span class="opts gap"><button class="opt" type="button" data-v="a">a</button><button class="opt" type="button" data-v="an">an</button></span> idea</div>
+<div class="item" data-a="a"><b>4.</b> <span class="opts gap"><button class="opt" type="button" data-v="a">a</button><button class="opt" type="button" data-v="an">an</button></span> cup</div>
+<div class="item" data-a="an"><b>5.</b> <span class="opts gap"><button class="opt" type="button" data-v="a">a</button><button class="opt" type="button" data-v="an">an</button></span> onion</div>
+<div class="item" data-a="a"><b>6.</b> <span class="opts gap"><button class="opt" type="button" data-v="a">a</button><button class="opt" type="button" data-v="an">an</button></span> door</div>
+<div class="item" data-a="an"><b>7.</b> <span class="opts gap"><button class="opt" type="button" data-v="a">a</button><button class="opt" type="button" data-v="an">an</button></span> orange</div>
+<div class="item" data-a="a"><b>8.</b> <span class="opts gap"><button class="opt" type="button" data-v="a">a</button><button class="opt" type="button" data-v="an">an</button></span> banana</div>
+<div class="item" data-a="an"><b>9.</b> <span class="opts gap"><button class="opt" type="button" data-v="a">a</button><button class="opt" type="button" data-v="an">an</button></span> island</div>
+<div class="item" data-a="a"><b>10.</b> <span class="opts gap"><button class="opt" type="button" data-v="a">a</button><button class="opt" type="button" data-v="an">an</button></span> musician</div>
+<div class="bar2"><button class="btn chk" type="button">Проверить</button><button class="btn ghost shw" type="button" hidden>Показать ответы</button><span class="score" aria-live="polite"></span></div></div>
+<div class="exbox" data-ex="Grammar Ex 2"><h3 class="exh">Grammar Ex 2</h3><p class="say">Выбери: <b>a</b>, <b>an</b> или <b>the</b>. Потом нажми «Проверить».</p>
+<div class="item" data-a="a;The"><b>1.</b> I have <span class="opts gap"><button class="opt" type="button" data-v="a">a</button><button class="opt" type="button" data-v="an">an</button><button class="opt" type="button" data-v="the">the</button></span> dog. <span class="opts gap"><button class="opt" type="button" data-v="A">A</button><button class="opt" type="button" data-v="An">An</button><button class="opt" type="button" data-v="The">The</button></span> dog is white.</div>
+<div class="item" data-a="the"><b>2.</b> It's cold. Close <span class="opts gap"><button class="opt" type="button" data-v="a">a</button><button class="opt" type="button" data-v="an">an</button><button class="opt" type="button" data-v="the">the</button></span> window, please.</div>
+<div class="item" data-a="an"><b>3.</b> I want <span class="opts gap"><button class="opt" type="button" data-v="a">a</button><button class="opt" type="button" data-v="an">an</button><button class="opt" type="button" data-v="the">the</button></span> apple.</div>
+<div class="item" data-a="a;The"><b>4.</b> There is <span class="opts gap"><button class="opt" type="button" data-v="a">a</button><button class="opt" type="button" data-v="an">an</button><button class="opt" type="button" data-v="the">the</button></span> cup on the table. <span class="opts gap"><button class="opt" type="button" data-v="A">A</button><button class="opt" type="button" data-v="An">An</button><button class="opt" type="button" data-v="The">The</button></span> cup is dirty.</div>
+<div class="item" data-a="a"><b>5.</b> My brother is <span class="opts gap"><button class="opt" type="button" data-v="a">a</button><button class="opt" type="button" data-v="an">an</button><button class="opt" type="button" data-v="the">the</button></span> builder.</div>
+<div class="item" data-a="the"><b>6.</b> Someone is knocking. Open <span class="opts gap"><button class="opt" type="button" data-v="a">a</button><button class="opt" type="button" data-v="an">an</button><button class="opt" type="button" data-v="the">the</button></span> door!</div>
+<div class="bar2"><button class="btn chk" type="button">Проверить</button><button class="btn ghost shw" type="button" hidden>Показать ответы</button><span class="score" aria-live="polite"></span></div></div>
+<div class="exbox" data-ex="Grammar Ex 3"><h3 class="exh">Grammar Ex 3</h3><p class="say">В каждом предложении <b>одна ошибка</b>. Напиши предложение правильно.</p>
+<div class="item" data-a="I want an egg"><b>1.</b> I want a egg.<input type="text" class="gap full" autocomplete="off" autocorrect="off" spellcheck="false"></div>
+<div class="item" data-a="She has keys|She has a key"><b>2.</b> She has a keys.<input type="text" class="gap full" autocomplete="off" autocorrect="off" spellcheck="false"></div>
+<div class="item" data-a="I have a cat. The cat is black|I have a cat. The cat is black."><b>3.</b> I have a cat. A cat is black.<input type="text" class="gap full" autocomplete="off" autocorrect="off" spellcheck="false"></div>
+<div class="item" data-a="I am a musician|I'm a musician"><b>4.</b> I am musician.<input type="text" class="gap full" autocomplete="off" autocorrect="off" spellcheck="false"></div>
+<div class="item" data-a="This is my cup"><b>5.</b> This is the my cup.<input type="text" class="gap full" autocomplete="off" autocorrect="off" spellcheck="false"></div>
+<div class="bar2"><button class="btn chk" type="button">Проверить</button><button class="btn ghost shw" type="button" hidden>Показать ответы</button><span class="score" aria-live="polite"></span></div></div>
+</section>
+<section class="pane" id="p-s">
+<h2 class="sec"><span class="n">1</span>Speaking</h2>
+<div class="exbox" data-ex="Speaking Ex 1"><h3 class="exh">Speaking Ex 1</h3><p class="say"><b>What's in your bag?</b> Сначала скажи, что там есть, с <b>a / an</b>. Потом расскажи про эти вещи с <b>the</b>.</p><div class="item talk"><p class="reading" style="font-size:1.05rem">I have a phone and an apple. The phone is new. The apple is green.</p></div><div class="item">Твои предложения:<textarea class="wr" style="min-height:140px;margin-top:6px"></textarea></div></div>
+<div class="exbox" data-ex="Speaking Ex 2"><h3 class="exh">Speaking Ex 2</h3><p class="say">Спрашивайте и отвечайте по очереди.</p><div class="item talk"><p><b>A:</b> Do you have <b>a</b> dog? <b>B:</b> Yes, I have <b>a</b> dog. <b>The</b> dog is big.</p><p><b>A:</b> Do you have <b>an</b> idea for the weekend? <b>B:</b> No, I don't.</p></div><div class="item"><b>1.</b> a cat<textarea class="wr" style="min-height:52px;margin-top:6px"></textarea></div><div class="item"><b>2.</b> an umbrella<textarea class="wr" style="min-height:52px;margin-top:6px"></textarea></div><div class="item"><b>3.</b> a guitar<textarea class="wr" style="min-height:52px;margin-top:6px"></textarea></div><div class="item"><b>4.</b> an idea for dinner<textarea class="wr" style="min-height:52px;margin-top:6px"></textarea></div></div>
+<div class="exbox" data-ex="Speaking Ex 3"><h3 class="exh">Speaking Ex 3</h3><p class="say">Опиши свою кухню. Используй <b>There is a / an …</b> и потом <b>The …</b></p><div class="item talk"><p class="reading" style="font-size:1.05rem">There is a fridge in my kitchen. The fridge is white. There is an onion on the table.</p></div><div class="item">Твои предложения:<textarea class="wr" style="min-height:140px;margin-top:6px"></textarea></div></div>
+</section>
+<section class="pane" id="p-c">
+<h2 class="sec"><span class="n">1</span>Cool-down</h2>
+<div class="exbox" data-ex="Cool-down Ex 1"><h3 class="exh">Cool-down Ex 1</h3><p class="say">Отметь то, что ты теперь можешь.</p><label class="item can"><input type="checkbox" class="cb"><span>I can choose a or an.</span></label><label class="item can"><input type="checkbox" class="cb"><span>I can use the for a thing we both know.</span></label><label class="item can"><input type="checkbox" class="cb"><span>I can say: I have a cat. The cat is black.</span></label><label class="item can"><input type="checkbox" class="cb"><span>I know: many things, no a.</span></label></div>
+<div class="exbox" data-ex="Cool-down Ex 2"><h3 class="exh">Cool-down Ex 2</h3><p class="say">Скажи и напиши три предложения.</p><div class="item"><b>1.</b> A sentence with <b>a</b><textarea class="wr" style="min-height:52px;margin-top:6px"></textarea></div><div class="item"><b>2.</b> A sentence with <b>an</b><textarea class="wr" style="min-height:52px;margin-top:6px"></textarea></div><div class="item"><b>3.</b> A sentence with <b>the</b><textarea class="wr" style="min-height:52px;margin-top:6px"></textarea></div></div>
+<div class="tip" style="margin-top:14px"><h3>Homework preview</h3><p>Опиши свою комнату: сначала <b>a / an</b>, потом <b>the</b>.</p></div><div class="sendbar"><b>Готово? Скопируй ответы и отправь учителю.</b><input id="who" placeholder="Твоё имя" autocomplete="off"><button class="btn" id="copy" type="button">Скопировать мои ответы</button><span class="sendmsg" id="sendmsg" aria-live="polite"></span><textarea id="out" class="wr" readonly hidden style="min-height:180px"></textarea></div>
+</section>
+
+</div>
+<script>
+
+const SEND_URL='',SEND_KEY='1UyadeX9EmjBG7wxAyQ';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+let ST={v:{}},storeOK=true;
+const STORE='esl:'+document.title;
+try{ST=JSON.parse(localStorage.getItem(STORE))||{v:{}}}catch(e){storeOK=false}
+ST.v=ST.v||{};ST.pending=ST.pending||[];
+function save(){if(!storeOK)return;try{localStorage.setItem(STORE,JSON.stringify(ST))}catch(e){storeOK=false}}
+const norm=s=>s.toLowerCase().replace(/[’`]/g,"'").replace(/[.,!?]/g,'').replace(/\s+/g,' ').trim();
+function val(g){
+  if(g.matches('.bld'))return g.dataset.value||'';
+  if(g.matches('.opts'))return g.dataset.value||'';
+  if(g.matches('.slot')){const c=g.querySelector('.chip');return c?c.dataset.w:''}
+  if(g.matches('input.cb'))return g.checked?'yes':'';
+  return g.value||'';
+}
+function reset(it){if(!it)return;it.classList.remove('ok','no');const a=$('.ans',it);if(a)a.remove()}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* labels */
+$$('.exbox').forEach(ex=>$$('.item',ex).forEach((it,i)=>{
+  it.dataset.n=i+1;
+  $$('.gap,textarea.wr,input.cb',it).forEach((g,j)=>{g.dataset.label=ex.dataset.ex+'.'+(i+1)+'.'+(j+1)});
+}));
+
+/* photos */
+const photo=$('#photo');
+if(photo)$$('img[data-same]').forEach(i=>{i.src=photo.src});
+
+/* tabs */
+function showTab(k,scroll){
+  const t=$('.tab[data-p="'+k+'"]')||$('.tab');
+  $$('.tab').forEach(x=>x.classList.toggle('on',x===t));
+  $$('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+t.dataset.p));
+  ST.tab=t.dataset.p;save();
+  if(scroll)window.scrollTo({top:Math.max(0,$('#tabs').offsetTop-10)});
+}
+$$('.tab').forEach(t=>t.addEventListener('click',()=>showTab(t.dataset.p,true)));
+
+/* curtain */
+const grab=$('#grab'),cur=$('#curtain'),scrim=$('#scrim'),cbody=$('#cbody'),cfoot=$('#cfoot');
+let lastSeg='words',justDragged=false;
+function fill(seg){
+  lastSeg=seg;cbody.innerHTML='';
+  const src=document.querySelector('[data-ref="'+seg+'"]');
+  if(src){const c=src.cloneNode(true);c.removeAttribute('data-ref');c.hidden=false;c.style.display='';$$('[id]',c).forEach(n=>n.removeAttribute('id'));$$('img[data-same]',c).forEach(i=>{if(photo)i.src=photo.src});cbody.appendChild(c)}
+  cbody.scrollTop=0;
+  $$('.seg').forEach(b=>b.classList.toggle('on',b.dataset.seg===seg));
+}
+function setOpen(o){
+  cur.classList.toggle('open',o);scrim.classList.toggle('open',o);
+  grab.setAttribute('aria-expanded',o);
+  document.body.style.overflow=o?'hidden':'';
+  if(o)fill(lastSeg);
+}
+$$('.seg').forEach(b=>b.addEventListener('click',()=>fill(b.dataset.seg)));
+scrim.addEventListener('click',()=>setOpen(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false)});
+[grab,cfoot].forEach(h=>h.addEventListener('click',()=>{if(justDragged)return;setOpen(!cur.classList.contains('open'))}));
+function dragHandle(h){
+  let y0=null,startOpen=false,moved=0;
+  h.addEventListener('pointerdown',e=>{
+    y0=e.clientY;startOpen=cur.classList.contains('open');moved=0;
+    if(!startOpen)fill(lastSeg);
+    cur.classList.add('drag');
+    try{h.setPointerCapture(e.pointerId)}catch(_){}
+  });
+  h.addEventListener('pointermove',e=>{
+    if(y0===null)return;
+    const dy=e.clientY-y0;moved=Math.max(moved,Math.abs(dy));
+    if(moved<6)return;
+    const H=cur.offsetHeight;
+    let off=startOpen?Math.min(0,dy):dy-H;
+    off=Math.max(-H,Math.min(0,off));
+    cur.style.transform='translateY('+off+'px)';
+    scrim.style.opacity=String(1+off/H);
+  });
+  const end=e=>{
+    if(y0===null)return;
+    const dy=e.clientY-y0;
+    cur.classList.remove('drag');cur.style.transform='';scrim.style.opacity='';
+    if(moved>=6){
+      justDragged=true;setTimeout(()=>{justDragged=false},0);
+      if(startOpen)setOpen(!(dy<-60));else setOpen(dy>60);
+    }else if(!startOpen){cur.classList.remove('open')}
+    y0=null;
+  };
+  h.addEventListener('pointerup',end);h.addEventListener('pointercancel',end);
+}
+dragHandle(grab);dragHandle(cfoot);
+
+$$('.opts.stack').forEach(g=>shuffle($$('.opt',g)).forEach(x=>g.appendChild(x)));
+/* choices */
+$$('.opts.gap').forEach(g=>$$('.opt',g).forEach(b=>b.addEventListener('click',()=>{
+  $$('.opt',g).forEach(x=>x.classList.remove('on'));b.classList.add('on');g.dataset.value=b.dataset.v||b.textContent;
+  reset(g.closest('.item'));
+})));
+$$('select.gap,input.gap').forEach(g=>['input','change'].forEach(t=>g.addEventListener(t,()=>reset(g.closest('.item')))));
+
+/* word banks, drag and tap */
+let sel=null,drag=null;
+$$('.exbox').forEach(ex=>{
+  const bank=$('.bank',ex);
+  if(bank){
+    shuffle($$('.chip',bank)).forEach(c=>bank.appendChild(c));
+    const put=(s,c)=>{
+      const from=c.parentElement.closest('.item');
+      const o=$('.chip',s);if(o&&o!==c)bank.appendChild(o);
+      s.appendChild(c);c.classList.remove('sel');sel=null;
+      reset(s.closest('.item'));if(from)reset(from);
+    };
+    ex._put=put;
+    $$('.chip',ex).forEach(c=>{
+      c.draggable=true;
+      c.addEventListener('dragstart',()=>{drag=c});
+      c.addEventListener('click',e=>{
+        e.stopPropagation();
+        if(c.parentElement.classList.contains('slot')){const it=c.closest('.item');bank.appendChild(c);c.classList.remove('sel');sel=null;reset(it);return}
+        if(sel===c){c.classList.remove('sel');sel=null;return}
+        if(sel)sel.classList.remove('sel');
+        sel=c;c.classList.add('sel');
+      });
+    });
+    bank.addEventListener('dragover',e=>e.preventDefault());
+    bank.addEventListener('drop',e=>{e.preventDefault();if(drag){const it=drag.closest('.item');bank.appendChild(drag);reset(it)}});
+    $$('.slot',ex).forEach(s=>{
+      s.addEventListener('dragover',e=>{e.preventDefault();s.classList.add('over')});
+      s.addEventListener('dragleave',()=>s.classList.remove('over'));
+      s.addEventListener('drop',e=>{e.preventDefault();s.classList.remove('over');if(drag)put(s,drag)});
+      s.addEventListener('click',()=>{if(sel)put(s,sel)});
+    });
+  }
+  /* self-check */
+  const chk=$('.chk',ex);if(!chk)return;
+  const shw=$('.shw',ex),score=$('.score',ex);
+  chk.addEventListener('click',()=>{
+    let ok=0,blank=0;const items=$$('.item[data-a]',ex);
+    items.forEach(it=>{
+      reset(it);
+      const ans=it.dataset.a.split(';');let good=true,empty=false;
+      $$('.gap',it).forEach((g,i)=>{
+        const v=norm(val(g));
+        if(!v){empty=true;good=false;return}
+        if(!(ans[i]||'').split('|').map(norm).includes(v))good=false;
+      });
+      it.classList.add(good?'ok':'no');
+      if(good)ok++;if(empty)blank++;
+    });
+    score.textContent=ok+' / '+items.length+(blank?' · '+blank+' blank':'');
+    score.classList.toggle('perfect',ok===items.length);
+    shw.hidden=ok===items.length;
+  });
+  shw.addEventListener('click',()=>{
+    $$('.item.no',ex).forEach(it=>{
+      if($('.ans',it))return;
+      const d=document.createElement('div');d.className='ans';
+      d.textContent='✓ '+it.dataset.a.split(';').map(a=>a.split('|')[0]).join(' · ');
+      it.appendChild(d);
+    });
+  });
+});
+
+
+/* sentence builders */
+$$('.bld').forEach(b=>{
+  const pool=$('.pool',b),line=$('.line',b);
+  const ws=JSON.parse(b.dataset.w);
+  const upd=()=>{b.dataset.value=$$('.chip',line).map(c=>c.dataset.w).join(' ');reset(b.closest('.item'))};
+  shuffle(ws).forEach(w=>{
+    const c=document.createElement('span');c.className='chip';c.textContent=w;c.dataset.w=w;
+    c.addEventListener('click',()=>{(c.parentElement===pool?line:pool).appendChild(c);upd()});
+    pool.appendChild(c);
+  });
+  b._set=v=>{
+    if(!v)return;
+    v.split(' ').filter(Boolean).forEach(t=>{
+      const c=$$('.chip',pool).find(x=>x.dataset.w===t);
+      if(c)line.appendChild(c);
+    });
+    upd();
+  };
+});
+/* complete the words */
+$$('.cwchk').forEach(btn=>{
+  const ex=btn.closest('.exbox'),score=$('.score',ex),shw=$('.shw',ex);
+  const clr=i=>{i.classList.remove('ok','no');const a=i.parentElement.querySelector('.cwans');if(a)a.remove()};
+  $$('.cwi',ex).forEach(i=>i.addEventListener('input',()=>clr(i)));
+  btn.addEventListener('click',()=>{
+    let ok=0,blank=0;const all=$$('.cwi',ex);
+    all.forEach(i=>{
+      clr(i);const v=norm(i.value);
+      if(!v){blank++;i.classList.add('no');return}
+      const good=i.dataset.a.split('|').map(norm).includes(v);
+      i.classList.add(good?'ok':'no');if(good)ok++;
+    });
+    score.textContent=ok+' / '+all.length+(blank?' · '+blank+' blank':'');
+    score.classList.toggle('perfect',ok===all.length);
+    shw.hidden=ok===all.length;
+  });
+  shw.addEventListener('click',()=>{
+    $$('.cwi.no',ex).forEach(i=>{
+      if(i.parentElement.querySelector('.cwans'))return;
+      const s=document.createElement('span');s.className='cwans';s.textContent='✓ '+i.dataset.a.split('|')[0];
+      i.after(s);
+    });
+  });
+});
+
+/* restore saved answers */
+$$('[data-label]').forEach(g=>{
+  const v=ST.v[g.dataset.label];if(!v)return;
+  if(g.matches('.opts')){g.dataset.value=v;$$('.opt',g).forEach(b=>b.classList.toggle('on',(b.dataset.v||b.textContent)===v))}
+  else if(g.matches('.slot')){const ex=g.closest('.exbox');const c=$$('.chip',ex).find(x=>x.dataset.w===v);if(c&&ex._put)ex._put(g,c)}
+  else if(g.matches('.bld')){if(g._set)g._set(v)}
+  else if(g.matches('input.cb')){g.checked=true}
+  else g.value=v;
+});
+if(ST.name)$('#who').value=ST.name;
+showTab(ST.tab||'w',false);
+
+/* autosave */
+function collectState(){$$('[data-label]').forEach(g=>{ST.v[g.dataset.label]=val(g)});ST.name=$('#who').value;save()}
+let tm=null;function later(){clearTimeout(tm);tm=setTimeout(collectState,200)}
+['click','input','change','drop'].forEach(t=>document.addEventListener(t,later,true));
+addEventListener('pagehide',collectState);
+document.addEventListener('visibilitychange',collectState);
+
+/* send to teacher */
+function payload(){
+  const answers={},scores=[];
+  $$('.exbox').forEach(ex=>{
+    $$('.item:not(.talk)',ex).forEach(it=>{
+      const a=$$('[data-label]',it).map(val).join(' | ').replace(/^(\s*\|\s*)*$/,'');
+      answers[ex.dataset.ex+'.'+it.dataset.n]={a:a,r:it.classList.contains('ok')?'ok':it.classList.contains('no')?'no':''};
+    });
+    const sc=$('.score',ex);if(sc&&sc.textContent)scores.push(ex.dataset.ex+' '+sc.textContent);
+  });
+  return {k:SEND_KEY,sid:Date.now().toString(36)+Math.random().toString(36).slice(2,6),student:$('#who').value.trim(),lesson:document.title,scores:scores.join('; '),answers:answers};
+}
+async function flush(){
+  if(!SEND_URL||!ST.pending.length)return true;
+  while(ST.pending.length){
+    try{
+      await fetch(SEND_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(ST.pending[0]),keepalive:true});
+      ST.pending.shift();save();
+    }catch(e){return false}
+  }
+  return true;
+}
+function plain(p){
+  const l=['From: '+(p.student||'(no name)'),p.lesson];
+  Object.keys(p.answers).forEach(k=>l.push(k+': '+(p.answers[k].a||'____')));
+  if(p.scores)l.push('Scores: '+p.scores);
+  return l.join('\n');
+}
+const msg=$('#sendmsg');
+function copyText(t){
+  if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(t);
+  const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy')}catch(e){}ta.remove();return Promise.resolve();
+}
+$('#copy').addEventListener('click',async()=>{
+  collectState();
+  const t=plain(payload());const out=$('#out');
+  let ok=false;
+  try{await copyText(t);ok=true}catch(e){}
+  out.value=t;out.hidden=false;
+  msg.textContent=ok?'Скопировано. Вставь в чат с учителем и отправь. Если не вставляется, скопируй текст ниже вручную.':'Не получилось скопировать сам. Выдели текст ниже, скопируй и отправь учителю.';
+});
+addEventListener('online',()=>{flush()});
+flush();
+
+
+if(!storeOK){const n=$('#nostore');if(n)n.hidden=false}
+
+</script>
+</body>
+</html>

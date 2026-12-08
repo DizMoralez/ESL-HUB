@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homework: Present Simple vs Continuous and State Verbs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FBF6EC;--white:#fff;--brown:#7A5230;--brown-d:#5B3B20;--line:#E6DAC6;--soft:#F3EADA;--ink:#2E2418}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:'Atkinson Hyperlegible',system-ui,sans-serif;font-size:18px;line-height:1.5}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;color:var(--brown-d);margin:0 0 .4em}
+header{padding:24px 20px 8px;max-width:860px;margin:0 auto}
+header h1{font-size:1.6rem}
+header p{margin:0;color:#6b5a46}
+nav{position:sticky;top:0;background:var(--cream);z-index:5;border-bottom:1px solid var(--line)}
+.tabs{max-width:860px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:10px 20px}
+.tab{border:1px solid var(--line);background:var(--white);color:var(--brown-d);border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
+.tab small{font-weight:400;color:#8a7760;margin-left:4px}
+.tab.on{background:var(--brown);color:#fff;border-color:var(--brown)}
+.tab.on small{color:#f0e2cf}
+main{max-width:860px;margin:0 auto;padding:16px 20px 60px}
+section{display:none}section.on{display:block}
+.card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:0 0 16px}
+.card h3{font-size:1.1rem}
+.card .ins{margin:0 0 12px;color:#4b3d2d}
+.card.rem{background:var(--soft)}
+.card.rem h4{font-family:'Bricolage Grotesque',system-ui,sans-serif;color:var(--brown-d);margin:14px 0 4px;font-size:1rem}
+ul{margin:.3em 0 .3em 1.2em;padding:0}
+li{margin:.25em 0}
+.wrap{overflow-x:auto;margin:8px 0}
+table{border-collapse:collapse;width:100%;background:var(--white);border-radius:10px;overflow:hidden}
+th,td{padding:7px 9px;border:1px solid var(--line);text-align:left;vertical-align:top;font-size:.95rem}
+th{background:var(--brown);color:#fff;font-family:'Bricolage Grotesque',system-ui,sans-serif}
+td.k{font-weight:700;color:var(--brown-d);background:#fbf7ee}
+.words td:first-child{font-weight:700;color:var(--brown-d);width:46%}
+.ok{color:#2f6b3a;font-weight:700}
+.no{color:#a33b2b;font-weight:700}
+.box{border-left:5px solid var(--brown);background:var(--white);border-radius:8px;padding:8px 12px;margin:10px 0}
+.item{display:flex;gap:10px;align-items:baseline;margin:10px 0}
+.num{font-weight:700;color:var(--brown);min-width:1.6em}
+.line{flex:1}
+input[type=text],textarea{font:inherit;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;background:#fffdf9;color:var(--ink)}
+input[type=text]:focus,textarea:focus{outline:2px solid var(--brown);border-color:var(--brown)}
+.gap{width:7.5em;text-align:center;margin:0 3px;padding:3px 6px}
+.full{width:100%}
+textarea{width:100%;min-height:58px;resize:vertical}
+.bank{display:flex;flex-wrap:wrap;gap:8px;background:var(--soft);border:1px dashed var(--brown);border-radius:12px;padding:10px;margin:0 0 12px;min-height:50px}
+.chip{background:var(--brown);color:#fff;border-radius:10px;padding:5px 12px;font-weight:700;cursor:grab;user-select:none;border:2px solid var(--brown)}
+.chip.sel{outline:3px solid #C9A47A;background:var(--brown-d)}
+.slot{display:inline-block;min-width:5.6em;min-height:2em;border-bottom:2.5px solid var(--brown);margin:0 4px;text-align:center;vertical-align:bottom;background:#fffdf9;border-radius:6px 6px 0 0;padding:0 4px}
+.slot.over{background:var(--soft)}
+.slot .chip{padding:1px 10px;cursor:pointer}
+.bad{font-weight:700;color:var(--brown-d);margin-bottom:6px}
+.cue{font-weight:700;color:var(--brown-d);display:block;margin-bottom:4px}
+.btn{background:var(--brown);color:#fff;border:0;border-radius:12px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer}
+.btn:hover{background:var(--brown-d)}
+.note{font-size:.9rem;color:#7a6850}
+.hint{margin-top:8px;font-size:.9rem;color:#7a6850}
+</style>
+</head>
+<body>
+<header>
+  <h1>Homework: Present Simple vs Continuous and State Verbs</h1>
+  <p>General English · Beginner</p>
+</header>
+<nav><div class="tabs" id="tabs"></div></nav>
+<main>
+
+<section id="welcome">
+  <div class="card">
+    <h2>Добро пожаловать</h2>
+    <p>Это домашнее задание про:</p>
+    <ul>
+      <li>Present Simple и Present Continuous: чем они отличаются</li>
+      <li>State verbs: глаголы, которые обычно не используются с -ing (know, love, need и другие)</li>
+      <li>слова и выражения с урока</li>
+    </ul>
+    <p>В задании четыре части: Reminders, Core, Stretch и Quick Check. Сначала внимательно прочитай Reminders. Предложения составляй сам. Не используй приложения для тестов и ИИ. Если не знаешь слово, посмотри его в словаре.</p>
+    <p class="note">Всего примерно 40 минут. Можно остановиться и вернуться позже, но если закрыть страницу, ответы не сохранятся. В конце нажми кнопку, чтобы скопировать свои ответы.</p>
+  </div>
+</section>
+
+<section id="remind">
+  <div class="card rem">
+    <h3>Reminder Ex 1. Грамматика: Present Simple и Present Continuous</h3>
+    <p><b>Сначала задай себе вопрос:</b></p>
+    <ul>
+      <li>Это происходит всегда или каждый день? Тогда <b>Present Simple</b>.</li>
+      <li>Это происходит прямо сейчас? Тогда <b>Present Continuous</b>.</li>
+    </ul>
+    <div class="wrap">
+    <table>
+      <tr><th></th><th>Present Simple</th><th>Present Continuous</th></tr>
+      <tr><td class="k">Когда</td><td>привычки, факты, работа</td><td>прямо сейчас</td></tr>
+      <tr><td class="k">Слова-маркеры</td><td>always, usually, often, sometimes, rarely, never, every day</td><td>now, right now, at the moment, at present</td></tr>
+      <tr><td class="k">Формула</td><td>I / you / we / they + глагол<br>he / she / it + глагол + <b>s</b></td><td>I <b>am</b> / he, she, it <b>is</b> / we, you, they <b>are</b> + глагол + <b>ing</b></td></tr>
+      <tr><td class="k">Пример</td><td>I work from home.<br>He works from home.</td><td>I am working from home right now.<br>He is working from home now.</td></tr>
+      <tr><td class="k">Отрицание</td><td>I don't work from home.<br>He doesn't work from home.</td><td>I am not working.<br>He isn't working.</td></tr>
+      <tr><td class="k">Вопрос</td><td>Do you work from home?<br>Does he work from home?</td><td>Are you working now?<br>Is he working now?</td></tr>
+    </table>
+    </div>
+    <div class="box">How are you doing? и How is it going? тоже с <b>-ing</b>, потому что мы спрашиваем про «сейчас».</div>
+    <h4>Написание перед -ing</h4>
+    <ul>
+      <li>lie → ly<b>ing</b></li>
+      <li>sit → si<b>tt</b>ing, run → ru<b>nn</b>ing</li>
+    </ul>
+    <h4>Три частые ошибки</h4>
+    <ul>
+      <li><span class="no">✗</span> I am work from home. → <span class="ok">✓</span> I work from home. / I am working from home.</li>
+      <li><span class="no">✗</span> He work from home. → <span class="ok">✓</span> He works from home.</li>
+      <li><span class="no">✗</span> Does he is working? → <span class="ok">✓</span> Is he working? / Does he work?</li>
+    </ul>
+  </div>
+
+  <div class="card rem">
+    <h3>Reminder Ex 2. Грамматика: State verbs</h3>
+    <ul>
+      <li><b>Action verbs</b> (work, drink, play, write, sleep) — это действия. Их можно начать и закончить. У них есть форма с -ing.</li>
+      <li><b>State verbs</b> — это не действия. Они про голову (know, understand, remember, believe), про чувства и желания (need, want, love, hate, like, prefer) и про состояние (belong, seem, hear).</li>
+    </ul>
+    <div class="box"><b>Правило:</b> state verbs обычно не используются с -ing, даже когда есть <b>now</b> или <b>right now</b>. Используй Present Simple.</div>
+    <div class="wrap">
+    <table>
+      <tr><th><span style="color:#fff">✓ Правильно</span></th><th><span style="color:#fff">✗ Неправильно</span></th></tr>
+      <tr><td>I want a cup of coffee now.</td><td>I am wanting a cup of coffee now.</td></tr>
+      <tr><td>I always want a cup of coffee.</td><td></td></tr>
+      <tr><td>I know the answer.</td><td>I am knowing the answer.</td></tr>
+      <tr><td>Do you understand?</td><td>Are you understanding?</td></tr>
+    </table>
+    </div>
+    <h4>Одно слово now, два разных глагола</h4>
+    <ul>
+      <li>I am <b>drinking</b> coffee now. — это действие, Continuous.</li>
+      <li>I <b>want</b> coffee now. — это состояние, Simple.</li>
+    </ul>
+    <h4>Не забудь -s</h4>
+    <ul>
+      <li>He knows. She loves music. It belongs to me. He seems tired.</li>
+      <li>He doesn't know. Does she love music?</li>
+    </ul>
+  </div>
+
+  <div class="card rem">
+    <h3>Reminder Ex 3. Слова</h3>
+    <div class="wrap">
+    <table class="words">
+      <tr><td>How are you doing?</td><td>как ты?</td></tr>
+      <tr><td>How is it going?</td><td>как оно?</td></tr>
+      <tr><td>right now</td><td>прямо сейчас</td></tr>
+      <tr><td>simple</td><td>простой, просто</td></tr>
+      <tr><td>present</td><td>настоящее (время)</td></tr>
+      <tr><td>busy [бизи]</td><td>занятой</td></tr>
+      <tr><td>work from home</td><td>работать из дома</td></tr>
+      <tr><td>lie down</td><td>прилечь</td></tr>
+      <tr><td>lie</td><td>лежать</td></tr>
+      <tr><td>a cup of coffee</td><td>чашка кофе</td></tr>
+    </table>
+    </div>
+    <h4>State verbs</h4>
+    <div class="wrap">
+    <table class="words">
+      <tr><td>know [ноу]</td><td>знать. I know the answer.</td></tr>
+      <tr><td>understand [андэстэнд]</td><td>понимать. I understand this word.</td></tr>
+      <tr><td>remember [римэмбэ]</td><td>помнить. I remember your name.</td></tr>
+      <tr><td>believe [билив]</td><td>верить. I believe you.</td></tr>
+      <tr><td>need [нид]</td><td>нуждаться. We need water.</td></tr>
+      <tr><td>love [лав]</td><td>любить. I love music.</td></tr>
+      <tr><td>hate [хэйт]</td><td>ненавидеть. I hate cold weather.</td></tr>
+      <tr><td>prefer [префё]</td><td>предпочитать. I prefer tea to coffee.</td></tr>
+      <tr><td>belong [билонг]</td><td>принадлежать. This guitar belongs to my friend.</td></tr>
+      <tr><td>seem [сим]</td><td>казаться. You seem tired.</td></tr>
+    </table>
+    </div>
+  </div>
+</section>
+
+<section id="core">
+  <div class="card">
+    <h3>Core Ex 1. Simple or Continuous?</h3>
+    <p class="ins">Перетащи нужную форму в каждый пропуск. На телефоне нажми на слово, затем на пропуск. Нажми на слово в пропуске, чтобы вернуть его назад. Обрати внимание на слова-маркеры.</p>
+    <div class="bank" id="bank1"></div>
+    <div id="ex1"></div>
+  </div>
+
+  <div class="card">
+    <h3>Core Ex 2. State verbs</h3>
+    <p class="ins">Впиши в каждый пропуск подходящий глагол состояния в правильной форме. Все глаголы есть в Reminder Ex 3.</p>
+    <div id="ex2"></div>
+  </div>
+
+  <div class="card">
+    <h3>Core Ex 3. Words</h3>
+    <p class="ins">Перетащи нужное слово в каждый пропуск. На телефоне нажми на слово, затем на пропуск.</p>
+    <div class="bank" id="bank3"></div>
+    <div id="ex3"></div>
+  </div>
+
+  <div class="card">
+    <h3>Core Ex 4. Make your own sentences</h3>
+    <p class="ins">Составь предложение из слов. Добавь всё, что нужно: am / is / are, do / does, -s, -ing, not. Предложения 5 и 6 — вопросы.</p>
+    <div id="ex4"></div>
+  </div>
+</section>
+
+<section id="stretch">
+  <div class="card">
+    <h3>Stretch Ex 1. Usually and right now</h3>
+    <p class="ins">Напиши по одному предложению с каждым глаголом. В каждом предложении скажи, что ты делаешь обычно и что ты делаешь сейчас. Пример: <i>I usually teach English in the morning, but right now I am writing my homework.</i></p>
+    <div id="ex5"></div>
+  </div>
+  <div class="card">
+    <h3>Stretch Ex 2. Message to a friend</h3>
+    <p class="ins">Напиши сообщение другу, 6–8 предложений.</p>
+    <ul>
+      <li>Спроси, как у него дела.</li>
+      <li>Расскажи, где ты сейчас и что ты делаешь.</li>
+      <li>Расскажи, что ты обычно делаешь по утрам.</li>
+      <li>Используй минимум два глагола состояния: love, hate, prefer, need, want.</li>
+    </ul>
+    <textarea class="full" style="min-height:160px" data-label="Stretch Ex 2. Message to a friend"></textarea>
+  </div>
+</section>
+
+<section id="check">
+  <div class="card">
+    <h3>Quick Check Ex 1. Find the mistake</h3>
+    <p class="ins">В каждом предложении одна ошибка. Напиши правильное предложение.</p>
+    <div id="ex6"></div>
+  </div>
+  <div class="card">
+    <h3>Отправь свои ответы</h3>
+    <p class="ins">Нажми на кнопку и вставь ответы в чат с учителем.</p>
+    <button class="btn" id="copy">Скопировать мои ответы</button>
+    <p class="hint" id="copied"></p>
+    <textarea id="out" style="display:none;min-height:220px" readonly></textarea>
+  </div>
+</section>
+
+</main>
+
+<script>
+const TABS=[["welcome","Welcome",""],["remind","Reminders","10 мин"],["core","Core","17 мин"],["stretch","Stretch","10 мин"],["check","Quick Check","5 мин"]];
+const tabsEl=document.getElementById('tabs');
+TABS.forEach(([id,name,min],i)=>{
+  const b=document.createElement('button');b.className='tab'+(i==0?' on':'');
+  b.innerHTML=name+(min?'<small>'+min+'</small>':'');
+  b.onclick=()=>{document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));b.classList.add('on');
+    document.querySelectorAll('section').forEach(s=>s.classList.remove('on'));document.getElementById(id).classList.add('on');window.scrollTo(0,0)};
+  tabsEl.appendChild(b);
+});
+document.getElementById('welcome').classList.add('on');
+
+function item(n,html){const d=document.createElement('div');d.className='item';d.innerHTML='<span class="num">'+n+'.</span><div class="line">'+html+'</div>';return d}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* Drag and drop with shuffled sentences AND shuffled bank.
+   No word may sit at the same position as the sentence it belongs to. */
+let selected=null;
+function makeDnD(prefix,bankId,boxId,rows){
+  // rows: [pre, answer, post]
+  let items,chips,tries=0;
+  do{
+    items=shuffle(rows);
+    chips=shuffle(rows.map(r=>r[1]));
+    tries++;
+  }while(tries<500 && chips.some((c,i)=>c===items[i][1]));
+  const bank=document.getElementById(bankId);
+  function mkChip(t){
+    const c=document.createElement('span');c.className='chip';c.textContent=t;c.draggable=true;
+    c.addEventListener('dragstart',()=>{window._drag=c});
+    c.addEventListener('click',ev=>{ev.stopPropagation();
+      if(c.parentElement.classList.contains('slot')){bank.appendChild(c);c.classList.remove('sel');selected=null;return}
+      if(selected&&selected!==c)selected.classList.remove('sel');
+      if(selected===c){c.classList.remove('sel');selected=null;return}
+      selected=c;c.classList.add('sel')});
+    c._bank=bank;
+    return c}
+  chips.forEach(t=>bank.appendChild(mkChip(t)));
+  bank.addEventListener('dragover',e=>e.preventDefault());
+  bank.addEventListener('drop',e=>{e.preventDefault();if(window._drag&&window._drag._bank===bank)bank.appendChild(window._drag)});
+  function place(slot,chip){
+    if(chip._bank!==bank)return;
+    const old=slot.querySelector('.chip');if(old)bank.appendChild(old);
+    slot.appendChild(chip);chip.classList.remove('sel');selected=null}
+  const box=document.getElementById(boxId);
+  items.forEach((r,i)=>{
+    const label=prefix+'.'+(i+1)+' '+r[0]+'___'+r[2];
+    const slot='<span class="slot" data-label="'+label.replace(/"/g,'&quot;')+'"></span>';
+    box.appendChild(item(i+1,r[0]+slot+r[2]));
+  });
+  box.querySelectorAll('.slot').forEach(s=>{
+    s.addEventListener('dragover',e=>{e.preventDefault();s.classList.add('over')});
+    s.addEventListener('dragleave',()=>s.classList.remove('over'));
+    s.addEventListener('drop',e=>{e.preventDefault();s.classList.remove('over');if(window._drag)place(s,window._drag)});
+    s.addEventListener('click',()=>{if(selected)place(s,selected)});
+  });
+}
+
+/* Core Ex 1 */
+makeDnD('Core Ex 1','bank1','ex1',[
+  ["",         "work",          " from home. I never go to the office."],
+  ["He ",      "works",         " from home every day."],
+  ["Right now I ","am working", " from home."],
+  ["My sister ","doesn't work", " in an office. She works at home every day."],
+  ["My friends ","are working", " from home today. It is raining."],
+  ["They ",    "don't work",    " from home. They always go to the office."],
+  ["He is on holiday. He ","isn't working"," at the moment."],
+  ["Where is Anna? She ","is working"," from home today."]
+].map(r=>r[0]==="" ? ["I ",r[1],r[2]] : r));
+
+/* Core Ex 2: typed, no word bank */
+const ex2=[
+  ["Do you "," Anna? Yes, she is my best friend.","know"],
+  ["Please say it again. I don't "," you.","understand"],
+  ["I "," my first guitar lesson. It was ten years ago.","remember"],
+  ["He says the story is true. I "," him.","believe"],
+  ["My phone is off. I "," a charger right now.","need"],
+  ["My family is the best. I "," my family very much.","love"],
+  ["I "," cold weather. I like hot summer.","hate"],
+  ["I "," tea to coffee.","prefer"],
+  ["Whose guitar is this? It "," to my friend.","belongs"],
+  ["He looks sad. He "," unhappy today.","seems"]
+];
+ex2.forEach((e,i)=>{
+  const lab=('Core Ex 2.'+(i+1)+' '+e[0]+'___'+e[1]).replace(/"/g,'&quot;');
+  document.getElementById('ex2').appendChild(item(i+1,e[0]+'<input type="text" class="gap" data-label="'+lab+'" autocomplete="off" autocapitalize="off" spellcheck="false">'+e[1]));
+});
+
+/* Core Ex 3 */
+makeDnD('Core Ex 3','bank3','ex3',[
+  ["I can't talk now. I am ","busy","."],
+  ["I am tired. I want to ","lie down"," on the sofa."],
+  ["Look! The cat is ","lying"," on the bed."],
+  ["I want a ","cup"," of coffee."],
+  ["I can't talk. I am working from home ","right now","."],
+  ["How ","are"," you doing?"],
+  ["How ","is"," it going?"]
+]);
+
+/* Core Ex 4 */
+["I / work from home / every day","I / work from home / right now","my friend / not work from home / on Fridays","he / want / a cup of coffee / now","you / understand / this word","she / work from home / right now"].forEach((t,i)=>{
+  document.getElementById('ex4').appendChild(item(i+1,'<span class="cue">'+t+'</span><textarea data-label="Core Ex 4.'+(i+1)+' '+t+'"></textarea>'));
+});
+
+/* Stretch Ex 1 */
+["drink","listen to","play","sleep"].forEach((v,i)=>{
+  document.getElementById('ex5').appendChild(item(i+1,'<span class="cue">'+v+'</span><textarea data-label="Stretch Ex 1.'+(i+1)+' '+v+'"></textarea>'));
+});
+
+/* Quick Check */
+["I am knowing the answer.","He work from home every day.","I work from home right now.","Are you understanding this word?","She is lieing on the sofa."].forEach((t,i)=>{
+  document.getElementById('ex6').appendChild(item(i+1,'<div class="bad">'+t+'</div><input type="text" class="full" data-label="Quick Check Ex 1.'+(i+1)+' '+t+'" autocomplete="off" spellcheck="false">'));
+});
+
+/* Copy answers */
+document.getElementById('copy').onclick=()=>{
+  const lines=[];
+  document.querySelectorAll('[data-label]').forEach(el=>{
+    let v='';
+    if(el.classList.contains('slot')){const c=el.querySelector('.chip');v=c?c.textContent:''}
+    else{v=(el.value||'').trim()}
+    lines.push(el.dataset.label+': '+(v||'____'));
+  });
+  const text='Homework: Present Simple vs Continuous and State Verbs\n'+lines.join('\n');
+  const out=document.getElementById('out');out.value=text;out.style.display='block';
+  const msg=document.getElementById('copied');
+  if(navigator.clipboard){navigator.clipboard.writeText(text).then(()=>msg.textContent='Скопировано. Вставь в чат.',()=>{out.select();msg.textContent='Выдели текст ниже и скопируй сам.'})}
+  else{out.select();msg.textContent='Выдели текст ниже и скопируй сам.'}
+};
+</script>
+</body>
+</html>

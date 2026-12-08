@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homework: Halloween</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FBF6EC;--white:#fff;--brown:#7A5230;--brown-d:#5B3B20;--line:#E6DAC6;--soft:#F3EADA;--ink:#2E2418}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:'Atkinson Hyperlegible',system-ui,sans-serif;font-size:18px;line-height:1.5}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;color:var(--brown-d);margin:0 0 .4em}
+header{padding:24px 20px 8px;max-width:900px;margin:0 auto}
+header h1{font-size:1.7rem}
+header p{margin:0;color:#6b5a46}
+nav{position:sticky;top:0;background:var(--cream);z-index:5;border-bottom:1px solid var(--line)}
+.tabs{max-width:900px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:10px 20px}
+.tab{border:1px solid var(--line);background:var(--white);color:var(--brown-d);border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
+.tab small{font-weight:400;color:#8a7760;margin-left:4px}
+.tab.on{background:var(--brown);color:#fff;border-color:var(--brown)}
+.tab.on small{color:#f0e2cf}
+main{max-width:900px;margin:0 auto;padding:16px 20px 60px}
+section{display:none}section.on{display:block}
+.card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:0 0 16px}
+.card h3{font-size:1.1rem}
+.card .ins{margin:0 0 12px;color:#4b3d2d}
+.card.rem{background:var(--soft)}
+ul{margin:.3em 0 .3em 1.2em;padding:0}
+li{margin:.3em 0}
+table{border-collapse:collapse;width:100%}
+td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.wl td:first-child{font-weight:700;color:var(--brown-d);width:46%}
+.item{display:flex;gap:10px;align-items:baseline;margin:12px 0}
+.num{font-weight:700;color:var(--brown);min-width:1.8em}
+.lineb{flex:1;min-width:0}
+input[type=text],textarea,select{font:inherit;font-size:17px;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;background:#fffdf9;color:var(--ink);max-width:100%}
+input[type=text]:focus,textarea:focus,select:focus{outline:2px solid var(--brown);border-color:var(--brown)}
+.full{width:100%}
+textarea{width:100%;min-height:70px;resize:vertical}
+select{min-width:9em}
+.vb{display:inline-block;margin-left:6px;padding:1px 10px;border-radius:8px;background:var(--soft);color:var(--brown-d);font-weight:700;font-size:.9rem}
+.use{margin:2px 0 6px;font-size:.92rem;color:#7a6850}
+.bank{display:flex;flex-wrap:wrap;gap:8px;background:var(--soft);border:1px dashed var(--brown);border-radius:12px;padding:10px;margin:0 0 12px;min-height:54px}
+.chip{background:var(--brown);color:#fff;border-radius:10px;padding:6px 12px;font-weight:700;cursor:grab;user-select:none;border:2px solid var(--brown);text-align:left}
+.chip.sel{outline:3px solid #C9A47A;background:var(--brown-d)}
+.slot{display:inline-block;min-width:6.5em;min-height:2em;border-bottom:2.5px solid var(--brown);margin:0 4px;text-align:center;vertical-align:bottom;background:#fffdf9;border-radius:6px 6px 0 0;padding:0 4px}
+.slot.wide{display:block;width:100%;margin:6px 0 0;min-height:2.6em;border:1.5px dashed var(--brown);border-radius:10px;padding:4px 6px;text-align:left}
+.slot.over{background:var(--soft)}
+.slot .chip{padding:1px 10px;cursor:pointer}
+.slot.wide .chip{padding:3px 10px;font-weight:400}
+.btn{display:inline-block;background:var(--brown);color:#fff;border:0;border-radius:12px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--brown-d)}
+.note{font-size:.9rem;color:#7a6850}
+.wc{font-size:.9rem;color:#7a6850;margin-top:4px}
+.rg{display:flex;flex-wrap:wrap;gap:8px}
+.rg.col{flex-direction:column;gap:0}
+.opt{display:block;margin:4px 0;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fffdf9;cursor:pointer}
+.opt input{margin-right:8px;accent-color:var(--brown)}
+.q{margin:14px 0 6px;font-weight:700}
+.t3 td:first-child{width:36%}
+.t3 input{width:100%}
+.t3 small{display:block;font-weight:400;color:#7a6850}
+.bad-s{font-weight:700;color:var(--brown-d);margin-bottom:6px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Homework: Halloween</h1>
+  <p>General English · A2</p>
+</header>
+<nav><div class="tabs" id="tabs"></div></nav>
+<main>
+
+<section id="welcome">
+  <div class="card">
+    <h2>Welcome</h2>
+    <p>This homework is about the Halloween article from the lesson. This is the original article:</p>
+    <p><a class="btn" href="https://learnenglishteens.britishcouncil.org/study-break/magazine-zone/halloween" target="_blank" rel="noopener">Open the article</a></p>
+    <p>You practise:</p>
+    <ul>
+      <li>Reading: the Halloween article</li>
+      <li>Vocabulary: new words and three irregular verbs</li>
+      <li>Grammar: future forms, Present Perfect, Past Simple, Passive, and be, have, do</li>
+    </ul>
+    <p>There are six parts: Reminders, Reading, Vocabulary, Grammar, Stretch and Quick Check. Try every item, even if you are not sure.</p>
+    <p class="note">It takes about 75 minutes. You can stop and come back later, but if you close the page, your answers are not saved. At the end, press the button to copy your answers and paste them into the chat.</p>
+  </div>
+</section>
+
+<section id="remind">
+  <div class="card rem">
+    <h3>Reminder Ex 1. Grammar</h3>
+    <p><b>Future forms</b></p>
+    <ul>
+      <li><b>will + verb:</b> a decision now, or an idea about the future. <i>I think you will like this film.</i></li>
+      <li><b>be going to + verb:</b> a plan, or you can see it will happen. <i>Look at the sky! It is going to snow.</i></li>
+      <li><b>Present Continuous:</b> an arrangement with a time. <i>I am visiting my uncle on Friday.</i></li>
+      <li><b>Present Simple:</b> a timetable. <i>The train leaves at 8 am.</i></li>
+      <li><b>Shall I / Shall we:</b> an offer or a suggestion. <i>Shall I open the window?</i></li>
+    </ul>
+    <p><b>Present Perfect</b> = have / has + V3</p>
+    <ul>
+      <li>Life experience: ever, never. <i>I have seen that film three times.</i></li>
+      <li>Just, already, yet. <i>She has just left.</i></li>
+      <li>For and since. <i>They have lived here since 2018.</i></li>
+    </ul>
+    <p><b>Past Simple</b> = a finished time: yesterday, last year, in 2010. <i>I met him yesterday.</i></p>
+    <p><b>Passive</b> = be + V3</p>
+    <ul>
+      <li>Present Simple: <i>English is spoken in many countries.</i></li>
+      <li>Past Simple: <i>The window was broken yesterday.</i></li>
+      <li>Present Continuous: <i>The road is being repaired now.</i></li>
+    </ul>
+    <p><b>Be, have, do</b></p>
+    <ul>
+      <li>be = am, is, are, was, were. have = have, has. do = do, does, did.</li>
+      <li>They help us make questions and negatives. <i>Did you go? She does not like it.</i></li>
+    </ul>
+  </div>
+  <div class="card rem">
+    <h3>Reminder Ex 2. Words</h3>
+    <table class="wl">
+      <tr><td>CE (current era)</td><td>наша эра</td></tr>
+      <tr><td>BCE (before current era)</td><td>до н.э.</td></tr>
+      <tr><td>ancient [эншэнт]</td><td>древний</td></tr>
+      <tr><td>relative</td><td>родственник</td></tr>
+      <tr><td>related to</td><td>связан с</td></tr>
+      <tr><td>return</td><td>вернуться</td></tr>
+      <tr><td>native</td><td>коренной</td></tr>
+      <tr><td>candle</td><td>свеча</td></tr>
+      <tr><td>knock</td><td>стучаться</td></tr>
+      <tr><td>treat</td><td>угощение</td></tr>
+      <tr><td>quarter [куотэр]</td><td>четверть</td></tr>
+      <tr><td>skull [скал]</td><td>череп</td></tr>
+      <tr><td>light – lit – lit</td><td>поджечь</td></tr>
+      <tr><td>wear – wore – worn</td><td>носить одежду</td></tr>
+      <tr><td>bring – brought – brought</td><td>принести</td></tr>
+    </table>
+    <p><b>Words from the party talk</b></p>
+    <table class="wl">
+      <tr><td>handle</td><td>справиться</td></tr>
+      <tr><td>dough [доу]</td><td>тесто</td></tr>
+      <tr><td>from</td><td>из чего-то</td></tr>
+      <tr><td>add</td><td>добавить</td></tr>
+      <tr><td>left</td><td>осталось</td></tr>
+      <tr><td>leftover</td><td>остатки</td></tr>
+      <tr><td>chip in</td><td>скидываться</td></tr>
+      <tr><td>wonder</td><td>задаваться вопросом</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="reading">
+  <div class="card">
+    <h3>Reading Ex 1. True or false</h3>
+    <p class="ins">Read the article again. Then choose True or False for each sentence.</p>
+    <p><a class="btn" href="https://learnenglishteens.britishcouncil.org/study-break/magazine-zone/halloween" target="_blank" rel="noopener">Open the article</a></p>
+    <div id="e-r1"></div>
+  </div>
+</section>
+
+<section id="voc">
+  <div class="card">
+    <h3>Vocabulary Ex 1. Match the meanings</h3>
+    <p class="ins">Drag the correct meaning to each word. On a phone, tap the meaning, then tap the box under the word. Tap a meaning in a box to take it back.</p>
+    <div class="bank" id="b-v1"></div>
+    <div id="e-v1"></div>
+  </div>
+  <div class="card">
+    <h3>Vocabulary Ex 2. Complete the sentences</h3>
+    <p class="ins">Drag a word to each gap. Two words are not used. On a phone, tap the word, then tap the gap.</p>
+    <div class="bank" id="b-v2"></div>
+    <div id="e-v2"></div>
+  </div>
+  <div class="card">
+    <h3>Vocabulary Ex 3. Irregular verbs</h3>
+    <p class="ins">Part A. Write the Past Simple and the Past Participle of each verb. Try first, then check in the Reminders tab.</p>
+    <table class="t3" id="t3"></table>
+    <p class="ins" style="margin-top:16px">Part B. Write the correct form of the verb. Some sentences need the Past Simple, some need the Past Participle, and some need the -ing form.</p>
+    <div id="e-v3"></div>
+  </div>
+</section>
+
+<section id="gram">
+  <div class="card">
+    <h3>Grammar Ex 1. Future forms</h3>
+    <p class="ins">Write the correct future form of the verb in each gap.</p>
+    <div id="e-g1"></div>
+  </div>
+  <div class="card">
+    <h3>Grammar Ex 2. Present Perfect</h3>
+    <p class="ins">Write the correct Present Perfect form of the verb.</p>
+    <div id="e-g2"></div>
+  </div>
+  <div class="card">
+    <h3>Grammar Ex 3. Past Simple or Present Perfect</h3>
+    <p class="ins">Choose the correct answer for each sentence.</p>
+    <div id="e-g3"></div>
+  </div>
+  <div class="card">
+    <h3>Grammar Ex 4. Passive voice</h3>
+    <p class="ins">Rewrite each sentence in the passive. Write the whole sentence.</p>
+    <div id="e-g4"></div>
+  </div>
+  <div class="card">
+    <h3>Grammar Ex 5. Be, have, do</h3>
+    <p class="ins">Drag a word to each gap. Two words are not used. On a phone, tap the word, then tap the gap.</p>
+    <div class="bank" id="b-g5"></div>
+    <div id="e-g5"></div>
+  </div>
+</section>
+
+<section id="str">
+  <div class="card">
+    <h3>Stretch Ex 1. Answer the questions</h3>
+    <p class="ins">Answer each question in a full sentence. Use the grammar written under the question.</p>
+    <div id="e-s1"></div>
+  </div>
+  <div class="card">
+    <h3>Stretch Ex 2. Write an email</h3>
+    <p class="ins">Write an email to your sister in Australia. Write at least 80 words about a holiday or a party that you like. Use:</p>
+    <ul>
+      <li>one future form</li>
+      <li>one Present Perfect sentence</li>
+      <li>one passive sentence</li>
+      <li>at least four new words from the lesson</li>
+    </ul>
+    <textarea id="wr" data-label="Stretch Ex 2" style="min-height:200px"></textarea>
+    <div class="wc" id="wc">0 words</div>
+  </div>
+</section>
+
+<section id="qc">
+  <div class="card">
+    <h3>Quick Check Ex 1. Choose the answer</h3>
+    <p class="ins">Choose one answer for each question.</p>
+    <div id="e-qc"></div>
+  </div>
+  <div class="card">
+    <h3>Send your answers to your teacher</h3>
+    <p class="ins">Press the button, then paste your answers into the chat.</p>
+    <button class="btn" id="copy">Copy my answers</button>
+    <p class="note" id="copied"></p>
+    <textarea id="out" style="display:none;min-height:200px" readonly></textarea>
+  </div>
+</section>
+
+</main>
+<script>
+const TABS=[["welcome","Welcome",""],["remind","Reminders","5 min"],["reading","Reading","10 min"],["voc","Vocabulary","15 min"],["gram","Grammar","25 min"],["str","Stretch","15 min"],["qc","Quick Check","5 min"]];
+const tabsEl=document.getElementById('tabs');
+TABS.forEach(([id,name,min],i)=>{
+  const b=document.createElement('button');b.className='tab'+(i==0?' on':'');
+  b.innerHTML=name+(min?'<small>'+min+'</small>':'');
+  b.onclick=()=>{document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));b.classList.add('on');
+    document.querySelectorAll('section').forEach(s=>s.classList.remove('on'));document.getElementById(id).classList.add('on');window.scrollTo(0,0)};
+  tabsEl.appendChild(b);
+});
+document.getElementById('welcome').classList.add('on');
+
+function item(n,html){const d=document.createElement('div');d.className='item';d.innerHTML='<span class="num">'+n+'.</span><div class="lineb">'+html+'</div>';return d}
+const inp=(l,w)=>'<input type="text" style="width:'+w+'em" data-label="'+l+'" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">';
+const vb=v=>'<span class="vb">'+v+'</span>';
+
+/* shuffle: the word bank is never in the same order as the answers */
+function mix(a){
+  let b,tries=0;
+  do{
+    b=a.slice();
+    for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}
+    tries++;
+  }while(tries<100&&b.filter((x,i)=>x===a[i]).length>0);
+  return b}
+
+/* drag and drop with tap to place */
+let selected=null;
+function mkChip(t,bank){
+  const c=document.createElement('span');c.className='chip';c.textContent=t;c.draggable=true;c._bank=bank;
+  c.addEventListener('dragstart',ev=>{try{ev.dataTransfer.setData('text/plain','x')}catch(e){}window._drag=c});
+  c.addEventListener('click',ev=>{ev.stopPropagation();
+    if(c.parentElement.classList.contains('slot')){c._bank.appendChild(c);c.classList.remove('sel');selected=null;return}
+    if(selected&&selected!==c)selected.classList.remove('sel');
+    if(selected===c){selected=null;c.classList.remove('sel');return}
+    selected=c;c.classList.add('sel')});
+  return c}
+function dd(id,chips,rows,label,wide){
+  const bank=document.getElementById('b-'+id),host=document.getElementById('e-'+id);
+  mix(chips).forEach(t=>bank.appendChild(mkChip(t,bank)));
+  bank.addEventListener('dragover',e=>e.preventDefault());
+  bank.addEventListener('drop',e=>{e.preventDefault();if(window._drag&&window._drag._bank===bank)bank.appendChild(window._drag)});
+  rows.forEach((r,i)=>{
+    const slot='<span class="slot'+(wide?' wide':'')+'" data-label="'+label+'.'+(i+1)+(r[2]?' '+r[2]:'')+'"></span>';
+    host.appendChild(item(i+1,r[0]+slot+r[1]));
+  });
+  host.querySelectorAll('.slot').forEach(s=>{
+    const put=c=>{if(c._bank!==bank)return;const old=s.querySelector('.chip');if(old&&old!==c)old._bank.appendChild(old);s.appendChild(c);c.classList.remove('sel');selected=null};
+    s.addEventListener('dragover',e=>{e.preventDefault();s.classList.add('over')});
+    s.addEventListener('dragleave',()=>s.classList.remove('over'));
+    s.addEventListener('drop',e=>{e.preventDefault();s.classList.remove('over');if(window._drag)put(window._drag)});
+    s.addEventListener('click',()=>{if(selected)put(selected)});
+  });
+}
+function radios(name,label,opts,col){
+  const w=document.createElement('div');w.className='rg'+(col?' col':'');w.dataset.label=label;
+  opts.forEach(o=>{const l=document.createElement('label');l.className='opt';const i=document.createElement('input');i.type='radio';i.name=name;i.value=o;l.appendChild(i);l.appendChild(document.createTextNode(o));w.appendChild(l)});
+  return w}
+
+/* Reading Ex 1 */
+[
+ "The Celts celebrated Samhain on 1 October.",
+ "Orange is related to death.",
+ "People wore animal skin at Samhain.",
+ "Irish people brought their traditions to America in the 1800s.",
+ "Pumpkins are harder to carve than turnips.",
+ "A quarter of the year's sweets in the USA are sold on Halloween."
+].forEach((t,i)=>{
+  const d=item(i+1,'<div style="margin-bottom:6px">'+t+'</div>');
+  d.querySelector('.lineb').appendChild(radios('r'+i,'Reading Ex 1.'+(i+1),['True','False'],false));
+  document.getElementById('e-r1').appendChild(d);
+});
+
+/* Vocabulary Ex 1: words, then meanings (answer order = word order) */
+const w1=["ancient","relative","native","candle","knock","treat","quarter","skull"];
+const m1=[
+ "very old, from a long time ago",
+ "a person in your family",
+ "from the place where you were born, or where your people have lived for a very long time",
+ "a stick of wax that gives light when you burn it",
+ "to hit a door with your hand to make a sound",
+ "a small gift that you give or get to be nice, like sweets",
+ "one of four equal parts of something",
+ "the bones of your head"
+];
+dd('v1',m1,w1.map(w=>["<b>"+w+"</b>","",w]),'Vocabulary Ex 1',true);
+
+/* Vocabulary Ex 2 (answer order = article order, plus two extra words) */
+dd('v2',["BCE","ancient","related to","return","native","candle","knock","treat","quarter","skull","relative","CE"],[
+ ["The Celts lived in Britain and Ireland from about 1000 ","."],
+ ["The pyramids are an "," building."],
+ ["Orange is "," harvest time."],
+ ["The Celts believed that ghosts could "," to earth for one night."],
+ ["The "," Americans celebrated the end of the harvest."],
+ ["People put a "," inside the pumpkin."],
+ ["Children "," on the door and say Trick or treat."],
+ ["I gave the children a sweet ","."],
+ ["A "," of the year's sweets in the USA are sold on Halloween."],
+ ["In Mexico, people paint a "," on their faces."]
+],'Vocabulary Ex 2');
+
+/* Vocabulary Ex 3 */
+const t3=document.getElementById('t3');
+t3.innerHTML='<tr><th>Verb</th><th>Past Simple</th><th>Past Participle</th></tr>'+
+ [["light","поджечь"],["wear","носить одежду"],["bring","принести"]].map(r=>
+  '<tr><td><b>'+r[0]+'</b><small>'+r[1]+'</small></td><td>'+inp('Vocabulary Ex 3 Part A '+r[0]+' Past Simple',6)+'</td><td>'+inp('Vocabulary Ex 3 Part A '+r[0]+' Past Participle',6)+'</td></tr>').join('');
+[
+ ["Last night my sister "," a long black dress.","wear"],
+ ["Last Friday the children "," sweets to school.","bring"],
+ ["Dad "," the candles when the lights went out.","light"],
+ ["I have never "," a mask before.","wear"],
+ ["She has "," her cousin to the party.","bring"],
+ ["The big fire was "," at midnight.","light"],
+ ["This mask is "," only on 31 October.","wear"],
+ ["Look! She is "," a skull mask now.","wear"],
+ ["Have you ever "," a fire in a forest?","light"],
+ ["We are "," sweets to the party tonight.","bring"]
+].forEach((r,i)=>document.getElementById('e-v3').appendChild(item(i+1,r[0]+inp('Vocabulary Ex 3 Part B.'+(i+1),7)+r[1]+vb(r[2]))));
+
+/* Grammar Ex 1 */
+[
+ ["Look at those dark clouds! It "," soon.","rain"],
+ ["The Halloween film "," at 7 pm tomorrow. It is on the cinema timetable.","start"],
+ ["I "," my friends on Saturday. We have bought the tickets.","meet"],
+ ["I think children "," these sweets.","love"],
+ ["My sister "," to the party next week. She has already told us.","not come"],
+ ["We have decided: next year we "," a pumpkin lantern.","make"]
+].forEach((r,i)=>document.getElementById('e-g1').appendChild(item(i+1,r[0]+inp('Grammar Ex 1.'+(i+1),10)+r[1]+vb(r[2]))));
+[
+ ["", " I "," you with the candles?","help"],
+ ["\"I have no candles.\" \"Don't worry, I "," some for you.\"","buy"]
+].forEach((r,i)=>{
+  const n=i+7;
+  const h=i==0?inp('Grammar Ex 1.'+n+' a',6)+' I '+inp('Grammar Ex 1.'+n+' b',6)+' you with the candles?'+vb('help')
+              :r[0]+inp('Grammar Ex 1.'+n,8)+r[1]+vb('buy');
+  document.getElementById('e-g1').appendChild(item(n,h));
+});
+
+/* Grammar Ex 2 */
+[
+ ["I ",0," never ",1," a Halloween costume.","wear"],
+ [null,0," you ever ",1," a candle in a pumpkin?","light"],
+ ["She ",0," just ",1," the sweets to the party.","bring"],
+ ["They ",0," not ",1," from the trip yet.","return"],
+ ["How long ",0," you ",1," your neighbours?","know"],
+ ["We ",0," in this house since 2020.",null,null,"live"],
+ ["He ",0," already ",1," on three doors.","knock"]
+].forEach((r,i)=>{
+  const n=i+1;let h='';
+  if(i==5){h='We '+inp('Grammar Ex 2.'+n+' a',6)+' '+inp('Grammar Ex 2.'+n+' b',6)+' in this house since 2020.'+vb('live')}
+  else if(i==1){h=inp('Grammar Ex 2.'+n+' a',5)+' you ever '+inp('Grammar Ex 2.'+n+' b',5)+' a candle in a pumpkin?'+vb('light')}
+  else{h=r[0]+inp('Grammar Ex 2.'+n+' a',5)+r[2]+inp('Grammar Ex 2.'+n+' b',6)+r[4]+vb(r[5])}
+  document.getElementById('e-g2').appendChild(item(n,h));
+});
+
+/* Grammar Ex 3 */
+[
+ ["The Celts %% Samhain on 1 November.",["have celebrated","celebrated"]],
+ ["I %% to Mexico.",["have never been","never was"]],
+ ["We %% the museum last Sunday.",["visited","have visited"]],
+ ["She %% here for ten years, and she still lives here.",["lived","has lived"]],
+ ["When %% this skull mask?",["have you bought","did you buy"]]
+].forEach((r,i)=>{
+  const n=i+1,sel=document.createElement('select');sel.dataset.label='Grammar Ex 3.'+n;
+  const o0=document.createElement('option');o0.value='';o0.textContent='choose';sel.appendChild(o0);
+  r[1].forEach(o=>{const e=document.createElement('option');e.value=o;e.textContent=o;sel.appendChild(e)});
+  const d=item(n,'');const l=d.querySelector('.lineb');
+  const p=r[0].split('%%');l.appendChild(document.createTextNode(p[0]));l.appendChild(sel);l.appendChild(document.createTextNode(p[1]));
+  document.getElementById('e-g3').appendChild(d);
+});
+
+/* Grammar Ex 4 */
+[
+ "People light a big fire at the festival.",
+ "The Celts celebrated Samhain on 1 November.",
+ "People sell a quarter of the year's sweets on this day.",
+ "The Celts carved faces into turnips.",
+ "Someone is carving the pumpkin now."
+].forEach((t,i)=>document.getElementById('e-g4').appendChild(item(i+1,'<div class="bad-s">'+t+'</div><input type="text" class="full" data-label="Grammar Ex 4.'+(i+1)+'" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">')));
+
+/* Grammar Ex 5 (answer order = sentence order, plus two extra words) */
+dd('g5',["did","does","are","has","didn't","were","have","do","is","don't"],[
+ [""," you celebrate Halloween last year?"],
+ ["She "," not like scary films."],
+ ["They "," looking at the skull now."],
+ [""," he ever worn a costume?"],
+ ["We "," go trick-or-treating last night. It was raining."],
+ ["The sweets "," sold in the shop yesterday."],
+ ["I "," got a candle."],
+ [""," the children knock on doors in your country?"]
+],'Grammar Ex 5');
+
+/* Stretch Ex 1 */
+[
+ ["Why did the Celts wear masks?","Past Simple and because"],
+ ["How is Halloween celebrated in your country?","Passive"],
+ ["Have you ever been to a party in a costume?","Present Perfect"],
+ ["What are you going to do next weekend?","going to"],
+ ["What are you doing on Saturday evening?","Present Continuous"],
+ ["Do you think more people will celebrate Halloween in ten years? Why?","will"]
+].forEach((q,i)=>document.getElementById('e-s1').appendChild(item(i+1,'<div><b>'+q[0]+'</b></div><div class="use">Use: '+q[1]+'</div><textarea data-label="Stretch Ex 1.'+(i+1)+'"></textarea>')));
+
+document.getElementById('wr').addEventListener('input',e=>{
+  const n=(e.target.value.trim().match(/\S+/g)||[]).length;
+  document.getElementById('wc').textContent=n+' words';
+});
+
+/* Quick Check */
+[
+ ["The film ___ at 9 pm tonight.",["starts","will start","is going start"]],
+ ["Which sentence is correct?",["I have seen him yesterday.","I have saw him.","I saw him yesterday."]],
+ ["A big fire ___ by the Celts.",["lit","was lit","is lighting"]],
+ ["___ she ever worn a skull mask?",["Did","Is","Has"]],
+ ["She bought tickets. She ___ the film on Saturday.",["is seeing","will see","sees"]]
+].forEach((q,i)=>{
+  const d=document.createElement('div');d.innerHTML='<div class="q">'+(i+1)+'. '+q[0]+'</div>';
+  d.appendChild(radios('qc'+i,'Quick Check Ex 1.'+(i+1),q[1],true));
+  document.getElementById('e-qc').appendChild(d);
+});
+
+/* Copy answers */
+document.getElementById('copy').onclick=()=>{
+  const lines=[];
+  document.querySelectorAll('[data-label]').forEach(el=>{
+    let v='';
+    if(el.classList.contains('slot')){const c=el.querySelector('.chip');v=c?c.textContent:''}
+    else if(el.classList.contains('rg')){const c=el.querySelector('input:checked');v=c?c.value:''}
+    else v=(el.value||'').trim();
+    lines.push(el.dataset.label+': '+(v||'____'));
+  });
+  const text='Homework: Halloween\n'+lines.join('\n');
+  const out=document.getElementById('out');out.value=text;out.style.display='block';
+  const msg=document.getElementById('copied');
+  if(navigator.clipboard){navigator.clipboard.writeText(text).then(()=>msg.textContent='Copied. Paste it into the chat.',()=>{out.select();msg.textContent='Select the text below and copy it yourself.'})}
+  else{out.select();msg.textContent='Select the text below and copy it yourself.'}
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A2 Homework: Passive and Future Review</title>
+<style>
+:root{color-scheme:light;--ink:#111;--paper:#fff;--soft:#F5F5F4;--line:#D9D9D6;--green:#0A7B34;--green-t:#E5F6EC;--red:#C4122F;--red-t:#FDE9EC;--purple:#6A2FB5;--purple-t:#EFE7FB;--mute:#555}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0 14px}
+.wrap{max-width:1180px;margin:0 auto;padding:44px 0 48px}
+h1,h2,h3,p{margin:0}
+/* header card */
+.hdr{background:var(--ink);color:#fff;border-radius:18px;padding:18px 24px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.hdr h1{font-size:1.8rem;line-height:1.1;letter-spacing:-.01em}
+.hdr p{color:#cfcfcf;margin-top:6px}
+.meta{text-align:right;color:#cfcfcf;font-size:.95rem}
+.meta b{color:#fff}
+/* tabs */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 6px}
+.tab{border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:6px 15px;font:inherit;font-weight:700;cursor:pointer}
+.tab.on{background:var(--ink);color:#fff}
+.pane{display:none}.pane.on{display:block}
+/* section headings */
+h2.sec{display:flex;align-items:center;gap:10px;font-size:1.05rem;text-transform:uppercase;letter-spacing:.07em;border-bottom:3px solid var(--ink);padding-bottom:6px;margin:22px 0 10px}
+.n{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;align-items:center;justify-content:center;font-size:.9rem;letter-spacing:0;flex:none}
+.say{color:var(--mute);font-style:italic;margin:0 0 10px}
+/* two columns */
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 26px;align-items:start}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+/* formula */
+.formula{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;border:2px solid var(--ink);border-radius:14px;padding:12px;background:var(--soft);margin-bottom:8px}
+.part{flex:1 1 130px;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:8px 10px;text-align:center}
+.part b{display:block;font-size:1.25rem}
+.lab{display:inline-block;background:var(--purple-t);color:#4A1D8C;border-radius:6px;padding:0 7px;font-size:.74rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-top:4px}
+.plus{align-self:center;font-weight:700;font-size:1.3rem}
+/* active -> passive */
+.swap{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin-top:10px}
+@media(max-width:640px){.swap{grid-template-columns:1fr}.swap .arr{transform:rotate(90deg);justify-self:center}}
+.card{border:2px solid var(--ink);border-radius:12px;padding:10px 12px}
+.u{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+.arr{font-size:1.6rem;font-weight:700}
+/* rule cards */
+.cheat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:560px){.cheat{grid-template-columns:minmax(0,1fr)}}
+.term{border:2px solid var(--ink);border-radius:14px;padding:10px 12px;background:#fff}
+.term h3{font-size:1.1rem;margin-bottom:6px}
+.rule{display:flex;gap:9px;align-items:flex-start;border-radius:8px;padding:5px 9px;margin:5px 0;font-size:.95rem}
+.rule i{font-style:normal;font-weight:800;font-size:1.1rem;line-height:1.25}
+.rule.ok{background:var(--green-t);border-left:5px solid var(--green)}.rule.ok i{color:var(--green)}
+.rule.no{background:var(--red-t);border-left:5px solid var(--red)}.rule.no i{color:var(--red)}
+.ex-line{font-style:italic;margin-top:6px;font-size:.94rem}
+/* question order */
+.order{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.order .part{flex:0 1 auto;padding:6px 12px;min-width:96px}
+.order .part b{font-size:1.05rem}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.9rem;margin:10px 0 0}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.sw{width:14px;height:14px;border-radius:4px;display:inline-block}
+/* words + text */
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.w{border:2px solid var(--ink);border-radius:12px;padding:8px 12px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.w b{font-size:1.05rem}.w span.ru{color:var(--mute)}
+.reading{font-size:1.1rem;line-height:1.7;max-width:70ch;border-left:5px solid var(--ink);padding-left:16px}
+/* practice items */
+.exbox{margin-bottom:14px}
+.item{position:relative;border:2px solid var(--ink);border-radius:12px;padding:9px 46px 9px 13px;margin:9px 0;background:#fff}
+.item.ok{border-color:var(--green);background:var(--green-t)}
+.item.no{border-color:var(--red);background:var(--red-t)}
+.item.ok::after,.item.no::after{position:absolute;right:13px;top:6px;font-weight:800;font-size:1.4rem;line-height:1.3}
+.item.ok::after{content:"✓";color:var(--green)}
+.item.no::after{content:"✗";color:var(--red)}
+.ans{margin-top:4px;font-weight:700;color:var(--green)}
+.opts{display:inline-flex;gap:6px;vertical-align:middle;margin:0 3px;flex-wrap:wrap}
+.opt{border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:0 12px;font:inherit;font-weight:700;cursor:pointer}
+.opt.on{background:var(--ink);color:#fff}
+select.gap{font:inherit;font-weight:700;border:2px solid var(--ink);border-radius:8px;padding:1px 6px;background:#fff;max-width:100%}
+input.gap{font:inherit;font-weight:700;border:0;border-bottom:3px solid var(--ink);background:var(--soft);border-radius:6px 6px 0 0;padding:1px 8px;width:9em;max-width:100%}
+input.gap:focus{outline:3px solid var(--purple);outline-offset:1px}
+.bank{display:flex;gap:8px;flex-wrap:wrap;border:2px dashed var(--ink);border-radius:12px;padding:9px;min-height:50px}
+.chip{background:var(--ink);color:#fff;border-radius:10px;padding:3px 11px;font-weight:700;cursor:grab;user-select:none;border:2px solid var(--ink)}
+.chip.sel{outline:3px solid var(--purple);outline-offset:1px}
+.slot{display:inline-block;min-width:7.5em;min-height:1.8em;border-bottom:3px solid var(--ink);background:var(--soft);border-radius:6px 6px 0 0;margin:0 4px;text-align:center;vertical-align:bottom;padding:0 4px}
+.slot.over{background:var(--purple-t)}
+.slot .chip{padding:0 9px;cursor:pointer}
+textarea.wr{width:100%;min-height:110px;font:inherit;border:2px solid var(--ink);border-radius:12px;padding:9px 12px;resize:vertical}
+.bar2{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.btn{background:var(--ink);color:#fff;border:2px solid var(--ink);border-radius:12px;padding:7px 16px;font:inherit;font-weight:700;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--ink)}
+.score{font-weight:800;border:2px solid var(--ink);border-radius:999px;padding:0 14px}
+.score.perfect{background:var(--green);border-color:var(--green);color:#fff}
+.score:empty{display:none}
+.badge{display:inline-flex;gap:6px;align-items:center;border:2px dashed var(--ink);border-radius:999px;padding:0 12px;font-weight:700;font-size:.92rem}
+.hint{font-size:.9rem;color:var(--mute);margin-top:6px}
+.tip{border:3px solid var(--green);background:var(--green-t);border-radius:14px;padding:11px 15px}
+.tip h3{font-size:1.05rem;margin-bottom:3px}
+/* curtain */
+.grab{position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:50;background:var(--ink);color:#fff;border:0;border-radius:0 0 16px 16px;padding:calc(6px + env(safe-area-inset-top,0px)) 20px 8px;font:inherit;cursor:grab;touch-action:none;display:flex;flex-direction:column;gap:4px;align-items:center;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.grab .lbl{font-size:.78rem;font-weight:700;letter-spacing:.02em;line-height:1}
+.grab .bar{width:30px;height:4px;border-radius:2px;background:#fff;opacity:.8}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:55;opacity:0;pointer-events:none;transition:opacity .28s}
+.scrim.open{opacity:1;pointer-events:auto}
+.curtain{position:fixed;left:0;right:0;top:0;z-index:60;height:min(80vh,740px);height:min(80dvh,740px);transform:translateY(-102%);visibility:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s .3s;display:flex;justify-content:center;padding:0 10px;pointer-events:none}
+.curtain.open{transform:translateY(0);visibility:visible;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s;pointer-events:auto}
+.curtain.drag{transition:none;visibility:visible}
+.cpanel{padding-top:env(safe-area-inset-top,0px);width:min(1180px,100%);height:100%;background:#fff;border:3px solid var(--ink);border-top:0;border-radius:0 0 24px 24px;display:flex;flex-direction:column;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.chead{display:flex;gap:8px;align-items:center;padding:14px 16px 6px;flex-wrap:wrap}
+.chead .ttl{font-weight:800;margin-right:auto}
+.seg{border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:3px 14px;font:inherit;font-weight:700;cursor:pointer}
+.seg.on{background:var(--ink);color:#fff}
+.cbody{flex:1;overflow:auto;overscroll-behavior:contain;padding:0 16px 10px}
+.cfoot{padding:8px 0 10px;display:flex;justify-content:center;touch-action:none;cursor:grab;border:0;background:none}
+.cfoot .bar{width:54px;height:5px;background:var(--ink);border-radius:3px}
+@media(prefers-reduced-motion:reduce){.curtain,.scrim{transition:none}}
+
+.readwrap{margin-top:18px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:22px;align-items:start}
+@media(max-width:900px){.readwrap{grid-template-columns:minmax(0,1fr)}}
+.pic{margin:0}
+.pic img{width:100%;display:block;border:3px solid var(--ink);border-radius:16px}
+.pic figcaption{font-size:.88rem;color:var(--mute);margin-top:6px}
+.sendbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:3px solid var(--ink);border-radius:16px;padding:12px 16px;margin-top:22px;background:var(--soft)}
+.sendbar b{margin-right:auto}
+.sendbar input{font:inherit;border:2px solid var(--ink);border-radius:10px;padding:6px 10px;min-width:12em}
+.sendmsg{flex-basis:100%;font-weight:700}
+.note{font-size:.92rem;color:var(--mute)}
+@media(max-width:640px){.meta{text-align:left}.hdr h1{font-size:1.45rem}.hdr{padding:16px 18px}.wrap{padding-top:44px}}
+@media(max-width:640px){.chead .ttl{display:none}.chead .seg{flex:1}.formula{flex-direction:column}.formula .plus{align-self:center;line-height:1}.part{flex:0 0 auto}}
+
+.exh{font-size:1.02rem;margin:4px 0 2px}
+.opts.stack{display:flex;flex-direction:column;align-items:stretch;margin:6px 0 0;gap:6px}
+.opts.stack .opt{text-align:left;border-radius:12px;padding:5px 12px}
+.item.talk{padding-right:13px}
+.item.can{display:flex;gap:12px;align-items:center;cursor:pointer;padding-right:13px}
+.item.can input{width:24px;height:24px;accent-color:var(--green);flex:none}
+.hero img{max-height:340px;object-fit:cover}
+.hero{margin-bottom:6px}
+.linkbtn{display:inline-block;text-decoration:none;margin-top:16px}
+table.v3{width:100%;border-collapse:collapse;border:2px solid var(--ink);border-radius:10px;overflow:hidden;font-size:.95rem}
+table.v3 th{background:var(--ink);color:#fff;padding:4px 8px;text-align:left}
+table.v3 td{padding:4px 8px;border-top:1px solid var(--line)}
+table.v3 .v3c{font-weight:800}
+table.v3 .ru{color:var(--mute)}
+.v3wrap h3{margin:4px 0 6px}
+.cols .exbox{min-width:0}
+.cols .pic{align-self:start}
+</style>
+</head>
+<body>
+<button class="grab" id="grab" type="button" aria-expanded="false" aria-controls="curtain"><span class="bar"></span><span class="lbl">Words · Text · Rules</span></button>
+<div class="scrim" id="scrim"></div>
+<div class="curtain" id="curtain" role="dialog" aria-label="Quick look">
+  <div class="cpanel">
+    <div class="chead">
+      <span class="ttl">Quick look</span>
+      <button class="seg on" data-seg="words" type="button">Words</button>
+      <button class="seg" data-seg="text" type="button">Text</button>
+      <button class="seg" data-seg="rules" type="button">Rules</button>
+    </div>
+    <div class="cbody" id="cbody"></div>
+    <button class="cfoot" id="cfoot" type="button" aria-label="Close"><span class="bar"></span></button>
+  </div>
+</div>
+<div class="wrap">
+<header class="hdr">
+  <div>
+    <h1>Homework: Passive and Future</h1>
+    <p>Повторяем пассив и формы будущего. Делай по частям, ответы сохраняются сами.</p>
+  </div>
+  <div class="meta">Level: <b>A2</b><br>Track: <b>General English</b></div>
+</header>
+<nav class="tabs" id="tabs"><button class="tab" data-p="w" type="button">Welcome</button><button class="tab" data-p="c" type="button">Core</button><button class="tab" data-p="s" type="button">Stretch</button><button class="tab" data-p="q" type="button">Quick Check</button></nav>
+<section class="pane" id="p-w"><h2 class="sec"><span class="n">1</span>Homework: passive and future review</h2><p class="say">Три части. Core: основная практика. Stretch: письмо и голосовое сообщение. Quick Check: пять быстрых вопросов.</p><div class="cheat"><div class="term"><h3>Core</h3><div class="rule ok"><i>✓</i><span>Пассив: be + V3, being, been</span></div><div class="rule ok"><i>✓</i><span>Future: will, going to, Present Continuous, Present Simple</span></div><p class="ex-line">The road is being repaired.</p></div><div class="term"><h3>Stretch</h3><div class="rule ok"><i>✓</i><span>Письмо другу: 80 слов и больше</span></div><div class="rule ok"><i>✓</i><span>Голосовое сообщение о твоём городе</span></div><p class="ex-line">I am going to visit my grandmother.</p></div><div class="term"><h3>Quick Check</h3><div class="rule ok"><i>✓</i><span>Пять вопросов, результат виден сразу</span></div><p class="ex-line">Have the boxes been checked yet?</p></div></div><h2 class="sec"><span class="n">2</span>Как работать со страницей</h2><div class="cheat"><div class="term"><h3>Браузер</h3><div class="rule ok"><i>✓</i><span>Открой страницу в Safari или Chrome.</span></div><div class="rule no"><i>✗</i><span>Не открывай в браузере внутри Telegram: ответы могут пропасть.</span></div></div><div class="term"><h3>Ответы</h3><div class="rule ok"><i>✓</i><span>Ответы сохраняются сами. Можно переключать вкладки.</span></div><div class="rule ok"><i>✓</i><span>В конце нажми Send to teacher на вкладке Quick Check.</span></div></div><div class="term"><h3>Подсказка</h3><div class="rule ok"><i>✓</i><span>Потяни чёрную вкладку сверху вниз: там слова, примеры и правила.</span></div></div><div class="term"><h3>Проверка</h3><div class="rule ok"><i>✓</i><span>Кнопка Check проверит задание сразу.</span></div><div class="rule ok"><i>✓</i><span>Письмо и голос проверит учитель.</span></div></div></div><div data-ref="words" hidden><div class="words"><div class="w"><b>pack</b><span class="ru">упаковывать</span></div><div class="w"><b>send · sent · sent</b><span class="ru">отправлять</span></div><div class="w"><b>repair</b><span class="ru">чинить</span></div><div class="w"><b>test</b><span class="ru">проверять, тестировать</span></div><div class="w"><b>steal · stole · stolen</b><span class="ru">красть</span></div><div class="w"><b>break · broke · broken</b><span class="ru">ломать</span></div><div class="w"><b>deliver</b><span class="ru">доставлять</span></div><div class="w"><b>check</b><span class="ru">проверять</span></div><div class="w"><b>celebrate</b><span class="ru">праздновать</span></div><div class="w"><b>timetable</b><span class="ru">расписание</span></div></div></div></section><section class="pane" id="p-c"><h2 class="sec"><span class="n">1</span>Core</h2><div class="cols"><div class="exbox" data-ex="core-1"><h3 class="exh">Core Ex 1</h3><p class="say">Put the verb in brackets into the correct passive form.</p><div class="item" data-a="are packed" data-t="passive-tense"><b>1.</b> The boxes <input class="gap" autocomplete="off" autocapitalize="off" spellcheck="false"> (pack) every day.</div><div class="item" data-a="was sent" data-t="passive-tense"><b>2.</b> My parcel <input class="gap" autocomplete="off" autocapitalize="off" spellcheck="false"> (send) yesterday.</div><div class="item" data-a="is being repaired" data-t="passive-continuous"><b>3.</b> The road <input class="gap" autocomplete="off" autocapitalize="off" spellcheck="false"> (repair) now.</div><div class="item" data-a="have been tested" data-t="passive-perfect"><b>4.</b> These tablets <input class="gap" autocomplete="off" autocapitalize="off" spellcheck="false"> (test) already.</div><div class="item" data-a="were stolen" data-t="passive-tense"><b>5.</b> Two cars <input class="gap" autocomplete="off" autocapitalize="off" spellcheck="false"> (steal) last night.</div><div class="item" data-a="is spoken" data-t="passive-tense"><b>6.</b> English <input class="gap" autocomplete="off" autocapitalize="off" spellcheck="false"> (speak) in many countries.</div><div class="item" data-a="were broken" data-t="passive-tense"><b>7.</b> The windows <input class="gap" autocomplete="off" autocapitalize="off" spellcheck="false"> (break) yesterday.</div><div class="item" data-a="Has;been delivered" data-t="passive-perfect"><b>8.</b> <input class="gap" autocomplete="off" autocapitalize="off" spellcheck="false"> the parcel <input class="gap" autocomplete="off" autocapitalize="off" spellcheck="false"> (deliver) yet?</div><div class="bar2"><button class="btn chk" type="button">Check</button><button class="btn ghost shw" type="button" hidden>Show answers</button><span class="score" aria-live="polite"></span></div></div><div class="exbox" data-ex="core-2"><h3 class="exh">Core Ex 2</h3><p class="say">Choose the right future form.</p><div class="item" data-a="leaves" data-t="future-timetable"><b>1.</b> The train <select class="gap"><option value="">…</option><option>leaves</option><option>will leave</option><option>is going to leave</option></select> at 9:30 tomorrow. It is on the timetable.</div><div class="item" data-a="am having" data-t="future-arrangement"><b>2.</b> I <select class="gap"><option value="">…</option><option>am having</option><option>will have</option><option>have</option></select> dinner with friends tonight. We have booked a table.</div><div class="item" data-a="is going to rain" data-t="future-evidence"><b>3.</b> Look at those clouds! It <select class="gap"><option value="">…</option><option>is going to rain</option><option>will rain</option><option>rains</option></select> .</div><div class="item" data-a="will be" data-t="future-opinion"><b>4.</b> I think it <select class="gap"><option value="">…</option><option>will be</option><option>is being</option><option>is</option></select> a nice day tomorrow.</div><div class="item" data-a="am going to visit" data-t="future-plan"><b>5.</b> I <select class="gap"><option value="">…</option><option>am going to visit</option><option>will visit</option><option>visit</option></select> my grandmother this weekend. I decided last week.</div><div class="item" data-a="am flying" data-t="future-arrangement"><b>6.</b> I have bought a ticket. I <select class="gap"><option value="">…</option><option>am flying</option><option>will fly</option><option>fly</option></select> to Almaty on Friday.</div><div class="item" data-a="will wash" data-t="future-offer"><b>7.</b> Don't worry. I <select class="gap"><option value="">…</option><option>will wash</option><option>am washing</option><option>am going to wash</option></select> the dishes.</div><div class="item" data-a="is celebrating" data-t="future-arrangement"><b>8.</b> She <select class="gap"><option value="">…</option><option>is celebrating</option><option>will celebrate</option><option>celebrate</option></select> her birthday at a café. They have booked it.</div><div class="bar2"><button class="btn chk" type="button">Check</button><button class="btn ghost shw" type="button" hidden>Show answers</button><span class="score" aria-live="polite"></span></div></div></div><div class="cols"><div class="exbox" data-ex="core-3"><h3 class="exh">Core Ex 3</h3><p class="say">Find the correct sentence.</p><div class="item" data-a="The sweets were sold yesterday." data-t="passive-agreement"><b>1.</b> Choose the correct sentence.<br><span class="opts gap stack"><button class="opt" type="button" data-v="The sweets was sold yesterday.">The sweets was sold yesterday.</button><button class="opt" type="button" data-v="The sweets were sold yesterday.">The sweets were sold yesterday.</button></span></div><div class="item" data-a="The parcel has been sent already." data-t="passive-perfect"><b>2.</b> Choose the correct sentence.<br><span class="opts gap stack"><button class="opt" type="button" data-v="The parcel has sent already.">The parcel has sent already.</button><button class="opt" type="button" data-v="The parcel has been sent already.">The parcel has been sent already.</button></span></div><div class="item" data-a="I will celebrate my birthday at home." data-t="future-form"><b>3.</b> Choose the correct sentence.<br><span class="opts gap stack"><button class="opt" type="button" data-v="I will to celebrate my birthday at home.">I will to celebrate my birthday at home.</button><button class="opt" type="button" data-v="I will celebrate my birthday at home.">I will celebrate my birthday at home.</button></span></div><div class="item" data-a="The road is being repaired now." data-t="passive-continuous"><b>4.</b> Choose the correct sentence.<br><span class="opts gap stack"><button class="opt" type="button" data-v="The road is being repaired now.">The road is being repaired now.</button><button class="opt" type="button" data-v="The road is beeing repaired now.">The road is beeing repaired now.</button></span></div><div class="item" data-a="He is going to play football." data-t="future-form"><b>5.</b> Choose the correct sentence.<br><span class="opts gap stack"><button class="opt" type="button" data-v="He is going to plays football.">He is going to plays football.</button><button class="opt" type="button" data-v="He is going to play football.">He is going to play football.</button></span></div><div class="bar2"><button class="btn chk" type="button">Check</button><button class="btn ghost shw" type="button" hidden>Show answers</button><span class="score" aria-live="polite"></span></div></div><div></div></div><div data-ref="text" hidden><h2 class="sec"><span class="n">1</span>Examples</h2><div class="reading"><p><b>The boxes are packed every day.</b> <span class="ru">Present Simple passive</span></p><p><b>My parcel was sent yesterday.</b> <span class="ru">Past Simple passive</span></p><p><b>The road is being repaired now.</b> <span class="ru">Present Continuous passive</span></p><p><b>The parcel has been delivered already.</b> <span class="ru">Present Perfect passive</span></p><p><b>The train leaves at 9:30.</b> <span class="ru">timetable</span></p><p><b>I am having dinner with friends tonight.</b> <span class="ru">arrangement</span></p><p><b>It is going to rain.</b> <span class="ru">evidence now</span></p><p><b>I think it will be sunny.</b> <span class="ru">opinion</span></p><p><b>Don't worry, I will help you.</b> <span class="ru">offer</span></p></div></div><div data-ref="rules"><h2 class="sec"><span class="n">1</span>Пассив</h2><p class="say">Нужная форма to be + V3.</p><div class="cheat"><div class="term"><h3>Present Simple</h3><div class="rule ok"><i>✓</i><span>am / is / are + V3</span></div><p class="ex-line">The boxes are packed.</p></div><div class="term"><h3>Past Simple</h3><div class="rule ok"><i>✓</i><span>was / were + V3</span></div><p class="ex-line">The parcel was sent.</p></div><div class="term"><h3>Continuous</h3><div class="rule ok"><i>✓</i><span>is / are / was / were + being + V3</span></div><div class="rule no"><i>✗</i><span>Без being: The road is repaired now.</span></div><p class="ex-line">The road is being repaired.</p></div><div class="term"><h3>Perfect</h3><div class="rule ok"><i>✓</i><span>has / have + been + V3</span></div><div class="rule no"><i>✗</i><span>Без been: The parcel has sent.</span></div><p class="ex-line">The parcel has been sent.</p></div></div><h2 class="sec"><span class="n">2</span>Future</h2><p class="say">Выбор формы зависит от ситуации.</p><div class="cheat"><div class="term"><h3>Present Simple</h3><div class="rule ok"><i>✓</i><span>Расписание: The train leaves at 9:30.</span></div><p class="ex-line">The film starts at 7.</p></div><div class="term"><h3>Present Continuous</h3><div class="rule ok"><i>✓</i><span>Договорились, всё решено: I am meeting Sam at 5.</span></div><p class="ex-line">We are having dinner at 8.</p></div><div class="term"><h3>going to</h3><div class="rule ok"><i>✓</i><span>План или очевидный признак: It is going to rain.</span></div><div class="rule no"><i>✗</i><span>going to + V2: He is going to played.</span></div><p class="ex-line">I am going to visit her.</p></div><div class="term"><h3>will</h3><div class="rule ok"><i>✓</i><span>Мнение, предложение, решение сейчас</span></div><div class="rule no"><i>✗</i><span>will to: I will to go.</span></div><p class="ex-line">I think it will be sunny.</p></div></div></div></section><section class="pane" id="p-s"><h2 class="sec"><span class="n">1</span>Stretch</h2><div style="max-width:760px"><div class="exbox" data-ex="stretch-1"><h3 class="exh">Stretch Ex 1</h3><p class="say">Write an email to a friend (80 words or more). Tell your friend about your plans for the weekend and about something that has happened this week. Use at least: one future form, one Present Perfect sentence, and one passive sentence.</p><div class="item"><b>1.</b> Write your email.<textarea class="wr" placeholder="Write here."></textarea><div class="bar2"><span class="badge">✎ Teacher checks</span></div></div></div></div><div style="max-width:760px"><div class="exbox" data-ex="stretch-2"><h3 class="exh">Stretch Ex 2</h3><p class="say">Record a voice message about your city. Say what is made there, what has been built, and what is being built now.</p><div class="item talk"><b>1.</b> What is made or grown near your city?</div><div class="item talk"><b>2.</b> What has been built there in the last years?</div><div class="item talk"><b>3.</b> What is being built or repaired now?</div></div></div></section><section class="pane" id="p-q"><h2 class="sec"><span class="n">1</span>Quick Check</h2><div style="max-width:760px"><div class="exbox" data-ex="check-1"><h3 class="exh">Quick Check</h3><p class="say">Five quick questions. Choose the right answer.</p><div class="item" data-a="was stolen" data-t="passive-tense"><b>1.</b> My bike <span class="opts gap"><button class="opt" type="button" data-v="was stolen">was stolen</button><button class="opt" type="button" data-v="has been stolen">has been stolen</button><button class="opt" type="button" data-v="is stolen">is stolen</button></span> yesterday.</div><div class="item" data-a="is being painted" data-t="passive-continuous"><b>2.</b> Look! The wall <span class="opts gap"><button class="opt" type="button" data-v="is being painted">is being painted</button><button class="opt" type="button" data-v="was painted">was painted</button><button class="opt" type="button" data-v="has been painted">has been painted</button></span> now.</div><div class="item" data-a="will go" data-t="future-opinion"><b>3.</b> I am tired. I think I <span class="opts gap"><button class="opt" type="button" data-v="will go">will go</button><button class="opt" type="button" data-v="is going">is going</button><button class="opt" type="button" data-v="goes">goes</button></span> to bed early tonight.</div><div class="item" data-a="been checked" data-t="passive-perfect"><b>4.</b> Have the boxes <span class="opts gap"><button class="opt" type="button" data-v="been checked">been checked</button><button class="opt" type="button" data-v="checked">checked</button><button class="opt" type="button" data-v="being checked">being checked</button></span> yet?</div><div class="item" data-a="are flying" data-t="future-arrangement"><b>5.</b> We have booked the tickets. We <span class="opts gap"><button class="opt" type="button" data-v="are flying">are flying</button><button class="opt" type="button" data-v="is flying">is flying</button><button class="opt" type="button" data-v="flew">flew</button></span> to Paris on Monday.</div><div class="bar2"><button class="btn chk" type="button">Check</button><button class="btn ghost shw" type="button" hidden>Show answers</button><span class="score" aria-live="polite"></span></div></div></div><div class="sendbar"><b>Done? Send it to your teacher.</b><input id="who" placeholder="Your name" autocomplete="off"><button class="btn" id="send" type="button">Send to teacher</button><button class="btn ghost" id="copy" type="button">Copy my answers</button><span class="sendmsg" id="sendmsg" aria-live="polite"></span></div></section>
+</div>
+<script>
+const SEND_URL='',SEND_KEY='1UyadeX9EmjBG7wxAyQ';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+let ST={v:{}},storeOK=true;
+const STORE='esl:'+document.title;
+try{ST=JSON.parse(localStorage.getItem(STORE))||{v:{}}}catch(e){storeOK=false}
+ST.v=ST.v||{};ST.pending=ST.pending||[];
+function save(){if(!storeOK)return;try{localStorage.setItem(STORE,JSON.stringify(ST))}catch(e){storeOK=false}}
+const norm=s=>s.toLowerCase().replace(/[’`]/g,"'").replace(/[.,!?]/g,'').replace(/\s+/g,' ').trim();
+function val(g){
+  if(g.matches('.opts'))return g.dataset.value||'';
+  if(g.matches('.slot')){const c=g.querySelector('.chip');return c?c.dataset.w:''}
+  if(g.matches('input.cb'))return g.checked?'yes':'';
+  return g.value||'';
+}
+function reset(it){if(!it)return;it.classList.remove('ok','no');const a=$('.ans',it);if(a)a.remove()}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* labels */
+$$('.exbox').forEach(ex=>$$('.item',ex).forEach((it,i)=>{
+  it.dataset.n=i+1;
+  $$('.gap,textarea.wr,input.cb',it).forEach((g,j)=>{g.dataset.label=ex.dataset.ex+'.'+(i+1)+'.'+(j+1)});
+}));
+
+/* photos */
+const photo=$('#photo');
+if(photo)$$('img[data-same]').forEach(i=>{i.src=photo.src});
+
+/* tabs */
+function showTab(k,scroll){
+  const t=$('.tab[data-p="'+k+'"]')||$('.tab');
+  $$('.tab').forEach(x=>x.classList.toggle('on',x===t));
+  $$('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+t.dataset.p));
+  ST.tab=t.dataset.p;save();
+  if(scroll)window.scrollTo({top:Math.max(0,$('#tabs').offsetTop-10)});
+}
+$$('.tab').forEach(t=>t.addEventListener('click',()=>showTab(t.dataset.p,true)));
+
+/* curtain */
+const grab=$('#grab'),cur=$('#curtain'),scrim=$('#scrim'),cbody=$('#cbody'),cfoot=$('#cfoot');
+let lastSeg='words',justDragged=false;
+function fill(seg){
+  lastSeg=seg;cbody.innerHTML='';
+  const src=document.querySelector('[data-ref="'+seg+'"]');
+  if(src){const c=src.cloneNode(true);c.removeAttribute('data-ref');c.removeAttribute('hidden');$$('[id]',c).forEach(n=>n.removeAttribute('id'));$$('img[data-same]',c).forEach(i=>{if(photo)i.src=photo.src});cbody.appendChild(c)}
+  cbody.scrollTop=0;
+  $$('.seg').forEach(b=>b.classList.toggle('on',b.dataset.seg===seg));
+}
+function setOpen(o){
+  cur.classList.toggle('open',o);scrim.classList.toggle('open',o);
+  grab.setAttribute('aria-expanded',o);
+  document.body.style.overflow=o?'hidden':'';
+  if(o)fill(lastSeg);
+}
+$$('.seg').forEach(b=>b.addEventListener('click',()=>fill(b.dataset.seg)));
+scrim.addEventListener('click',()=>setOpen(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false)});
+[grab,cfoot].forEach(h=>h.addEventListener('click',()=>{if(justDragged)return;setOpen(!cur.classList.contains('open'))}));
+function dragHandle(h){
+  let y0=null,startOpen=false,moved=0;
+  h.addEventListener('pointerdown',e=>{
+    y0=e.clientY;startOpen=cur.classList.contains('open');moved=0;
+    if(!startOpen)fill(lastSeg);
+    cur.classList.add('drag');
+    try{h.setPointerCapture(e.pointerId)}catch(_){}
+  });
+  h.addEventListener('pointermove',e=>{
+    if(y0===null)return;
+    const dy=e.clientY-y0;moved=Math.max(moved,Math.abs(dy));
+    if(moved<6)return;
+    const H=cur.offsetHeight;
+    let off=startOpen?Math.min(0,dy):dy-H;
+    off=Math.max(-H,Math.min(0,off));
+    cur.style.transform='translateY('+off+'px)';
+    scrim.style.opacity=String(1+off/H);
+  });
+  const end=e=>{
+    if(y0===null)return;
+    const dy=e.clientY-y0;
+    cur.classList.remove('drag');cur.style.transform='';scrim.style.opacity='';
+    if(moved>=6){
+      justDragged=true;setTimeout(()=>{justDragged=false},0);
+      if(startOpen)setOpen(!(dy<-60));else setOpen(dy>60);
+    }else if(!startOpen){cur.classList.remove('open')}
+    y0=null;
+  };
+  h.addEventListener('pointerup',end);h.addEventListener('pointercancel',end);
+}
+dragHandle(grab);dragHandle(cfoot);
+
+/* choices */
+$$('.opts.gap').forEach(g=>$$('.opt',g).forEach(b=>b.addEventListener('click',()=>{
+  $$('.opt',g).forEach(x=>x.classList.remove('on'));b.classList.add('on');g.dataset.value=b.dataset.v||b.textContent;
+  reset(g.closest('.item'));
+})));
+$$('select.gap,input.gap').forEach(g=>['input','change'].forEach(t=>g.addEventListener(t,()=>reset(g.closest('.item')))));
+
+/* word banks, drag and tap */
+let sel=null,drag=null;
+$$('.exbox').forEach(ex=>{
+  const bank=$('.bank',ex);
+  if(bank){
+    shuffle($$('.chip',bank)).forEach(c=>bank.appendChild(c));
+    const put=(s,c)=>{
+      const from=c.parentElement.closest('.item');
+      const o=$('.chip',s);if(o&&o!==c)bank.appendChild(o);
+      s.appendChild(c);c.classList.remove('sel');sel=null;
+      reset(s.closest('.item'));if(from)reset(from);
+    };
+    ex._put=put;
+    $$('.chip',ex).forEach(c=>{
+      c.draggable=true;
+      c.addEventListener('dragstart',()=>{drag=c});
+      c.addEventListener('click',e=>{
+        e.stopPropagation();
+        if(c.parentElement.classList.contains('slot')){const it=c.closest('.item');bank.appendChild(c);c.classList.remove('sel');sel=null;reset(it);return}
+        if(sel===c){c.classList.remove('sel');sel=null;return}
+        if(sel)sel.classList.remove('sel');
+        sel=c;c.classList.add('sel');
+      });
+    });
+    bank.addEventListener('dragover',e=>e.preventDefault());
+    bank.addEventListener('drop',e=>{e.preventDefault();if(drag){const it=drag.closest('.item');bank.appendChild(drag);reset(it)}});
+    $$('.slot',ex).forEach(s=>{
+      s.addEventListener('dragover',e=>{e.preventDefault();s.classList.add('over')});
+      s.addEventListener('dragleave',()=>s.classList.remove('over'));
+      s.addEventListener('drop',e=>{e.preventDefault();s.classList.remove('over');if(drag)put(s,drag)});
+      s.addEventListener('click',()=>{if(sel)put(s,sel)});
+    });
+  }
+  /* self-check */
+  const chk=$('.chk',ex);if(!chk)return;
+  const shw=$('.shw',ex),score=$('.score',ex);
+  chk.addEventListener('click',()=>{
+    let ok=0,blank=0;const items=$$('.item[data-a]',ex);
+    items.forEach(it=>{
+      reset(it);
+      const ans=it.dataset.a.split(';');let good=true,empty=false;
+      $$('.gap',it).forEach((g,i)=>{
+        const v=norm(val(g));
+        if(!v){empty=true;good=false;return}
+        if(!(ans[i]||'').split('|').map(norm).includes(v))good=false;
+      });
+      it.classList.add(good?'ok':'no');
+      if(good)ok++;if(empty)blank++;
+    });
+    score.textContent=ok+' / '+items.length+(blank?' · '+blank+' blank':'');
+    score.classList.toggle('perfect',ok===items.length);
+    shw.hidden=ok===items.length;
+  });
+  shw.addEventListener('click',()=>{
+    $$('.item.no',ex).forEach(it=>{
+      if($('.ans',it))return;
+      const d=document.createElement('div');d.className='ans';
+      d.textContent='✓ '+it.dataset.a.split(';').map(a=>a.split('|')[0]).join(' · ');
+      it.appendChild(d);
+    });
+  });
+});
+
+/* restore saved answers */
+$$('[data-label]').forEach(g=>{
+  const v=ST.v[g.dataset.label];if(!v)return;
+  if(g.matches('.opts')){g.dataset.value=v;$$('.opt',g).forEach(b=>b.classList.toggle('on',(b.dataset.v||b.textContent)===v))}
+  else if(g.matches('.slot')){const ex=g.closest('.exbox');const c=$$('.chip',ex).find(x=>x.dataset.w===v);if(c&&ex._put)ex._put(g,c)}
+  else if(g.matches('input.cb')){g.checked=true}
+  else g.value=v;
+});
+if(ST.name)$('#who').value=ST.name;
+showTab(ST.tab||'w',false);
+
+/* autosave */
+function collectState(){$$('[data-label]').forEach(g=>{ST.v[g.dataset.label]=val(g)});ST.name=$('#who').value;save()}
+let tm=null;function later(){clearTimeout(tm);tm=setTimeout(collectState,200)}
+['click','input','change','drop'].forEach(t=>document.addEventListener(t,later,true));
+addEventListener('pagehide',collectState);
+document.addEventListener('visibilitychange',collectState);
+
+/* send to teacher */
+function payload(){
+  const answers={},scores=[];
+  $$('.exbox').forEach(ex=>{
+    $$('.item:not(.talk)',ex).forEach(it=>{
+      const a=$$('[data-label]',it).map(val).join(' | ').replace(/^(\s*\|\s*)*$/,'');
+      answers[ex.dataset.ex+'.'+it.dataset.n]={a:a,r:it.classList.contains('ok')?'ok':it.classList.contains('no')?'no':''};
+    });
+    const sc=$('.score',ex);if(sc&&sc.textContent)scores.push(ex.dataset.ex+' '+sc.textContent);
+  });
+  return {k:SEND_KEY,sid:Date.now().toString(36)+Math.random().toString(36).slice(2,6),student:$('#who').value.trim(),lesson:document.title,scores:scores.join('; '),answers:answers};
+}
+async function flush(){
+  if(!SEND_URL||!ST.pending.length)return true;
+  while(ST.pending.length){
+    try{
+      await fetch(SEND_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(ST.pending[0]),keepalive:true});
+      ST.pending.shift();save();
+    }catch(e){return false}
+  }
+  return true;
+}
+function plain(p){
+  const l=['From: '+(p.student||'(no name)'),p.lesson];
+  Object.keys(p.answers).forEach(k=>l.push(k+': '+(p.answers[k].a||'____')));
+  if(p.scores)l.push('Scores: '+p.scores);
+  return l.join('\n');
+}
+const msg=$('#sendmsg');
+function copyText(t){
+  if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(t);
+  const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy')}catch(e){}ta.remove();return Promise.resolve();
+}
+$('#send').addEventListener('click',async()=>{
+  collectState();
+  if(!$('#who').value.trim()){msg.textContent='Write your name first.';$('#who').focus();return}
+  const p=payload();
+  if(!SEND_URL){await copyText(plain(p));msg.textContent='Sending is not connected yet. Your answers are copied: paste them to your teacher.';return}
+  ST.pending.push(p);save();
+  msg.textContent='Sending…';
+  const ok=await flush();
+  msg.textContent=ok?'Sent. Your teacher has it.':'No connection. Saved on this device, it will be sent when you are online.';
+});
+$('#copy').addEventListener('click',async()=>{
+  collectState();await copyText(plain(payload()));
+  msg.textContent='Copied. Paste it to your teacher.';
+});
+addEventListener('online',()=>{flush()});
+flush();
+
+</script>
+</body>
+</html>

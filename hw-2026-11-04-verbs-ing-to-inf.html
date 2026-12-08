@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homework: Verbs + -ing and Verbs + to + infinitive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FBF6EC;--white:#fff;--brown:#7A5230;--brown-d:#5B3B20;--line:#E6DAC6;--soft:#F3EADA;--ink:#2E2418}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:'Atkinson Hyperlegible',system-ui,sans-serif;font-size:18px;line-height:1.5}
+h1,h2,h3,h4{font-family:'Bricolage Grotesque',system-ui,sans-serif;color:var(--brown-d);margin:0 0 .4em}
+header{padding:24px 20px 8px;max-width:860px;margin:0 auto}
+header h1{font-size:1.6rem}
+header p{margin:0;color:#6b5a46}
+nav{position:sticky;top:0;background:var(--cream);z-index:5;border-bottom:1px solid var(--line)}
+.tabs{max-width:860px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:10px 20px}
+.tab{border:1px solid var(--line);background:var(--white);color:var(--brown-d);border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
+.tab small{font-weight:400;color:#8a7760;margin-left:4px}
+.tab.on{background:var(--brown);color:#fff;border-color:var(--brown)}
+.tab.on small{color:#f0e2cf}
+main{max-width:860px;margin:0 auto;padding:16px 20px 60px}
+section{display:none}section.on{display:block}
+.card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:0 0 16px}
+.card h3{font-size:1.1rem}
+.card .ins{margin:0 0 12px;color:#4b3d2d}
+.card.rem{background:var(--soft)}
+.card.rem h4{margin:14px 0 4px;font-size:1rem}
+ul{margin:.3em 0 .3em 1.2em;padding:0}
+li{margin:.25em 0}
+.wrap{overflow-x:auto;margin:8px 0}
+table{border-collapse:collapse;width:100%;background:var(--white);border-radius:10px;overflow:hidden}
+th,td{padding:7px 9px;border:1px solid var(--line);text-align:left;vertical-align:top;font-size:.95rem}
+th{background:var(--brown);color:#fff;font-family:'Bricolage Grotesque',system-ui,sans-serif}
+td.k{font-weight:700;color:var(--brown-d);background:#fbf7ee}
+.words td:first-child{font-weight:700;color:var(--brown-d);width:24%}
+.words td:nth-child(2){width:30%}
+.ok{color:#2f6b3a;font-weight:700}
+.no{color:#a33b2b;font-weight:700}
+.box{border-left:5px solid var(--brown);background:var(--white);border-radius:8px;padding:8px 12px;margin:10px 0}
+.item{display:flex;gap:10px;align-items:baseline;margin:12px 0}
+.num{font-weight:700;color:var(--brown);min-width:1.6em}
+.line{flex:1}
+input[type=text],textarea{font:inherit;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;background:#fffdf9;color:var(--ink)}
+input[type=text]:focus,textarea:focus{outline:2px solid var(--brown);border-color:var(--brown)}
+.gap{width:8.5em;text-align:center;margin:0 3px;padding:3px 6px}
+.full{width:100%}
+textarea{width:100%;min-height:58px;resize:vertical}
+.bank{display:flex;flex-wrap:wrap;gap:8px;background:var(--soft);border:1px dashed var(--brown);border-radius:12px;padding:10px;margin:0 0 12px;min-height:50px}
+.chip{background:var(--brown);color:#fff;border-radius:10px;padding:5px 12px;font-weight:700;cursor:grab;user-select:none;border:2px solid var(--brown)}
+.chip.sel{outline:3px solid #C9A47A;background:var(--brown-d)}
+.slot{display:inline-block;min-width:6.4em;min-height:2em;border-bottom:2.5px solid var(--brown);margin:0 4px;text-align:center;vertical-align:bottom;background:#fffdf9;border-radius:6px 6px 0 0;padding:0 4px}
+.slot.over{background:var(--soft)}
+.slot .chip{padding:1px 10px;cursor:pointer}
+.mc{margin:6px 0 0}
+.mc label{display:block;padding:8px 12px;margin:6px 0;border:1.5px solid var(--line);border-radius:10px;background:#fffdf9;cursor:pointer}
+.mc label:has(input:checked){border-color:var(--brown);background:var(--soft)}
+.mc input{accent-color:var(--brown);margin-right:8px}
+.q{font-weight:700;color:var(--brown-d)}
+.count{font-size:.9rem;color:#7a6850;margin-top:4px}
+.btn{background:var(--brown);color:#fff;border:0;border-radius:12px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer}
+.btn:hover{background:var(--brown-d)}
+.note{font-size:.9rem;color:#7a6850}
+.hint{margin-top:8px;font-size:.9rem;color:#7a6850}
+</style>
+</head>
+<body>
+<header>
+  <h1>Homework: Verbs + -ing and Verbs + to + infinitive</h1>
+  <p>General English · B1-B2</p>
+</header>
+<nav><div class="tabs" id="tabs"></div></nav>
+<main>
+
+<section id="welcome">
+  <div class="card">
+    <h2>Welcome</h2>
+    <p>This homework is about:</p>
+    <ul>
+      <li>verbs followed by <b>-ing</b> and verbs followed by <b>to + infinitive</b></li>
+      <li>the vocabulary from the reading text <i>The unhealthiest places in the world</i></li>
+    </ul>
+    <p>It has four parts: Reminders, Core, Stretch and Quick Check. Read the Reminders first. Write all the answers yourself. If you don't know a word, check a dictionary.</p>
+    <p class="note">It takes about 35 minutes. If you close the page, your answers are not saved. At the end, press the button to copy your answers.</p>
+  </div>
+</section>
+
+<section id="remind">
+  <div class="card rem">
+    <h3>Reminder Ex 1. Grammar: verb + -ing or verb + to + infinitive</h3>
+    <p>After some verbs, the next verb takes <b>-ing</b>. After other verbs, it takes <b>to + infinitive</b>. The first verb decides.</p>
+
+    <h4>Verb + -ing</h4>
+    <p>Liking and disliking, and activities: <b>love, like, enjoy, don't mind, don't like, hate</b>. Also: <b>finish, avoid, suggest, keep</b>.</p>
+    <ul>
+      <li>I love cycling to work.</li>
+      <li>She enjoys learning languages.</li>
+      <li>He hates waiting in queues.</li>
+    </ul>
+    <p>It stays -ing in the past too.</p>
+    <ul>
+      <li><span class="ok">✓</span> When I was a child, I hated going to school.</li>
+      <li><span class="no">✗</span> When I was a child, I hated went to school.</li>
+    </ul>
+
+    <h4>Verb + to + infinitive</h4>
+    <p>Plans, decisions and wishes: <b>want, need, hope, plan, decide, agree, refuse, promise, manage, afford, would like</b>.</p>
+    <ul>
+      <li>I decided to study abroad.</li>
+      <li>She refused to wait.</li>
+      <li>I'd like to visit Spain.</li>
+    </ul>
+
+    <h4>Both patterns, almost no change in meaning</h4>
+    <p><b>like, love, hate, prefer, start, begin, continue</b></p>
+    <ul>
+      <li>I like swimming. = I like to swim.</li>
+    </ul>
+    <div class="box">After <b>would</b> (would like, would love, would prefer) use <b>to + infinitive</b>: I'd love to swim.</div>
+
+    <div class="box"><b>Rule of thumb:</b> -ing is the activity itself. To + infinitive is a plan, a goal or a decision. It is a guide, not a law, so learn the verbs in their groups.</div>
+  </div>
+
+  <div class="card rem">
+    <h3>Reminder Ex 2. Vocabulary</h3>
+    <div class="wrap">
+    <table class="words">
+      <tr><th>Word</th><th>Russian</th><th>Example</th></tr>
+      <tr><td>obesity</td><td>ожирение</td><td>Obesity rates are rising in many countries.</td></tr>
+      <tr><td>disease</td><td>болезнь</td><td>Heart disease is a major cause of death.</td></tr>
+      <tr><td>poverty</td><td>бедность</td><td>Poverty makes it hard to get a good education.</td></tr>
+      <tr><td>affluence</td><td>достаток, богатство</td><td>The growth of the city brought new affluence to the region.</td></tr>
+      <tr><td>malnutrition</td><td>недоедание, неполноценное питание</td><td>Malnutrition affects children most.</td></tr>
+      <tr><td>gradually</td><td>постепенно</td><td>The weather gradually got warmer.</td></tr>
+      <tr><td>facilities</td><td>учреждения, объекты</td><td>The town has excellent sports facilities.</td></tr>
+      <tr><td>outbreak</td><td>вспышка</td><td>There was an outbreak of measles at the school.</td></tr>
+    </table>
+    </div>
+  </div>
+</section>
+
+<section id="core">
+  <div class="card">
+    <h3>Grammar Ex 1. -ing or to + infinitive?</h3>
+    <p class="ins">Write the verb in brackets in the correct form: -ing or to + infinitive.</p>
+    <div id="g1"></div>
+  </div>
+
+  <div class="card">
+    <h3>Grammar Ex 2. Find the mistake</h3>
+    <p class="ins">Each sentence has one mistake. Write the correct sentence.</p>
+    <div id="g2"></div>
+  </div>
+
+  <div class="card">
+    <h3>Vocabulary Ex 1. Match the words</h3>
+    <p class="ins">Drag the right word to each explanation. On a phone, tap a word, then tap the gap. Tap a word in a gap to put it back.</p>
+    <div class="bank" id="bank1"></div>
+    <div id="v1"></div>
+  </div>
+
+  <div class="card">
+    <h3>Vocabulary Ex 2. Complete the sentences</h3>
+    <p class="ins">Drag the right word to each gap. On a phone, tap a word, then tap the gap. Tap a word in a gap to put it back.</p>
+    <div class="bank" id="bank2"></div>
+    <div id="v2"></div>
+  </div>
+</section>
+
+<section id="stretch">
+  <div class="card">
+    <h3>Writing Ex 1. A message to a friend</h3>
+    <p class="ins">A friend wants to live a healthier life. Write a message of 80-100 words with your advice and your own experience.</p>
+    <ul>
+      <li>Use at least 4 verbs followed by -ing.</li>
+      <li>Use at least 3 verbs followed by to + infinitive.</li>
+      <li>Use at least 3 words from the vocabulary list.</li>
+    </ul>
+    <textarea id="w1" class="full" style="min-height:200px" data-label="Writing Ex 1. A message to a friend"></textarea>
+    <div class="count" id="wc">0 words</div>
+  </div>
+</section>
+
+<section id="check">
+  <div class="card">
+    <h3>Quick Check Ex 1. Choose the correct answer</h3>
+    <div id="qc"></div>
+  </div>
+  <div class="card">
+    <h3>Send your answers</h3>
+    <p class="ins">Press the button and paste your answers into the chat with your teacher.</p>
+    <button class="btn" id="copy">Copy my answers</button>
+    <p class="hint" id="copied"></p>
+    <textarea id="out" style="display:none;min-height:220px" readonly></textarea>
+  </div>
+</section>
+
+</main>
+
+<script>
+const TABS=[["welcome","Welcome",""],["remind","Reminders","5 min"],["core","Core","15 min"],["stretch","Stretch","10 min"],["check","Quick Check","3 min"]];
+const tabsEl=document.getElementById('tabs');
+TABS.forEach(([id,name,min],i)=>{
+  const b=document.createElement('button');b.className='tab'+(i==0?' on':'');
+  b.innerHTML=name+(min?'<small>'+min+'</small>':'');
+  b.onclick=()=>{document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));b.classList.add('on');
+    document.querySelectorAll('section').forEach(s=>s.classList.remove('on'));document.getElementById(id).classList.add('on');window.scrollTo(0,0)};
+  tabsEl.appendChild(b);
+});
+document.getElementById('welcome').classList.add('on');
+
+function esc(s){return s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
+function item(n,html){const d=document.createElement('div');d.className='item';d.innerHTML='<span class="num">'+n+'.</span><div class="line">'+html+'</div>';return d}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* Drag and drop with shuffled sentences AND shuffled bank.
+   No word sits at the same position as the sentence it belongs to. */
+let selected=null;
+function makeDnD(prefix,bankId,boxId,rows){
+  let items,chips,tries=0;
+  do{
+    items=shuffle(rows);
+    chips=shuffle(rows.map(r=>r[1]));
+    tries++;
+  }while(tries<500 && chips.some((c,i)=>c===items[i][1]));
+  const bank=document.getElementById(bankId);
+  function mkChip(t){
+    const c=document.createElement('span');c.className='chip';c.textContent=t;c.draggable=true;
+    c.addEventListener('dragstart',()=>{window._drag=c});
+    c.addEventListener('click',ev=>{ev.stopPropagation();
+      if(c.parentElement.classList.contains('slot')){bank.appendChild(c);c.classList.remove('sel');selected=null;return}
+      if(selected&&selected!==c)selected.classList.remove('sel');
+      if(selected===c){c.classList.remove('sel');selected=null;return}
+      selected=c;c.classList.add('sel')});
+    c._bank=bank;
+    return c}
+  chips.forEach(t=>bank.appendChild(mkChip(t)));
+  bank.addEventListener('dragover',e=>e.preventDefault());
+  bank.addEventListener('drop',e=>{e.preventDefault();if(window._drag&&window._drag._bank===bank)bank.appendChild(window._drag)});
+  function place(slot,chip){
+    if(chip._bank!==bank)return;
+    const old=slot.querySelector('.chip');if(old)bank.appendChild(old);
+    slot.appendChild(chip);chip.classList.remove('sel');selected=null}
+  const box=document.getElementById(boxId);
+  items.forEach((r,i)=>{
+    const label=prefix+'.'+(i+1)+' '+r[0]+'___'+r[2];
+    const slot='<span class="slot" data-label="'+esc(label)+'"></span>';
+    box.appendChild(item(i+1,r[0]+slot+r[2]));
+  });
+  box.querySelectorAll('.slot').forEach(s=>{
+    s.addEventListener('dragover',e=>{e.preventDefault();s.classList.add('over')});
+    s.addEventListener('dragleave',()=>s.classList.remove('over'));
+    s.addEventListener('drop',e=>{e.preventDefault();s.classList.remove('over');if(window._drag)place(s,window._drag)});
+    s.addEventListener('click',()=>{if(selected)place(s,selected)});
+  });
+}
+
+/* Grammar Ex 1: typed */
+[
+  ["Many families can't afford "," (buy) enough healthy food."],
+  ["My sister doesn't mind "," (share) a room."],
+  ["The government decided "," (build) new medical facilities in the region."],
+  ["When I was a child, I enjoyed "," (play) outside all day."],
+  ["The doctor suggested "," (stay) at home until the outbreak was over."],
+  ["I'd like "," (see) the Pacific islands one day."],
+  ["She finished "," (read) the article and closed her laptop."],
+  ["They managed "," (reduce) air pollution in the city in five years."]
+].forEach((e,i)=>{
+  const lab='Grammar Ex 1.'+(i+1)+' '+e[0]+'___'+e[1];
+  document.getElementById('g1').appendChild(item(i+1,e[0]+'<input type="text" class="gap" data-label="'+esc(lab)+'" autocomplete="off" autocapitalize="off" spellcheck="false">'+e[1]));
+});
+
+/* Grammar Ex 2: typed */
+["I really enjoy to travel with my friends.","She decided taking a year off before university.","I enjoyed swim in the river when I was a child.","He promised helping me with my homework.","My brother avoids to eat fast food."].forEach((t,i)=>{
+  document.getElementById('g2').appendChild(item(i+1,'<div class="q">'+t+'</div><input type="text" class="full" data-label="'+esc('Grammar Ex 2.'+(i+1)+' '+t)+'" autocomplete="off" spellcheck="false">'));
+});
+
+/* Vocabulary Ex 1: DnD (explanation -> word) */
+makeDnD('Vocabulary Ex 1','bank1','v1',[
+  ["being so overweight that it is bad for your health → ","obesity",""],
+  ["an illness that affects people, animals or plants → ","disease",""],
+  ["the state of being very poor → ","poverty",""],
+  ["having a lot of money and a comfortable life → ","affluence",""],
+  ["a health problem caused by not having enough food, or the right food → ","malnutrition",""],
+  ["slowly, in small stages → ","gradually",""],
+  ["buildings, rooms or services made for a particular purpose → ","facilities",""],
+  ["a sudden start of something bad, such as a disease → ","outbreak",""]
+]);
+
+/* Vocabulary Ex 2: DnD (gap-fill) */
+makeDnD('Vocabulary Ex 2','bank2','v2',[
+  ["Wealthy countries often have health problems that come from ","affluence",": too much food, alcohol and tobacco."],
+  ["Children who don't get enough food can suffer from ","malnutrition","."],
+  ["The number of people with ","obesity"," is rising fast on some Pacific islands."],
+  ["A flu ","outbreak"," closed three schools in the city last month."],
+  ["Millions of families live in ","poverty"," and can't afford a doctor."],
+  ["Tuberculosis is a serious ","disease"," that spreads through the air."],
+  ["The village has no medical ","facilities",", so people travel 50 km to the nearest hospital."],
+  ["Life expectancy has ","gradually"," increased over the last fifty years."]
+]);
+
+/* Writing word counter */
+const w1=document.getElementById('w1'),wc=document.getElementById('wc');
+w1.addEventListener('input',()=>{const n=(w1.value.trim().match(/\S+/g)||[]).length;wc.textContent=n+(n==1?' word':' words')});
+
+/* Quick Check: multiple choice */
+[
+  ["She finished ___ the report and went home.",["to write","writing","write"]],
+  ["We're planning ___ a new hospital in the region.",["to build","building","build"]],
+  ["I'd like ___ more about the Pacific islands.",["learning","learn","to learn"]],
+  ["After the ___ of the disease, schools were closed for two weeks.",["facilities","outbreak","poverty"]],
+  ["The number of cases fell ___ from 500 to 50 over ten years.",["suddenly","immediately","gradually"]]
+].forEach((q,i)=>{
+  const name='qc'+i;
+  const opts=q[1].map((o,k)=>'<label><input type="radio" name="'+name+'" value="'+esc(o)+'">'+String.fromCharCode(97+k)+') '+o+'</label>').join('');
+  document.getElementById('qc').appendChild(item(i+1,'<div class="q">'+q[0]+'</div><div class="mc" data-mc="'+name+'" data-label="'+esc('Quick Check Ex 1.'+(i+1)+' '+q[0])+'">'+opts+'</div>'));
+});
+
+/* Copy answers */
+document.getElementById('copy').onclick=()=>{
+  const lines=[];
+  document.querySelectorAll('[data-label]').forEach(el=>{
+    let v='';
+    if(el.classList.contains('slot')){const c=el.querySelector('.chip');v=c?c.textContent:''}
+    else if(el.dataset.mc){const r=el.querySelector('input:checked');v=r?r.value:''}
+    else{v=(el.value||'').trim()}
+    lines.push(el.dataset.label+': '+(v||'____'));
+  });
+  const text='Homework: Verbs + -ing and Verbs + to + infinitive\n'+lines.join('\n');
+  const out=document.getElementById('out');out.value=text;out.style.display='block';
+  const msg=document.getElementById('copied');
+  if(navigator.clipboard){navigator.clipboard.writeText(text).then(()=>msg.textContent='Copied. Paste it into the chat.',()=>{out.select();msg.textContent='Select the text below and copy it yourself.'})}
+  else{out.select();msg.textContent='Select the text below and copy it yourself.'}
+};
+</script>
+</body>
+</html>

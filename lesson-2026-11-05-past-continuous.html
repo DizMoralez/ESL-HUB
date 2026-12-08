@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Past Continuous Lesson</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--cream:#FBF6EC;--white:#fff;--brown:#7A5230;--brown-d:#5B3B20;--line:#E6DAC6;--soft:#F3EADA;--ink:#2E2418}
+*{box-sizing:border-box}
+body{margin:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));background:var(--cream);color:var(--ink);font-family:'Atkinson Hyperlegible',system-ui,sans-serif;font-size:18px;line-height:1.5}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;color:var(--brown-d);margin:0 0 .4em}
+header{padding:24px 0 8px;max-width:860px;margin:0 auto}
+header h1{font-size:1.6rem}
+header p{margin:0;color:#6b5a46}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--cream);z-index:5;border-bottom:1px solid var(--line)}
+.tabs{max-width:860px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:10px 0}
+.tab{border:1px solid var(--line);background:var(--white);color:var(--brown-d);border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
+.tab small{font-weight:400;color:#8a7760;margin-left:4px}
+.tab.on{background:var(--brown);color:#fff;border-color:var(--brown)}
+.tab.on small{color:#f0e2cf}
+main{max-width:860px;margin:0 auto;padding:16px 0 60px}
+section{display:none}section.on{display:block}
+.card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:0 0 16px}
+.card h3{font-size:1.1rem}
+.card .ins{margin:0 0 12px;color:#4b3d2d}
+.card.rem{background:var(--soft)}
+ul{margin:.3em 0 .3em 1.2em;padding:0}
+li{margin:.25em 0}
+.wrap{overflow-x:auto;margin:8px 0}
+table{border-collapse:collapse;width:100%;background:var(--white);border-radius:10px;overflow:hidden}
+th,td{padding:7px 9px;border:1px solid var(--line);text-align:left;vertical-align:top;font-size:.95rem}
+th{background:var(--brown);color:#fff;font-family:'Bricolage Grotesque',system-ui,sans-serif}
+td.k{font-weight:700;color:var(--brown-d);background:#fbf7ee}
+.words td:first-child{font-weight:700;color:var(--brown-d);width:34%}
+.ok{color:#2f6b3a;font-weight:700}
+.no{color:#a33b2b;font-weight:700}
+.box{border-left:5px solid var(--brown);background:var(--white);border-radius:8px;padding:8px 12px;margin:10px 0}
+.item{display:flex;gap:10px;align-items:baseline;margin:10px 0;min-width:0}
+.num{font-weight:700;color:var(--brown);min-width:1.6em}
+.line{flex:1;min-width:0}
+input[type=text],textarea{font:inherit;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;background:#fffdf9;color:var(--ink)}
+input[type=text]:focus,textarea:focus{outline:2px solid var(--brown);border-color:var(--brown)}
+.gap{width:8.5em;text-align:center;margin:2px 3px;padding:3px 6px}
+.full{width:100%}
+textarea{width:100%;min-height:58px;resize:vertical}
+.bank{display:flex;flex-wrap:wrap;gap:8px;background:var(--soft);border:1px dashed var(--brown);border-radius:12px;padding:10px;margin:0 0 12px;min-height:50px}
+.chip{background:var(--brown);color:#fff;border-radius:10px;padding:5px 12px;font-weight:700;cursor:grab;user-select:none;border:2px solid var(--brown)}
+.chip.sel{outline:3px solid #C9A47A;background:var(--brown-d)}
+.slot{display:inline-block;min-width:5.6em;min-height:2em;border-bottom:2.5px solid var(--brown);margin:0 4px;text-align:center;vertical-align:bottom;background:#fffdf9;border-radius:6px 6px 0 0;padding:0 4px}
+.slot.over{background:var(--soft)}
+.slot .chip{padding:1px 10px;cursor:pointer}
+.opts{display:inline-flex;gap:6px;flex-wrap:wrap;margin:0 4px;vertical-align:middle}
+.opt{border:1.5px solid var(--brown);background:#fffdf9;color:var(--brown-d);border-radius:10px;padding:2px 10px;font:inherit;font-weight:700;cursor:pointer}
+.opt.on{background:var(--brown);color:#fff}
+.bad{font-weight:700;color:var(--brown-d);margin-bottom:6px}
+.cue{font-weight:700;color:var(--brown-d);display:block;margin-bottom:4px}
+.qs li{margin:.5em 0}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:8px 0}
+.chk input{width:22px;height:22px;margin-top:3px;accent-color:var(--brown)}
+.btn{background:var(--brown);color:#fff;border:0;border-radius:12px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer}
+.btn:hover{background:var(--brown-d)}
+.hint{margin-top:8px;font-size:.9rem;color:#7a6850}
+.note{font-size:.9rem;color:#7a6850}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--cream)}
+.frame{border:2.5px solid var(--brown);border-radius:14px;background:#fffdf9;padding:10px 14px 12px;margin:14px 0}
+.frame-t{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;color:var(--brown-d);text-transform:uppercase;letter-spacing:.06em;font-size:.8rem;margin:0 0 6px}
+.frame table{margin:4px 0}
+.frame ul{margin-bottom:0}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.mbtn{display:block;width:100%;text-align:left;border:1.5px solid var(--brown);background:#fffdf9;color:var(--brown-d);border-radius:10px;padding:8px 10px;font:inherit;margin:0 0 8px;cursor:pointer}
+.mbtn.sel{outline:3px solid #C9A47A;background:var(--soft)}
+.mbtn.done{background:var(--brown);color:#fff}
+.mbtn .bd{font-weight:700;margin-right:6px}
+.hero{display:flex;align-items:center;justify-content:center;gap:10px;font-size:3.2rem;background:linear-gradient(135deg,#F3EADA,#E8D5B7);border-radius:16px;padding:14px;margin:0 0 14px}
+.hero svg{height:90px;width:auto}
+.scene{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:8px 0 14px}
+.pic{background:#fffdf9;border:1.5px solid var(--line);border-radius:14px;text-align:center;padding:10px 6px}
+.pic .em{font-size:3rem;line-height:1.1}
+.pic .tm{display:inline-block;background:var(--brown);color:#fff;border-radius:999px;padding:1px 10px;font-size:.85rem;font-weight:700;margin-top:4px}
+.pic .nm{font-weight:700;color:var(--brown-d)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Lesson: Past Continuous</h1>
+  <p>General English · A2 · 55 min</p>
+</header>
+<nav><div class="tabs" id="tabs"></div></nav>
+<main>
+
+<section id="welcome">
+  <div class="card">
+    <div class="hero"><span>⛈️</span><span>📱</span><span>😴</span></div>
+    <h2>Welcome</h2>
+    <p>Today in the lesson:</p>
+    <ul>
+      <li><b>Past Continuous:</b> was / were + verb-ing</li>
+      <li><b>when</b> and <b>while</b> in stories</li>
+      <li><b>10 new words:</b> storm, burglar, neighbor and more</li>
+      <li><b>Speaking:</b> the alibi game. You are the detective!</li>
+    </ul>
+    <p class="note">Warm-up 5 min · Vocabulary 12 min · Grammar 18 min · Speaking 15 min · Cool-down 5 min</p>
+    <div class="box"><b>Open this page in a real browser: Safari or Chrome.</b> Do not open it in the Telegram browser. Your answers can disappear there.</div>
+    <div class="box">Your answers are saved automatically on this device. You can switch tabs and apps.</div>
+    <div class="box"><b>At the end, press "Copy my answers" and send them to your teacher.</b> If you do not do this, your teacher cannot see your work.</div>
+    <p class="note" id="nostore" hidden>Saving does not work in this browser. Do not close the page. Copy your answers at the end.</p>
+  </div>
+</section>
+
+<section id="warm">
+  <div class="card">
+    <h3>Warm-up Ex 1. Talk to your teacher</h3>
+    <p class="ins">Answer the questions. Use full sentences.</p>
+    <ol class="qs">
+      <li>What were you doing at 6 p.m. yesterday?</li>
+      <li>Where were you at 9 p.m. last night?</li>
+      <li>What was your sister doing in Australia at that moment?</li>
+      <li>Was it raining in Taraz last weekend?</li>
+    </ol>
+  </div>
+</section>
+
+<section id="vocab">
+  <div class="card rem">
+    <h3>Vocabulary Ex 1. Wordlist</h3>
+    <div class="frame"><div class="frame-t">Words</div>
+    <div class="wrap">
+    <table class="words">
+      <tr><td>while [вайл]</td><td>пока. I was cooking while my mom was talking on the phone.</td></tr>
+      <tr><td>suddenly [саднли]</td><td>вдруг. Suddenly, the lights went out.</td></tr>
+      <tr><td>ring [ринг]<br><small>ring – rang – rung</small></td><td>звонить. My phone rang at 3 a.m. and I hated everyone.</td></tr>
+      <tr><td>fall asleep<br><small>fall – fell – fallen</small></td><td>заснуть. I fell asleep on the sofa.</td></tr>
+      <tr><td>wait [уэйт]</td><td>ждать. We waited for the bus for an hour.</td></tr>
+      <tr><td>storm [сторм]</td><td>гроза, буря. There was a big storm last night.</td></tr>
+      <tr><td>loud [лауд]</td><td>громкий. The music was too loud.</td></tr>
+      <tr><td>at that moment</td><td>в тот момент. At that moment, the door opened.</td></tr>
+      <tr><td>neighbor [нэйбэр]</td><td>сосед. My neighbor drills at 7 a.m. on Sunday. He is a criminal.</td></tr>
+      <tr><td>burglar [бёргла]</td><td>вор-взломщик. A burglar took my guitar.</td></tr>
+    </table>
+    </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Vocabulary Ex 2. Match the word and the explanation</h3>
+    <p class="ins">Tap a word, then tap its explanation. Tap a connected pair to disconnect it.</p>
+    <div class="match"><div id="mL"></div><div id="mR"></div></div>
+  </div>
+
+  <div class="card">
+    <h3>Vocabulary Ex 3. Fill in the gaps</h3>
+    <p class="ins">Drag the right word into each gap. On a phone, tap the word, then tap the gap. Tap a word in a gap to send it back.</p>
+    <div class="bank" id="bank3"></div>
+    <div id="vex3"></div>
+  </div>
+
+  <div class="card">
+    <h3>Vocabulary Ex 4. Complete the sentence</h3>
+    <p class="ins">Write a word from the wordlist. Change the form if you need to.</p>
+    <div id="vex4"></div>
+  </div>
+</section>
+
+<section id="grammar">
+  <div class="card rem">
+    <h3>Grammar Ex 1. Past Continuous</h3>
+    <div class="frame"><div class="frame-t">Form</div>
+    <div class="wrap">
+    <table>
+      <tr><th></th><th>Example</th></tr>
+      <tr><td class="k">+ I / he / she / it <b>was</b> + verb-ing<br>we / you / they <b>were</b> + verb-ing</td><td>I was watching TV.<br>They were playing football.</td></tr>
+      <tr><td class="k">− <b>wasn't / weren't</b> + verb-ing</td><td>She wasn't sleeping.<br>We weren't waiting.</td></tr>
+      <tr><td class="k">? <b>Was / Were</b> + who + verb-ing?</td><td>Were you sleeping?<br>What was he doing?</td></tr>
+      <tr><td class="k">Short answers</td><td>Yes, I was. / No, I wasn't.<br>Yes, we were. / No, we weren't.</td></tr>
+    </table>
+    </div>
+    <p class="note" style="margin:6px 0 0">wasn't [вазнт], weren't [вёрнт]. In fast speech: was [вэз], were [вэр].</p>
+    </div>
+
+    <div class="frame"><div class="frame-t">Use 1. An action in progress at a moment in the past</div>
+      <p style="margin:0">At 8 p.m. yesterday I <b>was watching</b> a horror movie.</p>
+    </div>
+    <div class="frame"><div class="frame-t">Use 2. Two actions at the same time: while</div>
+      <p style="margin:0">I <b>was cooking</b> while he <b>was playing</b> the guitar.</p>
+    </div>
+    <div class="frame"><div class="frame-t">Use 3. A long action and a short action: when</div>
+      <p style="margin:0">I <b>was sleeping</b> when the phone <b>rang</b>.<br>Long action: was sleeping (Past Continuous). Short action: rang (Past Simple).</p>
+    </div>
+    <div class="frame"><div class="frame-t">Compare</div>
+    <div class="wrap">
+    <table>
+      <tr><th>Past Simple</th><th>Past Continuous</th></tr>
+      <tr><td>I watched a movie. — it is finished</td><td>I was watching a movie. — it was in progress at that moment</td></tr>
+    </table>
+    </div>
+    </div>
+    <div class="frame"><div class="frame-t">Rules</div>
+    <ul>
+      <li><b>No did.</b> <span class="ok">✓</span> Were you sleeping? <span class="no">✗</span> Did you were sleeping?</li>
+      <li><b>Verb-ing is needed.</b> <span class="ok">✓</span> I was watching. <span class="no">✗</span> I was watch.</li>
+      <li><b>State verbs: no -ing.</b> <span class="ok">✓</span> I didn't know the answer. <span class="no">✗</span> I wasn't knowing.</li>
+      <li><b>Spelling:</b> run – running, make – making, sit – sitting.</li>
+    </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Grammar Ex 2. was or were</h3>
+    <p class="ins">Tap the correct word.</p>
+    <div id="gex2"></div>
+  </div>
+
+  <div class="card">
+    <h3>Grammar Ex 3. Make the Past Continuous</h3>
+    <p class="ins">Write the verb in the Past Continuous.</p>
+    <div id="gex3"></div>
+  </div>
+
+  <div class="card">
+    <h3>Grammar Ex 4. Past Simple or Past Continuous</h3>
+    <p class="ins">Write each verb in the correct form.</p>
+    <div id="gex4"></div>
+  </div>
+
+  <div class="card">
+    <h3>Grammar Ex 5. What were they doing at 8 p.m.?</h3>
+    <p class="ins">Look at the pictures. Write one sentence for each person.</p>
+    <div class="scene">
+      <div class="pic"><div class="em">🍳</div><div class="nm">Dana</div><div class="tm">8:00 p.m.</div></div>
+      <div class="pic"><div class="em">🎸</div><div class="nm">Max</div><div class="tm">8:00 p.m.</div></div>
+      <div class="pic"><div class="em">😴</div><div class="nm">Lena</div><div class="tm">8:00 p.m.</div></div>
+      <div class="pic"><div class="em">🥷</div><div class="nm">Ivan</div><div class="tm">8:00 p.m.</div></div>
+    </div>
+    <div id="gex5"></div>
+  </div>
+
+  <div class="card">
+    <h3>Grammar Ex 6. Find the mistake</h3>
+    <p class="ins">There is one mistake in each sentence. Write the correct sentence.</p>
+    <div id="gex6"></div>
+  </div>
+</section>
+
+<section id="speak">
+  <div class="card">
+    <h3>Speaking Ex 1. The alibi game</h3>
+    <p class="ins">There was a burglary at 9 p.m. yesterday. You are the detective. Write 5 questions for your teacher. Then ask them out loud. Then swap roles: now you are the suspect.</p>
+    <div class="box">Questions: Where were you at 9 p.m.? What were you doing? Who was with you? Were you wearing black?</div>
+    <div id="sex1"></div>
+  </div>
+  <div class="card">
+    <h3>Speaking Ex 2. My story</h3>
+    <p class="ins">Write 6–8 sentences. Start like this: Last weekend, at 8 p.m., I was... while... when suddenly...</p>
+    <textarea class="full" style="min-height:170px" data-label="Speaking Ex 2. My story"></textarea>
+  </div>
+</section>
+
+<section id="cool">
+  <div class="card">
+    <h3>Cool-down Ex 1. I can...</h3>
+    <p class="ins">Tick what you can do now.</p>
+    <label class="chk"><input type="checkbox" data-label="Cool-down Ex 1. I can say what I was doing at a moment in the past"><span>I can say what I was doing at a moment in the past.</span></label>
+    <label class="chk"><input type="checkbox" data-label="Cool-down Ex 1. I know was/were + -ing"><span>I know: was / were + verb-ing.</span></label>
+    <label class="chk"><input type="checkbox" data-label="Cool-down Ex 1. I can use when and while"><span>I can use when and while in a story.</span></label>
+  </div>
+  <div class="card">
+    <h3>Cool-down Ex 2. Last sentence</h3>
+    <p class="ins">Write one sentence: What were you doing at 7 p.m. yesterday?</p>
+    <input type="text" class="full" data-label="Cool-down Ex 2. Last sentence" autocomplete="off">
+  </div>
+  <div class="card">
+    <h3>Send your answers</h3>
+    <p class="ins"><b>This step is required.</b> Press the button, paste your answers into the chat with your teacher and send them. If you do not do this, your teacher cannot see your work.</p>
+    <button class="btn" id="copy">Copy my answers</button>
+    <button class="btn" id="reset" style="background:transparent;color:var(--brown);border:1.5px solid var(--brown);margin-left:8px">Start again</button>
+    <p class="hint" id="copied"></p>
+    <textarea id="out" style="display:none;min-height:220px" readonly></textarea>
+  </div>
+</section>
+
+</main>
+
+<script>
+/* ---- autosave: localStorage, no account needed ---- */
+const STORE_KEY='esl-autosave:'+document.title;
+let storeOK=true,noSave=false,curTab='welcome';
+function readStore(){try{return JSON.parse(localStorage.getItem(STORE_KEY))||{}}catch(e){storeOK=false;return {}}}
+const ST=readStore();ST.f=ST.f||{};ST.d=ST.d||{};
+function writeStore(){if(noSave)return;try{localStorage.setItem(STORE_KEY,JSON.stringify(ST))}catch(e){storeOK=false}}
+const TABS=[["welcome","Welcome",""],["warm","Warm-up","5 min"],["vocab","Vocabulary","12 min"],["grammar","Grammar","18 min"],["speak","Speaking","15 min"],["cool","Cool-down","5 min"]];
+const tabsEl=document.getElementById('tabs');
+TABS.forEach(([id,name,min],i)=>{
+  const b=document.createElement('button');b.className='tab'+(i==0?' on':'');
+  b.innerHTML=name+(min?'<small>'+min+'</small>':'');
+  b.onclick=()=>{document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));b.classList.add('on');
+    document.querySelectorAll('section').forEach(s=>s.classList.remove('on'));document.getElementById(id).classList.add('on');curTab=id;window.scrollTo(0,0)};
+  tabsEl.appendChild(b);
+});
+document.getElementById('welcome').classList.add('on');
+
+function item(n,html){const d=document.createElement('div');d.className='item';d.innerHTML='<span class="num">'+n+'.</span><div class="line">'+html+'</div>';return d}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const q=s=>s.replace(/"/g,'&quot;');
+const INP=(label)=>'<input type="text" class="gap" data-label="'+q(label)+'" autocomplete="off" autocapitalize="off" spellcheck="false">';
+
+/* sentences with ___ gaps -> typed inputs */
+function gapList(prefix,boxId,rows){
+  rows.forEach((r,i)=>{
+    let k=0;
+    const html=r.replace(/___/g,()=>{k++;return INP(prefix+'.'+(i+1)+'.'+k+' '+r)});
+    document.getElementById(boxId).appendChild(item(i+1,html));
+  });
+}
+
+/* Vocabulary Ex 2: connect the parts */
+const defs=[["while","at the same time as another action"],["suddenly","very fast, when you don't expect it"],["ring","a phone makes a sound"],["fall asleep","start to sleep"],["wait","stay in one place until something happens"],["storm","very bad weather with wind and rain"],["loud","not quiet"],["at that moment","at exactly that time"],["neighbor","a person who lives next to you"],["burglar","a person who comes into a house to steal"]];
+(function(){
+  const n=defs.length;let L,R,tries=0;
+  const sv=ST.d['Vocabulary Ex 2'];
+  if(sv&&sv.L&&sv.R&&sv.L.length===n&&sv.R.length===n){L=sv.L;R=sv.R}
+  else{const idx=[...Array(n).keys()];
+    do{L=shuffle(idx);R=shuffle(idx);tries++}while(tries<500&&R.some((r,i)=>r===L[i]));
+    ST.d['Vocabulary Ex 2']={L:L,R:R};writeStore()}
+  const mL=document.getElementById('mL'),mR=document.getElementById('mR');
+  const pair={},rev={},wB={},dB={};let selW=null,selD=null;
+  function paint(){
+    L.forEach(wi=>{const b=wB[wi];b.classList.toggle('sel',selW===wi);b.classList.toggle('done',pair[wi]!==undefined);b.querySelector('.bd').textContent=pair[wi]!==undefined?'✓':''});
+    R.forEach(di=>{const b=dB[di];b.classList.toggle('sel',selD===di);b.classList.toggle('done',rev[di]!==undefined);b.querySelector('.bd').textContent=rev[di]!==undefined?(L.indexOf(rev[di])+1)+'.':''});
+  }
+  function unpair(wi){const di=pair[wi];if(di===undefined)return;delete pair[wi];delete rev[di]}
+  function connect(wi,di){unpair(wi);if(rev[di]!==undefined)unpair(rev[di]);pair[wi]=di;rev[di]=wi;selW=null;selD=null}
+  L.forEach((wi,pos)=>{
+    const b=document.createElement('button');b.type='button';b.className='mbtn';
+    b.innerHTML='<span class="bd"></span>'+(pos+1)+'. <b>'+defs[wi][0]+'</b>';
+    b.dataset.label='Vocabulary Ex 2.'+defs[wi][0];
+    b._get=()=>pair[wi]!==undefined?defs[pair[wi]][1]:'';
+    b._restore=v=>{const di=defs.findIndex(d=>d[1]===v);if(di>-1){connect(wi,di);paint()}};
+    b.onclick=()=>{if(pair[wi]!==undefined){unpair(wi)}else{selW=(selW===wi?null:wi);if(selW!==null&&selD!==null)connect(selW,selD)}paint()};
+    wB[wi]=b;mL.appendChild(b);
+  });
+  R.forEach(di=>{
+    const b=document.createElement('button');b.type='button';b.className='mbtn';
+    b.innerHTML='<span class="bd"></span>'+defs[di][1];
+    b.onclick=()=>{if(rev[di]!==undefined){unpair(rev[di])}else{selD=(selD===di?null:di);if(selW!==null&&selD!==null)connect(selW,selD)}paint()};
+    dB[di]=b;mR.appendChild(b);
+  });
+})();
+
+/* drag and drop: shuffled sentences AND shuffled bank */
+let selected=null;
+function makeDnD(prefix,bankId,boxId,rows){
+  let items,chips,tries=0;
+  const sv=ST.d[prefix];
+  if(sv&&sv.items&&sv.chips&&sv.items.length===rows.length&&sv.chips.length===rows.length&&sv.items.every(i=>rows[i])&&sv.chips.every(c=>rows.some(r=>r[1]===c))){
+    items=sv.items.map(i=>rows[i]);chips=sv.chips;
+  }else{
+    do{items=shuffle(rows);chips=shuffle(rows.map(r=>r[1]));tries++}
+    while(tries<500&&chips.some((c,i)=>c===items[i][1]));
+    ST.d[prefix]={items:items.map(r=>rows.indexOf(r)),chips:chips};writeStore();
+  }
+  const bank=document.getElementById(bankId);
+  function mkChip(t){
+    const c=document.createElement('span');c.className='chip';c.textContent=t;c.draggable=true;
+    c.addEventListener('dragstart',()=>{window._drag=c});
+    c.addEventListener('click',ev=>{ev.stopPropagation();
+      if(c.parentElement.classList.contains('slot')){bank.appendChild(c);c.classList.remove('sel');selected=null;return}
+      if(selected&&selected!==c)selected.classList.remove('sel');
+      if(selected===c){c.classList.remove('sel');selected=null;return}
+      selected=c;c.classList.add('sel')});
+    c._bank=bank;return c}
+  chips.forEach(t=>bank.appendChild(mkChip(t)));
+  bank.addEventListener('dragover',e=>e.preventDefault());
+  bank.addEventListener('drop',e=>{e.preventDefault();if(window._drag&&window._drag._bank===bank)bank.appendChild(window._drag)});
+  function place(slot,chip){
+    if(chip._bank!==bank)return;
+    const old=slot.querySelector('.chip');if(old)bank.appendChild(old);
+    slot.appendChild(chip);chip.classList.remove('sel');selected=null}
+  const box=document.getElementById(boxId);
+  items.forEach((r,i)=>{
+    const label=prefix+'.'+(i+1)+' '+r[0]+'___'+r[2];
+    box.appendChild(item(i+1,r[0]+'<span class="slot" data-label="'+q(label)+'"></span>'+r[2]));
+  });
+  box.querySelectorAll('.slot').forEach(s=>{
+    s._restore=v=>{const c=[...bank.querySelectorAll('.chip')].find(x=>x.textContent===v);if(c)place(s,c)};
+    s.addEventListener('dragover',e=>{e.preventDefault();s.classList.add('over')});
+    s.addEventListener('dragleave',()=>s.classList.remove('over'));
+    s.addEventListener('drop',e=>{e.preventDefault();s.classList.remove('over');if(window._drag)place(s,window._drag)});
+    s.addEventListener('click',()=>{if(selected)place(s,selected)});
+  });
+}
+makeDnD('Vocabulary Ex 3','bank3','vex3',[
+  ["My phone ","rang"," at 3 a.m."],
+  ["A ","burglar"," broke into our house and took my guitar."],
+  ["I was tired, so I ","fell asleep"," on the sofa."],
+  ["My ","neighbor"," plays heavy metal at midnight."],
+  ["There was a big ","storm"," with wind and rain."],
+  ["The music was very ","loud",". I couldn't hear my friend."],
+  ["I was cooking ","while"," my mother was talking on the phone."],
+  ["I opened the door and ","suddenly"," the lights went out."],
+  ["We were at the bus stop. We ","waited"," for 40 minutes."],
+  ["It was 8 p.m. ","At that moment"," I was watching a horror movie."]
+]);
+
+/* Vocabulary Ex 4 */
+gapList('Vocabulary Ex 4','vex4',[
+  "A person who lives next to you is your ___.",
+  "Please turn the music down. It is too ___.",
+  "We ___ for you for 30 minutes yesterday.",
+  "The baby ___ at 9 p.m. and slept all night.",
+  "Your phone is ___. Answer it!"
+]);
+
+/* Grammar Ex 2: was or were (option order shuffled) */
+[["I","was"," sleeping at 10 p.m."],["They","were"," playing football."],["She","was"," working yesterday evening."],["We","were"," waiting for the bus."],["He","was"," driving."],["You","were"," talking too loud."]].forEach((r,i)=>{
+  const o=shuffle(["was","were"]);
+  const html=r[0]+' <span class="opts" data-label="'+q('Grammar Ex 2.'+(i+1)+' '+r[0]+' ___'+r[2])+'" data-value="">'+o.map(t=>'<button type="button" class="opt">'+t+'</button>').join('')+'</span>'+r[2];
+  document.getElementById('gex2').appendChild(item(i+1,html));
+});
+document.querySelectorAll('.opts').forEach(g=>{
+  g.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    g.querySelectorAll('.opt').forEach(x=>x.classList.remove('on'));b.classList.add('on');g.dataset.value=b.textContent});
+});
+
+/* Grammar Ex 3 */
+gapList('Grammar Ex 3','gex3',[
+  "At 7 p.m. I ___ (cook) dinner.",
+  "My sister ___ (not sleep) at that moment.",
+  "___ you ___ (watch) TV at 9?",
+  "They ___ (not wait) for us.",
+  "What ___ he ___ (do) at midnight?",
+  "We ___ (sit) in a café."
+]);
+
+/* Grammar Ex 4 */
+gapList('Grammar Ex 4','gex4',[
+  "I ___ (walk) home when it ___ (start) to rain.",
+  "The phone ___ (ring) while I ___ (take) a shower.",
+  "While my mom ___ (cook), I ___ (do) my homework.",
+  "He ___ (fall asleep) while he ___ (watch) TV.",
+  "We ___ (not hear) the storm because we ___ (sleep).",
+  "When I ___ (open) the door, my cat ___ (sit) on the table."
+]);
+
+/* Grammar Ex 5 */
+["Dana","Max","Lena","Ivan"].forEach((n,i)=>{
+  document.getElementById('gex5').appendChild(item(i+1,'<span class="cue">'+n+' at 8 p.m.</span><input type="text" class="full" data-label="'+q('Grammar Ex 5.'+(i+1)+' '+n)+'" autocomplete="off" spellcheck="false">'));
+});
+document.getElementById('gex5').appendChild(item(5,'<span class="cue">Question: Who was doing something dangerous?</span><input type="text" class="full" data-label="Grammar Ex 5.5 Who was doing something dangerous?" autocomplete="off" spellcheck="false">'));
+
+/* Grammar Ex 6 */
+["I was watch TV.","Does he was sleeping?","They was playing games.","She wasn't knowing the answer."].forEach((t,i)=>{
+  document.getElementById('gex6').appendChild(item(i+1,'<div class="bad">'+t+'</div><input type="text" class="full" data-label="'+q('Grammar Ex 6.'+(i+1)+' '+t)+'" autocomplete="off" spellcheck="false">'));
+});
+
+/* Speaking Ex 1 */
+for(let i=1;i<=5;i++)document.getElementById('sex1').appendChild(item(i,'<input type="text" class="full" data-label="Speaking Ex 1.'+i+'" autocomplete="off" spellcheck="false">'));
+
+/* Copy answers */
+document.getElementById('copy').onclick=()=>{
+  const lines=[];
+  document.querySelectorAll('[data-label]').forEach(el=>{
+    let v='';
+    if(el._get){v=el._get()}
+    else if(el.classList.contains('slot')){const c=el.querySelector('.chip');v=c?c.textContent:''}
+    else if(el.classList.contains('opts')){v=el.dataset.value||''}
+    else if(el.type==='checkbox'){v=el.checked?'yes':'no'}
+    else{v=(el.value||'').trim()}
+    lines.push(el.dataset.label+': '+(v||'____'));
+  });
+  const text='Lesson: Past Continuous\n'+lines.join('\n');
+  const out=document.getElementById('out');out.value=text;out.style.display='block';
+  const msg=document.getElementById('copied');
+  if(navigator.clipboard){navigator.clipboard.writeText(text).then(()=>msg.textContent='Copied. Paste it into the chat.',()=>{out.select();msg.textContent='Select the text below and copy it yourself.'})}
+  else{out.select();msg.textContent='Select the text below and copy it yourself.'}
+};
+
+/* ---- autosave: collect, restore ---- */
+function valueOf(el){
+  if(el._get)return el._get();
+  if(el.classList.contains('slot')){const c=el.querySelector('.chip');return c?c.textContent:''}
+  if(el.classList.contains('opts'))return el.dataset.value||'';
+  if(el.type==='checkbox')return el.checked?'1':'';
+  return el.value||'';
+}
+function collect(){
+  if(noSave)return;
+  document.querySelectorAll('[data-label]').forEach(el=>{ST.f[el.dataset.label]=valueOf(el)});
+  ST.tab=curTab;writeStore();
+}
+let saveTimer=null;
+function later(){clearTimeout(saveTimer);saveTimer=setTimeout(collect,150)}
+['input','change','click','drop','dragend'].forEach(t=>document.addEventListener(t,later,true));
+document.addEventListener('visibilitychange',collect);
+window.addEventListener('pagehide',collect);
+(function restore(){
+  document.querySelectorAll('[data-label]').forEach(el=>{
+    const v=ST.f[el.dataset.label];if(!v)return;
+    if(el._restore){el._restore(v)}
+    else if(el.classList.contains('opts')){el.dataset.value=v;el.querySelectorAll('.opt').forEach(b=>b.classList.toggle('on',b.textContent===v))}
+    else if(el.type==='checkbox'){el.checked=true}
+    else{el.value=v}
+  });
+  if(ST.tab){const i=TABS.findIndex(t=>t[0]===ST.tab);if(i>-1)document.querySelectorAll('.tab')[i].click()}
+  writeStore();
+  if(!storeOK)document.getElementById('nostore').hidden=false;
+})();
+let resetTimer=null;
+document.getElementById('reset').onclick=function(){
+  if(!resetTimer){this.textContent='Press again to erase all answers';resetTimer=setTimeout(()=>{this.textContent='Start again';resetTimer=null},4000);return}
+  noSave=true;try{localStorage.removeItem(STORE_KEY)}catch(e){}
+  location.reload();
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson: How Much Water Do You Need?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FBF6EC;--white:#fff;--brown:#7A5230;--brown-d:#5B3B20;--line:#E6DAC6;--soft:#F3EADA;--ink:#2E2418}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:'Atkinson Hyperlegible',system-ui,sans-serif;font-size:18px;line-height:1.5}
+h1,h2,h3,h4{font-family:'Bricolage Grotesque',system-ui,sans-serif;color:var(--brown-d);margin:0 0 .4em}
+header{padding:24px 20px 8px;max-width:860px;margin:0 auto}
+header h1{font-size:1.6rem}
+header p{margin:0;color:#6b5a46}
+nav{position:sticky;top:0;background:var(--cream);z-index:5;border-bottom:1px solid var(--line)}
+.tabs{max-width:860px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:10px 20px}
+.tab{border:1px solid var(--line);background:var(--white);color:var(--brown-d);border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
+.tab small{font-weight:400;color:#8a7760;margin-left:4px}
+.tab.on{background:var(--brown);color:#fff;border-color:var(--brown)}
+.tab.on small{color:#f0e2cf}
+main{max-width:860px;margin:0 auto;padding:16px 20px 60px}
+section{display:none}section.on{display:block}
+.card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:0 0 16px}
+.card h3{font-size:1.1rem}
+.card .ins{margin:0 0 12px;color:#4b3d2d}
+.card.rem{background:var(--soft)}
+.card.rem h4{margin:14px 0 4px;font-size:1rem}
+ul{margin:.3em 0 .3em 1.2em;padding:0}
+li{margin:.25em 0}
+.wrap{overflow-x:auto;margin:8px 0}
+table{border-collapse:collapse;width:100%;background:var(--white);border-radius:10px;overflow:hidden}
+th,td{padding:7px 9px;border:1px solid var(--line);text-align:left;vertical-align:top;font-size:.95rem}
+th{background:var(--brown);color:#fff;font-family:'Bricolage Grotesque',system-ui,sans-serif}
+.words td:first-child{font-weight:700;color:var(--brown-d);width:24%}
+.words td:nth-child(2){width:28%}
+.ok{color:#2f6b3a;font-weight:700}
+.no{color:#a33b2b;font-weight:700}
+.box{border-left:5px solid var(--brown);background:var(--white);border-radius:8px;padding:8px 12px;margin:10px 0}
+.formula{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;color:var(--brown-d);background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0}
+.item{display:flex;gap:10px;align-items:baseline;margin:12px 0}
+.num{font-weight:700;color:var(--brown);min-width:1.6em}
+.line{flex:1;min-width:0}
+input[type=text],textarea,select{font:inherit;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;background:#fffdf9;color:var(--ink)}
+input[type=text]:focus,textarea:focus,select:focus{outline:2px solid var(--brown);border-color:var(--brown)}
+.gap{width:9.5em;text-align:center;margin:0 3px;padding:3px 6px}
+.full{width:100%}
+textarea{width:100%;min-height:58px;resize:vertical}
+select.letter{min-width:4.5em;margin-left:6px}
+.bank{display:flex;flex-wrap:wrap;gap:8px;background:var(--soft);border:1px dashed var(--brown);border-radius:12px;padding:10px;margin:0 0 12px;min-height:50px}
+.chip{background:var(--brown);color:#fff;border-radius:10px;padding:5px 12px;font-weight:700;cursor:grab;user-select:none;border:2px solid var(--brown);white-space:normal}
+.chip.sel{outline:3px solid #C9A47A;background:var(--brown-d)}
+.slot{display:inline-block;min-width:7em;min-height:2em;border-bottom:2.5px solid var(--brown);margin:0 4px;text-align:center;vertical-align:bottom;background:#fffdf9;border-radius:6px 6px 0 0;padding:0 4px}
+.slot.wide{display:block;margin:6px 0 0;min-height:2.6em;text-align:left;padding:4px 6px}
+.slot.over{background:var(--soft)}
+.slot .chip{padding:1px 10px;cursor:pointer}
+.mc{margin:6px 0 0}
+.mc label{display:block;padding:8px 12px;margin:6px 0;border:1.5px solid var(--line);border-radius:10px;background:#fffdf9;cursor:pointer}
+.mc label:has(input:checked){border-color:var(--brown);background:var(--soft)}
+.mc input{accent-color:var(--brown);margin-right:8px}
+.q{font-weight:700;color:var(--brown-d);margin-bottom:2px}
+.defs{list-style:none;margin:8px 0 14px;padding:0}
+.defs li{padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:#fffdf9;margin:6px 0}
+.defs b{color:var(--brown);margin-right:6px}
+.video{position:relative;width:100%;padding-top:56.25%;border-radius:14px;overflow:hidden;background:#2E2418;margin:8px 0 10px}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.persona{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;background:#fffdf9}
+.persona h4{margin:0 0 4px;font-size:1.05rem}
+.btn{background:var(--brown);color:#fff;border:0;border-radius:12px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer}
+.btn:hover{background:var(--brown-d)}
+.note{font-size:.9rem;color:#7a6850}
+.hint{margin-top:8px;font-size:.9rem;color:#7a6850}
+a{color:var(--brown-d)}
+</style>
+</head>
+<body>
+<header>
+  <h1>How Much Water Do You Need?</h1>
+  <p>General English · B1-B2 · 55 minutes</p>
+</header>
+<nav><div class="tabs" id="tabs"></div></nav>
+<main>
+
+<section id="welcome">
+  <div class="card">
+    <h2>Welcome</h2>
+    <p>Today's lesson is about:</p>
+    <ul>
+      <li>a short video about water and your body</li>
+      <li>10 important words for talking about health and water</li>
+      <li><b>zero</b> and <b>first conditional</b>: <i>If you lose more water than you drink, you become dehydrated. If you drink more water, you will feel better.</i></li>
+    </ul>
+    <p>The lesson has six parts: Warm-up, Vocabulary, Video, Grammar, Speaking and Cool-down. You go through them with your teacher, one tab at a time.</p>
+    <p class="note">Your answers are not saved if you close the page. At the end, you can copy them.</p>
+  </div>
+</section>
+
+<section id="warmup">
+  <div class="card">
+    <h3>Warm-up Ex 1. Guess before the video</h3>
+    <p class="ins">Choose the answer you think is right. You will check your guesses after the video.</p>
+    <div id="wu1"></div>
+  </div>
+</section>
+
+<section id="vocab">
+  <div class="card rem">
+    <h3>Wordlist</h3>
+    <div class="wrap">
+    <table class="words">
+      <tr><th>Word</th><th>Russian</th><th>Example</th></tr>
+      <tr><td>dehydration</td><td>обезвоживание</td><td>Dehydration can make you tired and give you a headache.</td></tr>
+      <tr><td>regulate</td><td>регулировать</td><td>Sweating helps your body regulate its temperature.</td></tr>
+      <tr><td>retain</td><td>удерживать, сохранять</td><td>When you are dehydrated, your kidneys retain more water.</td></tr>
+      <tr><td>compensate for</td><td>компенсировать</td><td>In hot weather you must drink more to compensate for the water you lose.</td></tr>
+      <tr><td>impairment</td><td>нарушение, ухудшение работы</td><td>Even mild dehydration can cause cognitive impairment.</td></tr>
+      <tr><td>diluted</td><td>разбавленный</td><td>Diluted juice has less sugar than pure juice.</td></tr>
+      <tr><td>swell</td><td>набухать, отекать</td><td>When the body has too much water, its cells swell.</td></tr>
+      <tr><td>intake</td><td>потребление</td><td>Doctors recommend a daily water intake of about two litres.</td></tr>
+      <tr><td>replenish</td><td>восполнять</td><td>After a run, you should replenish the fluids you have lost.</td></tr>
+      <tr><td>consensus</td><td>общее мнение, консенсус</td><td>There is a consensus among doctors that water is the healthiest drink.</td></tr>
+    </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Vocabulary Ex 1. Explain the words</h3>
+    <p class="ins">Read the explanations A to J. For each word, choose the letter of the right explanation.</p>
+    <ul class="defs" id="defs"></ul>
+    <div id="v1"></div>
+  </div>
+
+  <div class="card">
+    <h3>Vocabulary Ex 2. Complete the sentences</h3>
+    <p class="ins">Drag the right word to each gap. On a phone, tap a word, then tap the gap. Tap a word in a gap to put it back.</p>
+    <div class="bank" id="bank2"></div>
+    <div id="v2"></div>
+  </div>
+
+  <div class="card">
+    <h3>Vocabulary Ex 3. Choose the right word</h3>
+    <p class="ins">Choose the word that completes the sentence.</p>
+    <div id="v3"></div>
+  </div>
+</section>
+
+<section id="video">
+  <div class="card">
+    <h3>Video</h3>
+    <p class="ins"><b>What would happen if you didn't drink water?</b> by Mia Nacamulli, TED-Ed · 4 min 37 sec</p>
+    <div class="video"><iframe src="https://www.youtube.com/embed/9iMGFqMmUFs" title="What would happen if you didn't drink water? TED-Ed" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+    <p class="note">If the video does not load, <a href="https://www.ted.com/talks/mia_nacamulli_what_would_happen_if_you_didn_t_drink_water" target="_blank" rel="noopener">open it on TED</a>.</p>
+  </div>
+
+  <div class="card">
+    <h3>Video Ex 1. Watch for the main ideas</h3>
+    <p class="ins">Watch the video once. Then choose the best answer.</p>
+    <div id="vd1"></div>
+  </div>
+
+  <div class="card">
+    <h3>Video Ex 2. Watch for the details</h3>
+    <p class="ins">Watch the video again. Choose True, False or Not stated.</p>
+    <div id="vd2"></div>
+    <div class="box">Now go back to Warm-up Ex 1 and check your guesses.</div>
+  </div>
+</section>
+
+<section id="grammar">
+  <div class="card rem">
+    <h3>Grammar. Zero and first conditional</h3>
+    <h4>Zero conditional: facts that are always true</h4>
+    <div class="formula">If + present simple, present simple</div>
+    <ul>
+      <li>If the brain lacks water, it shrinks.</li>
+      <li>If you lose more water than you drink, you become dehydrated.</li>
+    </ul>
+    <p>You can use <b>when</b> instead of <b>if</b>. The meaning is the same.</p>
+
+    <h4>First conditional: a real possibility in the future</h4>
+    <div class="formula">If + present simple, will + infinitive</div>
+    <ul>
+      <li>If you drink too much water too fast, you will risk water intoxication.</li>
+      <li>If it is hot tomorrow, I will drink more water.</li>
+    </ul>
+    <p>You can also use <b>might</b> or <b>can</b>: <i>If you don't drink enough, you might get a headache.</i></p>
+
+    <div class="box"><b>The most common mistake:</b> never use <b>will</b> in the <b>if</b>-part.<br>
+    <span class="no">✗</span> If you will drink more water, you will feel better.<br>
+    <span class="ok">✓</span> If you drink more water, you will feel better.</div>
+
+    <div class="box">You can change the order of the two parts. Use a comma when the <b>if</b>-part comes first.<br>
+    If you drink more water, you will feel better.<br>
+    You will feel better if you drink more water.</div>
+  </div>
+
+  <div class="card">
+    <h3>Grammar Ex 1. Zero or first?</h3>
+    <p class="ins">Is the sentence a zero conditional or a first conditional?</p>
+    <div id="g1"></div>
+  </div>
+
+  <div class="card">
+    <h3>Grammar Ex 2. Put the verbs in the correct form</h3>
+    <p class="ins">Write the verbs in brackets in the correct form.</p>
+    <div id="g2"></div>
+  </div>
+
+  <div class="card">
+    <h3>Grammar Ex 3. Match the two parts</h3>
+    <p class="ins">Drag the right ending to each beginning. On a phone, tap an ending, then tap the gap. Tap an ending in a gap to put it back.</p>
+    <div class="bank" id="bank3"></div>
+    <div id="g3"></div>
+  </div>
+
+  <div class="card">
+    <h3>Grammar Ex 4. Find the mistake</h3>
+    <p class="ins">Each sentence has one mistake. Write the correct sentence.</p>
+    <div id="g4"></div>
+  </div>
+</section>
+
+<section id="speaking">
+  <div class="card">
+    <h3>Speaking Ex 1. Advice cards</h3>
+    <p class="ins">Choose one card. You have 2 minutes to prepare. Write three sentences: one zero conditional and two first conditionals. Then read your sentences to your teacher.</p>
+
+    <div class="persona">
+      <h4>Card A: Marco</h4>
+      <p>Marco runs marathons. He sweats a lot. He drinks only when he feels thirsty. Last month he felt dizzy during a race.</p>
+    </div>
+    <div class="persona">
+      <h4>Card B: Anna</h4>
+      <p>Anna works in an office. She drinks four coffees a day and almost no water. In the afternoon she often has a headache.</p>
+    </div>
+    <div class="persona">
+      <h4>Card C: Grandma Nina</h4>
+      <p>Nina is 78. She often forgets to drink. Her skin is dry and she feels tired in the morning.</p>
+    </div>
+
+    <div class="box">
+      Zero conditional: If a person ___, the body ___.<br>
+      First conditional: If he or she ___, he or she will ___.
+    </div>
+
+    <p class="q">My card:</p>
+    <input type="text" class="full" id="sp0" data-label="Speaking Ex 1. My card" autocomplete="off" spellcheck="false" placeholder="A, B or C">
+    <p class="q" style="margin-top:12px">Sentence 1. Zero conditional</p>
+    <textarea data-label="Speaking Ex 1. Sentence 1 (zero conditional)"></textarea>
+    <p class="q" style="margin-top:12px">Sentence 2. First conditional</p>
+    <textarea data-label="Speaking Ex 1. Sentence 2 (first conditional)"></textarea>
+    <p class="q" style="margin-top:12px">Sentence 3. First conditional</p>
+    <textarea data-label="Speaking Ex 1. Sentence 3 (first conditional)"></textarea>
+  </div>
+
+  <div class="card">
+    <h3>Speaking Ex 2. Advice for you</h3>
+    <p class="ins">Look at your own day. Write two first conditional sentences about your water intake. Then read them to your teacher.</p>
+    <div class="box">If I ___, I will ___.</div>
+    <textarea data-label="Speaking Ex 2. Sentence 1"></textarea>
+    <textarea data-label="Speaking Ex 2. Sentence 2" style="margin-top:8px"></textarea>
+  </div>
+</section>
+
+<section id="cool">
+  <div class="card">
+    <h3>Cool-down Ex 1. Quick check</h3>
+    <p class="ins">Choose the correct answer.</p>
+    <div id="cd1"></div>
+  </div>
+
+  <div class="card">
+    <h3>Homework preview</h3>
+    <p>Your homework will review the video, the 10 new words and the zero and first conditionals. It will also include the grammar and the words from this week's other lessons, in one short task.</p>
+  </div>
+
+  <div class="card">
+    <h3>Copy your answers</h3>
+    <p class="ins">Press the button if you want to save your answers.</p>
+    <button class="btn" id="copy">Copy my answers</button>
+    <p class="hint" id="copied"></p>
+    <textarea id="out" style="display:none;min-height:220px" readonly></textarea>
+  </div>
+</section>
+
+</main>
+
+<script>
+const TABS=[["welcome","Welcome",""],["warmup","Warm-up","5 min"],["vocab","Vocabulary","10 min"],["video","Video","12 min"],["grammar","Grammar","15 min"],["speaking","Speaking","8 min"],["cool","Cool-down","5 min"]];
+const tabsEl=document.getElementById('tabs');
+TABS.forEach(([id,name,min],i)=>{
+  const b=document.createElement('button');b.className='tab'+(i==0?' on':'');
+  b.innerHTML=name+(min?'<small>'+min+'</small>':'');
+  b.onclick=()=>{document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));b.classList.add('on');
+    document.querySelectorAll('section').forEach(s=>s.classList.remove('on'));document.getElementById(id).classList.add('on');window.scrollTo(0,0)};
+  tabsEl.appendChild(b);
+});
+document.getElementById('welcome').classList.add('on');
+
+function esc(s){return s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
+function item(n,html){const d=document.createElement('div');d.className='item';d.innerHTML='<span class="num">'+n+'.</span><div class="line">'+html+'</div>';return d}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* Multiple choice (options keep the order written here; the right answer is not stored on the page) */
+function makeMC(boxId,prefix,qs){
+  const box=document.getElementById(boxId);
+  qs.forEach((q,i)=>{
+    const name=boxId+'_'+i;
+    const opts=q[1].map((o,k)=>'<label><input type="radio" name="'+name+'" value="'+esc(o)+'">'+String.fromCharCode(97+k)+') '+o+'</label>').join('');
+    box.appendChild(item(i+1,'<div class="q">'+q[0]+'</div><div class="mc" data-mc="1" data-label="'+esc(prefix+'.'+(i+1)+' '+q[0])+'">'+opts+'</div>'));
+  });
+}
+
+/* Drag and drop: sentences AND word bank are shuffled; no chip sits next to its own sentence */
+let selected=null;
+function makeDnD(prefix,bankId,boxId,rows,wide){
+  let items,chips,tries=0;
+  do{
+    items=shuffle(rows);
+    chips=shuffle(rows.map(r=>r[1]));
+    tries++;
+  }while(tries<500 && chips.some((c,i)=>c===items[i][1]));
+  const bank=document.getElementById(bankId);
+  function mkChip(t){
+    const c=document.createElement('span');c.className='chip';c.textContent=t;c.draggable=true;
+    c.addEventListener('dragstart',()=>{window._drag=c});
+    c.addEventListener('click',ev=>{ev.stopPropagation();
+      if(c.parentElement.classList.contains('slot')){bank.appendChild(c);c.classList.remove('sel');selected=null;return}
+      if(selected&&selected!==c)selected.classList.remove('sel');
+      if(selected===c){c.classList.remove('sel');selected=null;return}
+      selected=c;c.classList.add('sel')});
+    c._bank=bank;
+    return c}
+  chips.forEach(t=>bank.appendChild(mkChip(t)));
+  bank.addEventListener('dragover',e=>e.preventDefault());
+  bank.addEventListener('drop',e=>{e.preventDefault();if(window._drag&&window._drag._bank===bank)bank.appendChild(window._drag)});
+  function place(slot,chip){
+    if(chip._bank!==bank)return;
+    const old=slot.querySelector('.chip');if(old)bank.appendChild(old);
+    slot.appendChild(chip);chip.classList.remove('sel');selected=null}
+  const box=document.getElementById(boxId);
+  items.forEach((r,i)=>{
+    const label=prefix+'.'+(i+1)+' '+r[0]+'___'+r[2];
+    const slot='<span class="slot'+(wide?' wide':'')+'" data-label="'+esc(label)+'"></span>';
+    box.appendChild(item(i+1,r[0]+slot+r[2]));
+  });
+  box.querySelectorAll('.slot').forEach(s=>{
+    s.addEventListener('dragover',e=>{e.preventDefault();s.classList.add('over')});
+    s.addEventListener('dragleave',()=>s.classList.remove('over'));
+    s.addEventListener('drop',e=>{e.preventDefault();s.classList.remove('over');if(window._drag)place(s,window._drag)});
+    s.addEventListener('click',()=>{if(selected)place(s,selected)});
+  });
+}
+
+/* Warm-up Ex 1 */
+makeMC('wu1','Warm-up Ex 1',[
+  ["What percentage of an average adult's body is water?",["about 55-60%","about 25-30%","about 85-90%"]],
+  ["How much water does an adult lose every day?",["about 0.5 litres","about 6-7 litres","about 2-3 litres"]],
+  ["Is it possible to drink too much water?",["No, never","Yes, and it can be dangerous","Yes, but only babies can"]]
+]);
+
+/* Vocabulary Ex 1: words and explanations are both shuffled */
+(function(){
+  const pairs=[
+    ["dehydration","a condition where your body does not have enough water"],
+    ["regulate","to control something so that it stays at the right level"],
+    ["retain","to keep something and not lose it"],
+    ["compensate for","to make up for something that has been lost"],
+    ["impairment","a problem that makes something work less well"],
+    ["diluted","made weaker by adding water"],
+    ["swell","to become bigger and rounder, often because of liquid"],
+    ["intake","the amount of food or drink that you take into your body"],
+    ["replenish","to fill something up again"],
+    ["consensus","an opinion that most experts agree on"]
+  ];
+  const defs=shuffle(pairs.map(p=>p[1]));
+  const L='ABCDEFGHIJ';
+  const ul=document.getElementById('defs');
+  defs.forEach((d,i)=>{const li=document.createElement('li');li.innerHTML='<b>'+L[i]+'</b>'+d;ul.appendChild(li)});
+  const order=shuffle(pairs);
+  const box=document.getElementById('v1');
+  order.forEach((p,i)=>{
+    const opts='<option value="">-</option>'+L.split('').map(l=>'<option value="'+l+'">'+l+'</option>').join('');
+    box.appendChild(item(i+1,'<b>'+p[0]+'</b><select class="letter" data-label="'+esc('Vocabulary Ex 1.'+(i+1)+' '+p[0])+'">'+opts+'</select>'));
+  });
+})();
+
+/* Vocabulary Ex 2: drag and drop gap-fill */
+makeDnD('Vocabulary Ex 2','bank2','v2',[
+  ["After the marathon, the runners stopped to ","replenish"," their energy and fluids."],
+  ["Sweating is one way that the body helps to ","regulate"," its temperature."],
+  ["Headaches and tiredness are common signs of ","dehydration","."],
+  ["The kidneys ","retain"," more water when the body is short of it."],
+  ["Experts have reached a ","consensus"," that most adults need two to three litres of fluid a day."],
+  ["If the juice is too sweet, you can add water to make it ","diluted","."],
+  ["A lack of sleep can lead to memory ","impairment","."],
+  ["Your feet can ","swell"," after a long flight."],
+  ["Athletes must drink more in summer to ","compensate"," for the water they lose."],
+  ["The recommended daily water ","intake"," is different for men and for women."]
+],false);
+
+/* Vocabulary Ex 3 */
+makeMC('v3','Vocabulary Ex 3',[
+  ["Drinking too little for a long time can lead to serious ____.",["dehydration","consensus","intake"]],
+  ["Scientists do not agree on this. There is no ____ yet.",["intake","impairment","consensus"]],
+  ["The doctor told me to reduce my salt ____.",["swell","intake","consensus"]],
+  ["Strong coffee is ____ when you add hot water or milk.",["retained","regulated","diluted"]],
+  ["He has a hearing ____ and uses a hearing aid.",["impairment","dehydration","intake"]]
+]);
+
+/* Video Ex 1 */
+makeMC('vd1','Video Ex 1',[
+  ["What is the video mainly about?",["why water matters for the body and how much we need","how to clean dirty water","the history of drinking water"]],
+  ["Which of these can dehydration cause?",["higher energy","a better mood","lower blood pressure"]],
+  ["Who often suffers from over-hydration?",["babies","athletes","old people"]],
+  ["What does the video say about drinking eight glasses a day?",["It is the exact amount for everyone.","It is too much for all adults.","It is an old idea. The amount now depends on weight and environment."]]
+]);
+
+/* Video Ex 2 */
+(function(){
+  const box=document.getElementById('vd2');
+  [
+    "A newborn baby is about 75% water.",
+    "Human bones contain no water.",
+    "An adult loses two to three litres of water every day.",
+    "Coffee and tea do not count towards your water intake.",
+    "Water inside food makes up about half of our daily water intake.",
+    "Most people drink less water than they should."
+  ].forEach((t,i)=>{
+    const name='vd2_'+i;
+    const opts=['True','False','Not stated'].map(o=>'<label><input type="radio" name="'+name+'" value="'+o+'">'+o+'</label>').join('');
+    box.appendChild(item(i+1,'<div class="q">'+t+'</div><div class="mc" data-mc="1" data-label="'+esc('Video Ex 2.'+(i+1)+' '+t)+'">'+opts+'</div>'));
+  });
+})();
+
+/* Grammar Ex 1: zero or first */
+(function(){
+  const box=document.getElementById('g1');
+  [
+    "If the brain lacks water, it shrinks.",
+    "If you drink eight glasses of water today, you will feel better tomorrow.",
+    "If it is very hot tomorrow, I will drink more water.",
+    "If you lose more water than you drink, you become dehydrated.",
+    "If the kidneys retain water, the urine gets darker.",
+    "If you eat more fruit and vegetables, you will get extra fluid.",
+    "If a person drinks too much water too fast, the cells swell.",
+    "If athletes drink too much during a race, they will risk over-hydration."
+  ].forEach((t,i)=>{
+    const name='g1_'+i;
+    const opts=['Zero','First'].map(o=>'<label><input type="radio" name="'+name+'" value="'+o+'">'+o+' conditional</label>').join('');
+    box.appendChild(item(i+1,'<div class="q">'+t+'</div><div class="mc" data-mc="1" data-label="'+esc('Grammar Ex 1.'+(i+1)+' '+t)+'">'+opts+'</div>'));
+  });
+})();
+
+/* Grammar Ex 2: typed */
+[
+  ["If water ","","(be)"," very cold, it ","","(turn)"," into ice."],
+  ["If you ","","(run)"," in the heat tomorrow, you ","","(need)"," a lot of water."],
+  ["If a person ","","(not drink)"," enough, the brain ","","(work)"," harder."],
+  ["I ","","(buy)"," a water bottle if I ","","(go)"," to the gym later."],
+  ["If the town ","","(not repair)"," the pipes next week, people ","","(have)"," no clean water."],
+  ["Your body ","","(lose)"," more water if it ","","(be)"," hot."]
+].forEach((e,i)=>{
+  const lab='Grammar Ex 2.'+(i+1)+' '+e[0]+'___ '+e[2]+e[3]+'___ '+e[5]+e[6];
+  const inp=(k)=>'<input type="text" class="gap" data-label="'+esc('Grammar Ex 2.'+(i+1)+' gap '+k)+'" autocomplete="off" autocapitalize="off" spellcheck="false">';
+  document.getElementById('g2').appendChild(item(i+1,e[0]+inp(1)+' '+e[2]+e[3]+inp(2)+' '+e[5]+e[6]));
+});
+
+/* Grammar Ex 3: matching, drag and drop */
+makeDnD('Grammar Ex 3','bank3','g3',[
+  ["If the weather is hot, ","your body needs more water.",""],
+  ["If you forget your water bottle tomorrow, ","you will buy a drink at the station.",""],
+  ["If the blood is low in water, ","the brain sends a signal to the kidneys.",""],
+  ["If you drink a glass of water before a meal, ","you will probably eat less.",""],
+  ["If athletes drink too much, ","their cells swell.",""],
+  ["If the doctor says I should drink more, ","I will listen to her.",""]
+],true);
+
+/* Grammar Ex 4: typed */
+["If you will drink more water, you will feel better.","If I will go to the gym tomorrow, I will take a bottle of water.","If you drink too little, you becomes dehydrated.","If it will be hot tomorrow, we will need more water.","If athletes drink too much, they risks over-hydration."].forEach((t,i)=>{
+  document.getElementById('g4').appendChild(item(i+1,'<div class="q">'+t+'</div><input type="text" class="full" data-label="'+esc('Grammar Ex 4.'+(i+1)+' '+t)+'" autocomplete="off" spellcheck="false">'));
+});
+
+/* Cool-down Ex 1 */
+makeMC('cd1','Cool-down Ex 1',[
+  ["If you ____ enough water, you feel tired.",["don't drink","won't drink","didn't drink"]],
+  ["If it ____ hot tomorrow, I will take extra water.",["will be","would be","is"]],
+  ["Dehydration can cause cognitive ____, for example problems with memory.",["intake","impairment","consensus"]],
+  ["The body has to ____ its temperature in hot weather.",["regulate","swell","dilute"]],
+  ["After a long run, you need to ____ the fluids you have lost.",["retain","replenish","regulate"]]
+]);
+
+/* Copy answers */
+document.getElementById('copy').onclick=()=>{
+  const lines=[];
+  document.querySelectorAll('[data-label]').forEach(el=>{
+    let v='';
+    if(el.classList.contains('slot')){const c=el.querySelector('.chip');v=c?c.textContent:''}
+    else if(el.dataset.mc){const r=el.querySelector('input:checked');v=r?r.value:''}
+    else{v=(el.value||'').trim()}
+    lines.push(el.dataset.label+': '+(v||'____'));
+  });
+  const text='Lesson: How Much Water Do You Need?\n'+lines.join('\n');
+  const out=document.getElementById('out');out.value=text;out.style.display='block';
+  const msg=document.getElementById('copied');
+  if(navigator.clipboard){navigator.clipboard.writeText(text).then(()=>msg.textContent='Copied.',()=>{out.select();msg.textContent='Select the text below and copy it yourself.'})}
+  else{out.select();msg.textContent='Select the text below and copy it yourself.'}
+};
+</script>
+</body>
+</html>

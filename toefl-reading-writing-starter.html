@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOEFL: Reading and Writing Starter (B1-B2)</title>
+<style>
+:root{color-scheme:light;--ink:#111;--paper:#fff;--soft:#F5F5F4;--line:#D9D9D6;--green:#0A7B34;--green-t:#E5F6EC;--red:#C4122F;--red-t:#FDE9EC;--purple:#6A2FB5;--purple-t:#EFE7FB;--mute:#555}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0 14px}
+.wrap{max-width:1180px;margin:0 auto;padding:44px 0 48px}
+h1,h2,h3,p{margin:0}
+/* header card */
+.hdr{background:var(--ink);color:#fff;border-radius:18px;padding:18px 24px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.hdr h1{font-size:1.8rem;line-height:1.1;letter-spacing:-.01em}
+.hdr p{color:#cfcfcf;margin-top:6px}
+.meta{text-align:right;color:#cfcfcf;font-size:.95rem}
+.meta b{color:#fff}
+/* tabs */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 6px}
+.tab{border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:6px 15px;font:inherit;font-weight:700;cursor:pointer}
+.tab.on{background:var(--ink);color:#fff}
+.pane{display:none}.pane.on{display:block}
+/* section headings */
+h2.sec{display:flex;align-items:center;gap:10px;font-size:1.05rem;text-transform:uppercase;letter-spacing:.07em;border-bottom:3px solid var(--ink);padding-bottom:6px;margin:22px 0 10px}
+.n{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;align-items:center;justify-content:center;font-size:.9rem;letter-spacing:0;flex:none}
+.say{color:var(--mute);font-style:italic;margin:0 0 10px}
+/* two columns */
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 26px;align-items:start}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+/* formula */
+.formula{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;border:2px solid var(--ink);border-radius:14px;padding:12px;background:var(--soft);margin-bottom:8px}
+.part{flex:1 1 130px;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:8px 10px;text-align:center}
+.part b{display:block;font-size:1.25rem}
+.lab{display:inline-block;background:var(--purple-t);color:#4A1D8C;border-radius:6px;padding:0 7px;font-size:.74rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-top:4px}
+.plus{align-self:center;font-weight:700;font-size:1.3rem}
+/* active -> passive */
+.swap{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin-top:10px}
+@media(max-width:640px){.swap{grid-template-columns:1fr}.swap .arr{transform:rotate(90deg);justify-self:center}}
+.card{border:2px solid var(--ink);border-radius:12px;padding:10px 12px}
+.u{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+.arr{font-size:1.6rem;font-weight:700}
+/* rule cards */
+.cheat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:560px){.cheat{grid-template-columns:minmax(0,1fr)}}
+.term{border:2px solid var(--ink);border-radius:14px;padding:10px 12px;background:#fff}
+.term h3{font-size:1.1rem;margin-bottom:6px}
+.rule{display:flex;gap:9px;align-items:flex-start;border-radius:8px;padding:5px 9px;margin:5px 0;font-size:.95rem}
+.rule i{font-style:normal;font-weight:800;font-size:1.1rem;line-height:1.25}
+.rule.ok{background:var(--green-t);border-left:5px solid var(--green)}.rule.ok i{color:var(--green)}
+.rule.no{background:var(--red-t);border-left:5px solid var(--red)}.rule.no i{color:var(--red)}
+.ex-line{font-style:italic;margin-top:6px;font-size:.94rem}
+/* question order */
+.order{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.order .part{flex:0 1 auto;padding:6px 12px;min-width:96px}
+.order .part b{font-size:1.05rem}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.9rem;margin:10px 0 0}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.sw{width:14px;height:14px;border-radius:4px;display:inline-block}
+/* words + text */
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.w{border:2px solid var(--ink);border-radius:12px;padding:8px 12px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.w b{font-size:1.05rem}.w span.ru{color:var(--mute)}
+.reading{font-size:1.1rem;line-height:1.7;max-width:70ch;border-left:5px solid var(--ink);padding-left:16px}
+/* practice items */
+.exbox{margin-bottom:14px}
+.item{position:relative;border:2px solid var(--ink);border-radius:12px;padding:9px 46px 9px 13px;margin:9px 0;background:#fff}
+.item.ok{border-color:var(--green);background:var(--green-t)}
+.item.no{border-color:var(--red);background:var(--red-t)}
+.item.ok::after,.item.no::after{position:absolute;right:13px;top:6px;font-weight:800;font-size:1.4rem;line-height:1.3}
+.item.ok::after{content:"✓";color:var(--green)}
+.item.no::after{content:"✗";color:var(--red)}
+.ans{margin-top:4px;font-weight:700;color:var(--green)}
+.opts{display:inline-flex;gap:6px;vertical-align:middle;margin:0 3px;flex-wrap:wrap}
+.opt{border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:0 12px;font:inherit;font-weight:700;cursor:pointer}
+.opt.on{background:var(--ink);color:#fff}
+select.gap{font:inherit;font-weight:700;border:2px solid var(--ink);border-radius:8px;padding:1px 6px;background:#fff;max-width:100%}
+input.gap{font:inherit;font-weight:700;border:0;border-bottom:3px solid var(--ink);background:var(--soft);border-radius:6px 6px 0 0;padding:1px 8px;width:9em;max-width:100%}
+input.gap:focus{outline:3px solid var(--purple);outline-offset:1px}
+.bank{display:flex;gap:8px;flex-wrap:wrap;border:2px dashed var(--ink);border-radius:12px;padding:9px;min-height:50px}
+.chip{background:var(--ink);color:#fff;border-radius:10px;padding:3px 11px;font-weight:700;cursor:grab;user-select:none;border:2px solid var(--ink)}
+.chip.sel{outline:3px solid var(--purple);outline-offset:1px}
+.slot{display:inline-block;min-width:7.5em;min-height:1.8em;border-bottom:3px solid var(--ink);background:var(--soft);border-radius:6px 6px 0 0;margin:0 4px;text-align:center;vertical-align:bottom;padding:0 4px}
+.slot.over{background:var(--purple-t)}
+.slot .chip{padding:0 9px;cursor:pointer}
+textarea.wr{width:100%;min-height:110px;font:inherit;border:2px solid var(--ink);border-radius:12px;padding:9px 12px;resize:vertical}
+.bar2{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.btn{background:var(--ink);color:#fff;border:2px solid var(--ink);border-radius:12px;padding:7px 16px;font:inherit;font-weight:700;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--ink)}
+.score{font-weight:800;border:2px solid var(--ink);border-radius:999px;padding:0 14px}
+.score.perfect{background:var(--green);border-color:var(--green);color:#fff}
+.score:empty{display:none}
+.badge{display:inline-flex;gap:6px;align-items:center;border:2px dashed var(--ink);border-radius:999px;padding:0 12px;font-weight:700;font-size:.92rem}
+.hint{font-size:.9rem;color:var(--mute);margin-top:6px}
+.tip{border:3px solid var(--green);background:var(--green-t);border-radius:14px;padding:11px 15px}
+.tip h3{font-size:1.05rem;margin-bottom:3px}
+/* curtain */
+.grab{position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:50;background:var(--ink);color:#fff;border:0;border-radius:0 0 16px 16px;padding:calc(6px + env(safe-area-inset-top,0px)) 20px 8px;font:inherit;cursor:grab;touch-action:none;display:flex;flex-direction:column;gap:4px;align-items:center;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.grab .lbl{font-size:.78rem;font-weight:700;letter-spacing:.02em;line-height:1}
+.grab .bar{width:30px;height:4px;border-radius:2px;background:#fff;opacity:.8}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:55;opacity:0;pointer-events:none;transition:opacity .28s}
+.scrim.open{opacity:1;pointer-events:auto}
+.curtain{position:fixed;left:0;right:0;top:0;z-index:60;height:min(80vh,740px);height:min(80dvh,740px);transform:translateY(-102%);visibility:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s .3s;display:flex;justify-content:center;padding:0 10px;pointer-events:none}
+.curtain.open{transform:translateY(0);visibility:visible;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s;pointer-events:auto}
+.curtain.drag{transition:none;visibility:visible}
+.cpanel{padding-top:env(safe-area-inset-top,0px);width:min(1180px,100%);height:100%;background:#fff;border:3px solid var(--ink);border-top:0;border-radius:0 0 24px 24px;display:flex;flex-direction:column;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.chead{display:flex;gap:8px;align-items:center;padding:14px 16px 6px;flex-wrap:wrap}
+.chead .ttl{font-weight:800;margin-right:auto}
+.seg{border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:3px 14px;font:inherit;font-weight:700;cursor:pointer}
+.seg.on{background:var(--ink);color:#fff}
+.cbody{flex:1;overflow:auto;overscroll-behavior:contain;padding:0 16px 10px}
+.cfoot{padding:8px 0 10px;display:flex;justify-content:center;touch-action:none;cursor:grab;border:0;background:none}
+.cfoot .bar{width:54px;height:5px;background:var(--ink);border-radius:3px}
+@media(prefers-reduced-motion:reduce){.curtain,.scrim{transition:none}}
+
+.readwrap{margin-top:18px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:22px;align-items:start}
+@media(max-width:900px){.readwrap{grid-template-columns:minmax(0,1fr)}}
+.pic{margin:0}
+.pic img{width:100%;display:block;border:3px solid var(--ink);border-radius:16px}
+.pic figcaption{font-size:.88rem;color:var(--mute);margin-top:6px}
+.sendbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:3px solid var(--ink);border-radius:16px;padding:12px 16px;margin-top:22px;background:var(--soft)}
+.sendbar b{margin-right:auto}
+.sendbar input{font:inherit;border:2px solid var(--ink);border-radius:10px;padding:6px 10px;min-width:12em}
+.sendmsg{flex-basis:100%;font-weight:700}
+.note{font-size:.92rem;color:var(--mute)}
+@media(max-width:640px){.meta{text-align:left}.hdr h1{font-size:1.45rem}.hdr{padding:16px 18px}.wrap{padding-top:44px}}
+@media(max-width:640px){.chead .ttl{display:none}.chead .seg{flex:1}.formula{flex-direction:column}.formula .plus{align-self:center;line-height:1}.part{flex:0 0 auto}}
+
+.exh{font-size:1.02rem;margin:4px 0 2px}
+.opts.stack{display:flex;flex-direction:column;align-items:stretch;margin:6px 0 0;gap:6px}
+.opts.stack .opt{text-align:left;border-radius:12px;padding:5px 12px}
+.item.talk{padding-right:13px}
+.item.can{display:flex;gap:12px;align-items:center;cursor:pointer;padding-right:13px}
+.item.can input{width:24px;height:24px;accent-color:var(--green);flex:none}
+.hero img{max-height:340px;object-fit:cover}
+.hero{margin-bottom:6px}
+.linkbtn{display:inline-block;text-decoration:none;margin-top:16px}
+table.v3{width:100%;border-collapse:collapse;border:2px solid var(--ink);border-radius:10px;overflow:hidden;font-size:.95rem}
+table.v3 th{background:var(--ink);color:#fff;padding:4px 8px;text-align:left}
+table.v3 td{padding:4px 8px;border-top:1px solid var(--line)}
+table.v3 .v3c{font-weight:800}
+table.v3 .ru{color:var(--mute)}
+.v3wrap h3{margin:4px 0 6px}
+.cols .exbox{min-width:0}
+.cols .pic{align-self:start}
+
+
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+@media(max-width:820px){.three{grid-template-columns:minmax(0,1fr)}}
+.term img{width:100%;max-height:210px;object-fit:cover;display:block;border:2px solid var(--ink);border-radius:10px;margin-bottom:8px}
+.term h3 .lab{margin-left:6px;vertical-align:middle}
+.wordtab{overflow-x:auto}
+.hero{max-width:760px}
+.hero img{max-height:none;object-fit:contain}
+.pic{max-width:760px;margin-bottom:10px}
+
+.bld{display:block;margin-top:8px}
+.bld .line{min-height:48px;border:2px solid var(--ink);border-radius:12px;padding:6px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;background:var(--soft)}
+.bld .pool{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;border:2px dashed var(--ink);border-radius:12px;padding:8px;min-height:48px}
+.bld .chip{cursor:pointer}
+.bld .punct{font-weight:800;font-size:1.25rem;margin-left:2px}
+.bld .qline{display:flex;align-items:center;gap:6px}
+.sit{font-weight:700;margin:0 0 4px}
+.sit span{display:inline-block;background:var(--purple-t);color:#4A1D8C;border-radius:6px;padding:0 7px;font-size:.74rem;letter-spacing:.05em;text-transform:uppercase;margin-right:8px}
+.cw{white-space:nowrap}
+input.cwi{font:inherit;font-weight:700;border:0;border-bottom:3px solid var(--ink);background:var(--soft);border-radius:6px 6px 0 0;padding:0 3px;text-align:left;letter-spacing:.04em}
+input.cwi:focus{outline:3px solid var(--purple);outline-offset:1px}
+input.cwi.ok{background:var(--green-t);border-bottom-color:var(--green)}
+input.cwi.no{background:var(--red-t);border-bottom-color:var(--red)}
+.cwans{color:var(--green);font-weight:700;font-size:.8rem;margin-left:2px}
+.cwpara{font-size:1.1rem;line-height:2.3;max-width:72ch}
+.post{border:2px solid var(--ink);border-radius:12px;padding:10px 14px;margin:8px 0;background:#fff}
+.post b.who{display:inline-block;background:var(--ink);color:#fff;border-radius:6px;padding:0 8px;font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;margin-bottom:4px}
+table.fmt td:first-child{font-weight:800;white-space:nowrap}
+.trn{color:var(--mute);font-weight:600}
+</style>
+</head>
+<body>
+<button class="grab" id="grab" type="button" aria-expanded="false" aria-controls="curtain"><span class="bar"></span><span class="lbl">Words · Rules · Text</span></button>
+<div class="scrim" id="scrim"></div>
+<div class="curtain" id="curtain" role="dialog" aria-label="Quick look">
+  <div class="cpanel">
+    <div class="chead">
+      <span class="ttl">Quick look</span>
+      <button class="seg on" data-seg="words" type="button">Words</button>
+      <button class="seg" data-seg="rules" type="button">Rules</button>
+      <button class="seg" data-seg="text" type="button">Text</button>
+    </div>
+    <div class="cbody" id="cbody"></div>
+    <button class="cfoot" id="cfoot" type="button" aria-label="Close"><span class="bar"></span></button>
+  </div>
+</div>
+<div data-ref="text" hidden><h2 class="sec"><span class="n">1</span>Rivers and the First Cities</h2><div class="reading"><p style="margin:0 0 10px">Many of the world's earliest cities appeared beside rivers. Ur and Uruk grew up in the land between the Tigris and the Euphrates, and Egyptian towns stretched along the Nile. This was not an accident. Rivers offered fresh water for drinking and washing, and each year their floods left a layer of rich mud that made the land fertile. A small settlement on a riverbank could grow into a city within a few generations. Farmers there could grow more food than they needed, and this surplus allowed some people to stop farming and become potters, builders or merchants.</p><p style="margin:0 0 10px">Rivers also worked as roads. Boats could transport grain, stone and wood much more cheaply than carts, so trade flourished in river towns. Wealthy cities then built canals and irrigation systems to bring water to dry fields farther away.</p><p style="margin:0 0 10px">However, life beside a river was never completely safe. A very large flood could destroy houses and crops in a single night, and a river that changed its course could leave a city without water. Some cities declined for this reason.</p><p style="margin:0 0 10px">Today, railways and highways mean that cities no longer rely on rivers as heavily as they once did. Even so, many of the largest cities in the world still stand beside a river.</p></div></div>
+<div class="wrap">
+<header class="hdr">
+  <div>
+    <h1>TOEFL iBT: Reading and Writing Starter</h1>
+    <p>Short, practical tasks of the new TOEFL: Complete the Words, an academic passage and Build a Sentence.</p>
+  </div>
+  <div class="meta">Level: <b>B1-B2</b><br>Track: <b>TOEFL</b></div>
+</header>
+<nav class="tabs" id="tabs"><button class="tab" data-p="w" type="button">Welcome</button><button class="tab" data-p="u" type="button">Warm-up</button><button class="tab" data-p="v" type="button">Vocabulary</button><button class="tab" data-p="r" type="button">Reading</button><button class="tab" data-p="g" type="button">Grammar</button><button class="tab" data-p="x" type="button">Writing</button><button class="tab" data-p="c" type="button">Cool-down</button></nav>
+<section class="pane" id="p-w">
+<h2 class="sec"><span class="n">1</span>What we do today</h2>
+<p class="say">The new TOEFL iBT has short, practical tasks. Today we work on three of them: <b>Complete the Words</b>, <b>Read an Academic Passage</b> and <b>Build a Sentence</b>. Then we try the writing task <b>Write for an Academic Discussion</b>.</p>
+<div class="cheat">
+<div class="term"><h3>Warm-up</h3><p class="ex-line">The new TOEFL at a glance. Which task is which?</p></div>
+<div class="term"><h3>Vocabulary</h3><p class="ex-line">10 academic words about cities, rivers and trade.</p></div>
+<div class="term"><h3>Reading</h3><p class="ex-line">A short academic passage with 3 questions. Then Complete the Words.</p></div>
+<div class="term"><h3>Grammar</h3><p class="ex-line">Word order in questions inside sentences. Then Build a Sentence.</p></div>
+<div class="term"><h3>Writing</h3><p class="ex-line">An opinion post for an online class discussion.</p></div>
+<div class="term"><h3>Cool-down</h3><p class="ex-line">A quick check and a look back.</p></div>
+</div>
+<div class="tip" style="margin-top:14px"><h3>Open this page in a real browser: Safari or Chrome.</h3><p>Do not open it inside Telegram's built-in browser: your answers can disappear there.</p></div>
+<div class="tip" style="margin-top:10px"><h3>Your answers are saved automatically.</h3><p>You can switch tabs and apps. The bar at the top of the screen, «Words · Rules · Text», opens the words, the rules and the reading text: tap it or pull it down.</p></div>
+<div class="tip" style="margin-top:10px"><h3>At the end, press «Copy my answers» and send them to your teacher.</h3><p>Without this your teacher will not see your work. The button is at the bottom of the Cool-down tab.</p></div>
+<p class="note" id="nostore" hidden>Saving is not available in this browser. Keep this page open and copy your answers at the end.</p>
+</section>
+<section class="pane" id="p-u">
+<h2 class="sec"><span class="n">1</span>Warm-up</h2>
+<div class="exbox"><h3 class="exh">The new TOEFL iBT at a glance</h3>
+<table class="v3 fmt"><tr><th>Section</th><th>Tasks</th></tr>
+<tr><td>Reading</td><td>Complete the Words · Read in Daily Life · Read an Academic Passage</td></tr>
+<tr><td>Listening</td><td>Listen and Choose a Response · Listen to a Conversation · Listen to an Announcement · Listen to an Academic Talk</td></tr>
+<tr><td>Writing</td><td>Build a Sentence · Write an Email · Write for an Academic Discussion</td></tr>
+<tr><td>Speaking</td><td>Listen and Repeat · Take an Interview</td></tr>
+</table>
+<p class="hint">Reading and Listening adapt to your level as you answer. The score is on a scale from 1 to 6, linked to CEFR levels.</p></div>
+<div class="exbox" data-ex="Warm-up Ex 1"><h3 class="exh">Warm-up Ex 1</h3><p class="say">Read the description. Choose the task. Then press «Check».</p><div class="item" data-a="Complete the Words"><b>1.</b> You see a paragraph. Some words have lost their second half. You type the missing letters.<span class="opts gap stack"><button class="opt" type="button" data-v="Complete the Words">Complete the Words</button><button class="opt" type="button" data-v="Build a Sentence">Build a Sentence</button><button class="opt" type="button" data-v="Read in Daily Life">Read in Daily Life</button></span></div><div class="item" data-a="Build a Sentence"><b>2.</b> You get scrambled words and arrange them into one correct sentence.<span class="opts gap stack"><button class="opt" type="button" data-v="Build a Sentence">Build a Sentence</button><button class="opt" type="button" data-v="Write an Email">Write an Email</button><button class="opt" type="button" data-v="Complete the Words">Complete the Words</button></span></div><div class="item" data-a="Read in Daily Life"><b>3.</b> You read a short everyday text, like a notice or a message, and answer a question.<span class="opts gap stack"><button class="opt" type="button" data-v="Read in Daily Life">Read in Daily Life</button><button class="opt" type="button" data-v="Listen and Repeat">Listen and Repeat</button><button class="opt" type="button" data-v="Write an Email">Write an Email</button></span></div><div class="item" data-a="Write for an Academic Discussion"><b>4.</b> You read a professor's question and two student posts. Then you add your own opinion.<span class="opts gap stack"><button class="opt" type="button" data-v="Write for an Academic Discussion">Write for an Academic Discussion</button><button class="opt" type="button" data-v="Write an Email">Write an Email</button><button class="opt" type="button" data-v="Take an Interview">Take an Interview</button></span></div><div class="item" data-a="Listen and Repeat"><b>5.</b> You hear a sentence and say it back exactly.<span class="opts gap stack"><button class="opt" type="button" data-v="Listen and Repeat">Listen and Repeat</button><button class="opt" type="button" data-v="Take an Interview">Take an Interview</button><button class="opt" type="button" data-v="Build a Sentence">Build a Sentence</button></span></div><div class="item" data-a="Take an Interview"><b>6.</b> You answer an interviewer's questions out loud.<span class="opts gap stack"><button class="opt" type="button" data-v="Take an Interview">Take an Interview</button><button class="opt" type="button" data-v="Listen and Repeat">Listen and Repeat</button><button class="opt" type="button" data-v="Write for an Academic Discussion">Write for an Academic Discussion</button></span></div><div class="bar2"><button class="btn chk" type="button">Check</button><button class="btn ghost shw" type="button" hidden>Show answers</button><span class="score" aria-live="polite"></span></div></div>
+<div class="exbox" data-ex="Warm-up Ex 2"><h3 class="exh">Warm-up Ex 2</h3><p class="say">Your opinion. There is no right answer. Your teacher will read it.</p><div class="item"><b>1.</b> Which of today's tasks looks hardest for you?<span class="opts gap stack"><button class="opt" type="button" data-v="Complete the Words">Complete the Words</button><button class="opt" type="button" data-v="Read an Academic Passage">Read an Academic Passage</button><button class="opt" type="button" data-v="Build a Sentence">Build a Sentence</button></span></div><div class="item"><b>2.</b> <span style="font-weight:700">Why? One sentence.</span><textarea class="wr" style="min-height:52px;margin-top:6px"></textarea></div></div>
+</section>
+<section class="pane" id="p-v">
+<div data-ref="words"><h2 class="sec"><span class="n">1</span>Rivers and cities. Wordlist</h2><p class="say">Words from the reading text. Read the words and examples before the tasks.</p><div class="wordtab"><table class="v3"><tr><th>Word</th><th>Meaning</th><th>Перевод</th><th>Example</th></tr><tr><td class="v3c">settlement</td><td>a place where people live together, like a small town or village</td><td class="ru">поселение</td><td><i style="font-style:italic">A small settlement grew into a big city.</i></td></tr><tr><td class="v3c">fertile</td><td>good for growing plants and crops</td><td class="ru">плодородный</td><td><i style="font-style:italic">The soil near the river is very fertile.</i></td></tr><tr><td class="v3c">surplus</td><td>more of something than you need</td><td class="ru">излишек, избыток</td><td><i style="font-style:italic">Farmers sold their surplus wheat at the market.</i></td></tr><tr><td class="v3c">irrigation</td><td>bringing water to land so that crops can grow</td><td class="ru">орошение</td><td><i style="font-style:italic">Irrigation brought water to the dry fields.</i></td></tr><tr><td class="v3c">flood</td><td>a large amount of water covering land that is usually dry (also a verb)</td><td class="ru">наводнение; затоплять</td><td><i style="font-style:italic">A flood destroyed many houses.</i></td></tr><tr><td class="v3c">flourish</td><td>to grow well and be successful</td><td class="ru">процветать</td><td><i style="font-style:italic">Trade flourished in river towns.</i></td></tr><tr><td class="v3c">transport</td><td>to move people or goods from one place to another</td><td class="ru">перевозить</td><td><i style="font-style:italic">Boats transport grain along the river.</i></td></tr><tr><td class="v3c">trade</td><td>the buying and selling of goods</td><td class="ru">торговля</td><td><i style="font-style:italic">Trade made the city rich.</i></td></tr><tr><td class="v3c">rely on</td><td>to need something and depend on it</td><td class="ru">полагаться на, зависеть от</td><td><i style="font-style:italic">Early cities relied on rivers.</i></td></tr><tr><td class="v3c">decline</td><td>to become smaller, weaker or less important</td><td class="ru">приходить в упадок, сокращаться</td><td><i style="font-style:italic">The old port declined after the river changed course.</i></td></tr></table></div></div>
+<h2 class="sec"><span class="n">2</span>Practice</h2>
+<div class="exbox" data-ex="Vocabulary Ex 1"><h3 class="exh">Vocabulary Ex 1</h3><p class="say">Read the explanation. Choose the word that fits. Then press «Check».</p><div class="item" data-a="irrigation"><b>1.</b> People bring water to dry fields so that crops can grow.<span class="opts gap stack"><button class="opt" type="button" data-v="irrigation">irrigation</button><button class="opt" type="button" data-v="surplus">surplus</button><button class="opt" type="button" data-v="settlement">settlement</button></span></div><div class="item" data-a="surplus"><b>2.</b> After a good harvest, the farmers had more food than they needed.<span class="opts gap stack"><button class="opt" type="button" data-v="surplus">surplus</button><button class="opt" type="button" data-v="trade">trade</button><button class="opt" type="button" data-v="flood">flood</button></span></div><div class="item" data-a="fertile"><b>3.</b> The soil in this valley is excellent for growing wheat.<span class="opts gap stack"><button class="opt" type="button" data-v="fertile">fertile</button><button class="opt" type="button" data-v="decline">decline</button><button class="opt" type="button" data-v="transport">transport</button></span></div><div class="item" data-a="settlement"><b>4.</b> A few families built houses beside the water. It was the start of a town.<span class="opts gap stack"><button class="opt" type="button" data-v="settlement">settlement</button><button class="opt" type="button" data-v="irrigation">irrigation</button><button class="opt" type="button" data-v="flourish">flourish</button></span></div><div class="item" data-a="trade"><b>5.</b> Merchants buy and sell goods in the market.<span class="opts gap stack"><button class="opt" type="button" data-v="trade">trade</button><button class="opt" type="button" data-v="flood">flood</button><button class="opt" type="button" data-v="surplus">surplus</button></span></div><div class="item" data-a="flood"><b>6.</b> Heavy rain made the river rise and cover the fields.<span class="opts gap stack"><button class="opt" type="button" data-v="flood">flood</button><button class="opt" type="button" data-v="irrigation">irrigation</button><button class="opt" type="button" data-v="decline">decline</button></span></div><div class="item" data-a="transport"><b>7.</b> Boats can move heavy goods along the river cheaply.<span class="opts gap stack"><button class="opt" type="button" data-v="transport">transport</button><button class="opt" type="button" data-v="settlement">settlement</button><button class="opt" type="button" data-v="rely on">rely on</button></span></div><div class="item" data-a="flourish"><b>8.</b> The city became bigger, richer and more successful every year.<span class="opts gap stack"><button class="opt" type="button" data-v="flourish">flourish</button><button class="opt" type="button" data-v="decline">decline</button><button class="opt" type="button" data-v="trade">trade</button></span></div><div class="item" data-a="rely on"><b>9.</b> Farmers cannot live without the river. They depend on it.<span class="opts gap stack"><button class="opt" type="button" data-v="rely on">rely on</button><button class="opt" type="button" data-v="flood">flood</button><button class="opt" type="button" data-v="fertile">fertile</button></span></div><div class="item" data-a="decline"><b>10.</b> After the river changed its course, the town became smaller and less important.<span class="opts gap stack"><button class="opt" type="button" data-v="decline">decline</button><button class="opt" type="button" data-v="flourish">flourish</button><button class="opt" type="button" data-v="surplus">surplus</button></span></div><div class="bar2"><button class="btn chk" type="button">Check</button><button class="btn ghost shw" type="button" hidden>Show answers</button><span class="score" aria-live="polite"></span></div></div>
+<div class="exbox" data-ex="Vocabulary Ex 2"><h3 class="exh">Vocabulary Ex 2</h3><p class="say">Drag the word into the gap. On a phone or iPad: tap the word, then tap the gap. Tap a word in a gap to put it back.</p><div class="bank"><span class="chip" data-w="settlement">settlement</span><span class="chip" data-w="fertile">fertile</span><span class="chip" data-w="surplus">surplus</span><span class="chip" data-w="irrigation">irrigation</span><span class="chip" data-w="flood">flood</span><span class="chip" data-w="flourish">flourish</span><span class="chip" data-w="transport">transport</span><span class="chip" data-w="trade">trade</span><span class="chip" data-w="rely on">rely on</span><span class="chip" data-w="decline">decline</span></div><div class="item" data-a="irrigation"><b>1.</b> Farmers in dry regions need <span class="slot gap"></span> to grow food.</div><div class="item" data-a="settlement"><b>2.</b> The <span class="slot gap"></span> had only about two hundred people.</div><div class="item" data-a="fertile"><b>3.</b> The valley is green because the soil is <span class="slot gap"></span> .</div><div class="item" data-a="surplus"><b>4.</b> They sold their <span class="slot gap"></span> grain at the market.</div><div class="item" data-a="flood"><b>5.</b> The village was destroyed by a big <span class="slot gap"></span> last spring.</div><div class="item" data-a="flourish"><b>6.</b> Small shops can <span class="slot gap"></span> in a busy city centre.</div><div class="item" data-a="transport"><b>7.</b> Trains <span class="slot gap"></span> goods across the country.</div><div class="item" data-a="trade"><b>8.</b> International <span class="slot gap"></span> makes many countries richer.</div><div class="item" data-a="rely on"><b>9.</b> Many students <span class="slot gap"></span> the internet to find information.</div><div class="item" data-a="decline"><b>10.</b> Some old industries will <span class="slot gap"></span> in the next ten years.</div><div class="bar2"><button class="btn chk" type="button">Check</button><button class="btn ghost shw" type="button" hidden>Show answers</button><span class="score" aria-live="polite"></span></div></div>
+<div class="exbox" data-ex="Vocabulary Ex 3"><h3 class="exh">Vocabulary Ex 3</h3><p class="say">Write the correct form of the word in brackets. Then press «Check».</p><div class="item" data-a="floods"><b>1.</b> The river <input type="text" class="gap" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:8em"> (flood) the fields every spring.</div><div class="item" data-a="settlers"><b>2.</b> The first <input type="text" class="gap" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:8em"> (settle) built houses near the water.</div><div class="item" data-a="flourishing"><b>3.</b> It was a <input type="text" class="gap" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:9em"> (flourish) trading city.</div><div class="item" data-a="irrigation"><b>4.</b> Farmers use an <input type="text" class="gap" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:9em"> (irrigate) system.</div><div class="item" data-a="transportation|transport"><b>5.</b> The <input type="text" class="gap" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:11em"> (transport) of goods by river is cheap.</div><div class="bar2"><button class="btn chk" type="button">Check</button><button class="btn ghost shw" type="button" hidden>Show answers</button><span class="score" aria-live="polite"></span></div></div>
+</section>
+<section class="pane" id="p-r">
+<h2 class="sec"><span class="n">1</span>Read an Academic Passage</h2>
+<div class="reading" style="margin-bottom:12px"><h3 style="margin-bottom:8px">Rivers and the First Cities</h3><p style="margin:0 0 10px">Many of the world's earliest cities appeared beside rivers. Ur and Uruk grew up in the land between the Tigris and the Euphrates, and Egyptian towns stretched along the Nile. This was not an accident. Rivers offered fresh water for drinking and washing, and each year their floods left a layer of rich mud that made the land fertile. A small settlement on a riverbank could grow into a city within a few generations. Farmers there could grow more food than they needed, and this surplus allowed some people to stop farming and become potters, builders or merchants.</p><p style="margin:0 0 10px">Rivers also worked as roads. Boats could transport grain, stone and wood much more cheaply than carts, so trade flourished in river towns. Wealthy cities then built canals and irrigation systems to bring water to dry fields farther away.</p><p style="margin:0 0 10px">However, life beside a river was never completely safe. A very large flood could destroy houses and crops in a single night, and a river that changed its course could leave a city without water. Some cities declined for this reason.</p><p style="margin:0 0 10px">Today, railways and highways mean that cities no longer rely on rivers as heavily as they once did. Even so, many of the largest cities in the world still stand beside a river.</p></div>
+<div class="exbox" data-ex="Reading Ex 1"><h3 class="exh">Reading Ex 1</h3><p class="say">Read the passage. Choose the best answer. Then press «Check».</p><div class="item" data-a="Why early cities grew beside rivers, and what risks this brought"><b>1.</b> What is the passage mainly about?<span class="opts gap stack"><button class="opt" type="button" data-v="Why early cities grew beside rivers, and what risks this brought">Why early cities grew beside rivers, and what risks this brought</button><button class="opt" type="button" data-v="How the Nile is different from the Tigris and the Euphrates">How the Nile is different from the Tigris and the Euphrates</button><button class="opt" type="button" data-v="Why farmers began to move away from rivers">Why farmers began to move away from rivers</button><button class="opt" type="button" data-v="How railways and highways were built">How railways and highways were built</button></span></div><div class="item" data-a="It allowed some people to work as potters, builders or merchants."><b>2.</b> According to the passage, why was a food surplus important?<span class="opts gap stack"><button class="opt" type="button" data-v="It stopped the rivers from flooding.">It stopped the rivers from flooding.</button><button class="opt" type="button" data-v="It allowed some people to work as potters, builders or merchants.">It allowed some people to work as potters, builders or merchants.</button><button class="opt" type="button" data-v="It forced farmers to build canals.">It forced farmers to build canals.</button><button class="opt" type="button" data-v="It made trade by boat unnecessary.">It made trade by boat unnecessary.</button></span></div><div class="item" data-a="Rivers were important for early cities, but they were not always safe."><b>3.</b> Which statement would the author most likely agree with?<span class="opts gap stack"><button class="opt" type="button" data-v="Rivers were important for early cities, but they were not always safe.">Rivers were important for early cities, but they were not always safe.</button><button class="opt" type="button" data-v="Rivers are still the most important thing for every modern city.">Rivers are still the most important thing for every modern city.</button><button class="opt" type="button" data-v="Floods were always good for farmers.">Floods were always good for farmers.</button><button class="opt" type="button" data-v="Early cities could easily survive without a river.">Early cities could easily survive without a river.</button></span></div><div class="bar2"><button class="btn chk" type="button">Check</button><button class="btn ghost shw" type="button" hidden>Show answers</button><span class="score" aria-live="polite"></span></div></div>
+<h2 class="sec"><span class="n">2</span>Complete the Words</h2>
+<div class="exbox" data-ex="Reading Ex 2"><h3 class="exh">Reading Ex 2. Complete the Words</h3><p class="say">Each underlined word has lost its second half. Type only the missing letters. Then press «Check».</p><div class="tip" style="margin:6px 0 10px"><h3>How to complete the words</h3><p><b>1.</b> Read the whole paragraph first. What is the topic?<br><b>2.</b> Look at the letters you have and at the sentence. Is the missing word a noun, a verb or an adjective?<br><b>3.</b> Check the ending: <b>-s</b>, <b>-ed</b>, <b>-tion</b>, <b>-ly</b>.<br><b>4.</b> Read the sentence again. Is the spelling correct?</p></div><div class="item"><div class="cwpara">Honeybees live in large groups called colonies. Each colony has one queen, some male bees, and <span class="cw">thous<input type="text" class="gap cwi" data-a="ands|thousands" maxlength="6" size="5" autocomplete="off" autocapitalize="off" spellcheck="false"></span> of <span class="cw">work<input type="text" class="gap cwi" data-a="ers|workers" maxlength="5" size="4" autocomplete="off" autocapitalize="off" spellcheck="false"></span>. The workers do most of the jobs: they <span class="cw">coll<input type="text" class="gap cwi" data-a="ect|collect" maxlength="5" size="4" autocomplete="off" autocapitalize="off" spellcheck="false"></span> nectar, clean the nest, and <span class="cw">prot<input type="text" class="gap cwi" data-a="ect|protect" maxlength="5" size="4" autocomplete="off" autocapitalize="off" spellcheck="false"></span> it from danger. When a worker finds a good <span class="cw">sou<input type="text" class="gap cwi" data-a="rce|source" maxlength="5" size="4" autocomplete="off" autocapitalize="off" spellcheck="false"></span> of food, it <span class="cw">retu<input type="text" class="gap cwi" data-a="rns|returns" maxlength="5" size="4" autocomplete="off" autocapitalize="off" spellcheck="false"></span> to the hive and performs a <span class="cw">spec<input type="text" class="gap cwi" data-a="ial|special" maxlength="5" size="4" autocomplete="off" autocapitalize="off" spellcheck="false"></span> dance. The dance tells the other bees how far the flowers are and in which <span class="cw">direc<input type="text" class="gap cwi" data-a="tion|direction" maxlength="6" size="5" autocomplete="off" autocapitalize="off" spellcheck="false"></span> to fly. Scientists have studied this behavior for decades because it shows that insects can <span class="cw">commun<input type="text" class="gap cwi" data-a="icate|communicate" maxlength="7" size="6" autocomplete="off" autocapitalize="off" spellcheck="false"></span> <span class="cw">comp<input type="text" class="gap cwi" data-a="lex|complex" maxlength="5" size="4" autocomplete="off" autocapitalize="off" spellcheck="false"></span> information.</div></div><div class="bar2"><button class="btn cwchk" type="button">Check</button><button class="btn ghost shw" type="button" hidden>Show answers</button><span class="score" aria-live="polite"></span></div></div>
+</section>
+<section class="pane" id="p-g">
+<div data-ref="rules"><h2 class="sec"><span class="n">1</span>Questions inside sentences. Grammar</h2>
+<p class="say">In <b>Build a Sentence</b> you often make a polite question or a reported question. The word order is <b>not</b> the same as in a direct question.</p>
+
+<div class="cheat">
+<div class="term"><h3>Direct question</h3>
+<div class="rule ok"><i>✓</i><span>Where <b>is the library</b>?</span></div>
+<div class="rule ok"><i>✓</i><span>What time <b>does the class start</b>?</span></div>
+<p class="ex-line">auxiliary verb <b>before</b> the subject (is the library, does the class start).</p></div>
+<div class="term"><h3>Question inside a sentence</h3>
+<div class="rule ok"><i>✓</i><span>Do you know where <b>the library is</b>?</span></div>
+<div class="rule ok"><i>✓</i><span>I wonder what time <b>the class starts</b>.</span></div>
+<p class="ex-line">subject <b>before</b> the verb, like a normal statement. <b>No do / does / did.</b></p></div>
+</div>
+
+<div class="exbox" style="margin-top:14px"><h3 class="exh">Direct question → question inside a sentence</h3>
+<table class="v3"><tr><th>Direct question</th><th>Inside a sentence</th></tr>
+<tr><td>Where is the library?</td><td>Could you tell me where <b>the library is</b>?</td></tr>
+<tr><td>What time does the class start?</td><td>I wonder what time <b>the class starts</b>.</td></tr>
+<tr><td>Why did she leave?</td><td>I don't know why <b>she left</b>.</td></tr>
+<tr><td>Is the library open?</td><td>Do you know <b>if / whether</b> the library is open?</td></tr>
+</table></div>
+
+<div class="cheat" style="margin-top:14px">
+<div class="term"><h3>Common mistakes</h3>
+<div class="rule no"><i>✗</i><span>Do you know where is the library?</span></div>
+<div class="rule no"><i>✗</i><span>I wonder what time does the class start.</span></div>
+<div class="rule no"><i>✗</i><span>She asked me where did I live.</span></div>
+<p class="ex-line">Use the order of a normal sentence: question word + subject + verb.</p></div>
+<div class="term"><h3>Reported questions</h3>
+<div class="rule ok"><i>✓</i><span>The professor asked, "Did you finish the report?"</span></div>
+<div class="rule ok"><i>✓</i><span>The professor asked <b>whether I had finished</b> the report.</span></div>
+<div class="rule ok"><i>✓</i><span>She asked me <b>where I lived</b>.</span></div>
+<p class="ex-line">After <b>asked / wanted to know</b>: the same order, and the tense usually goes one step back (did finish → had finished).</p></div>
+</div>
+
+<div class="tip" style="margin-top:14px"><h3>Build a Sentence: how to think</h3><p><b>1.</b> Read the prompt. What kind of sentence do you need?<br><b>2.</b> Find the starter words: <b>could you tell me, I wonder, she asked me</b>.<br><b>3.</b> Then the question word, then the subject, then the verb.<br><b>4.</b> Read the sentence aloud in your head. Does it sound like a normal statement?</p></div>
+</div>
+<h2 class="sec"><span class="n">2</span>Practice</h2>
+<div class="exbox" data-ex="Grammar Ex 1"><h3 class="exh">Grammar Ex 1</h3><p class="say">Choose the correct sentence. Then press «Check».</p><div class="item" data-a="Could you tell me where the bus station is?"><b>1.</b> Choose the correct sentence.<span class="opts gap stack"><button class="opt" type="button" data-v="Could you tell me where the bus station is?">Could you tell me where the bus station is?</button><button class="opt" type="button" data-v="Could you tell me where is the bus station?">Could you tell me where is the bus station?</button><button class="opt" type="button" data-v="Could you tell me where does the bus station is?">Could you tell me where does the bus station is?</button></span></div><div class="item" data-a="I don&#x27;t know what time the train leaves."><b>2.</b> Choose the correct sentence.<span class="opts gap stack"><button class="opt" type="button" data-v="I don&#x27;t know what time the train leaves.">I don&#x27;t know what time the train leaves.</button><button class="opt" type="button" data-v="I don&#x27;t know what time does the train leave.">I don&#x27;t know what time does the train leave.</button><button class="opt" type="button" data-v="I don&#x27;t know what time the train does leave.">I don&#x27;t know what time the train does leave.</button></span></div><div class="item" data-a="She asked me where I lived."><b>3.</b> Choose the correct sentence.<span class="opts gap stack"><button class="opt" type="button" data-v="She asked me where did I live.">She asked me where did I live.</button><button class="opt" type="button" data-v="She asked me where I lived.">She asked me where I lived.</button><button class="opt" type="button" data-v="She asked me where I did live.">She asked me where I did live.</button></span></div><div class="item" data-a="Do you know if the library is open on Sunday?"><b>4.</b> Choose the correct sentence.<span class="opts gap stack"><button class="opt" type="button" data-v="Do you know is the library open on Sunday?">Do you know is the library open on Sunday?</button><button class="opt" type="button" data-v="Do you know if the library is open on Sunday?">Do you know if the library is open on Sunday?</button><button class="opt" type="button" data-v="Do you know the library is open if on Sunday?">Do you know the library is open if on Sunday?</button></span></div><div class="item" data-a="The professor wanted to know why I had missed the lecture."><b>5.</b> Choose the correct sentence.<span class="opts gap stack"><button class="opt" type="button" data-v="The professor wanted to know why had I missed the lecture.">The professor wanted to know why had I missed the lecture.</button><button class="opt" type="button" data-v="The professor wanted to know why I had missed the lecture.">The professor wanted to know why I had missed the lecture.</button><button class="opt" type="button" data-v="The professor wanted to know why do I miss the lecture.">The professor wanted to know why do I miss the lecture.</button></span></div><div class="item" data-a="I&#x27;m not sure how much this book costs."><b>6.</b> Choose the correct sentence.<span class="opts gap stack"><button class="opt" type="button" data-v="I&#x27;m not sure how much costs this book.">I&#x27;m not sure how much costs this book.</button><button class="opt" type="button" data-v="I&#x27;m not sure how much does this book cost.">I&#x27;m not sure how much does this book cost.</button><button class="opt" type="button" data-v="I&#x27;m not sure how much this book costs.">I&#x27;m not sure how much this book costs.</button></span></div><div class="bar2"><button class="btn chk" type="button">Check</button><button class="btn ghost shw" type="button" hidden>Show answers</button><span class="score" aria-live="polite"></span></div></div>
+<div class="exbox" data-ex="Grammar Ex 2"><h3 class="exh">Grammar Ex 2. Build a Sentence</h3><p class="say">Tap the words in the correct order. Tap a word in your sentence to put it back. The punctuation mark is already there. Then press «Check».</p><div class="item" data-a="could you tell me where the student center is"><p class="sit"><span>Situation</span>You are new at university. You ask a student: “Where is the student center?”</p><div class="bld gap" data-w='[&quot;could&quot;, &quot;you&quot;, &quot;tell&quot;, &quot;me&quot;, &quot;where&quot;, &quot;the&quot;, &quot;student&quot;, &quot;center&quot;, &quot;is&quot;]'><div class="qline"><div class="line" style="flex:1"></div><span class="punct">?</span></div><div class="pool"></div></div></div><div class="item" data-a="i don&#x27;t know why she was late"><p class="sit"><span>Situation</span>A friend asks: “Why was Mia late for class?” You do not know.</p><div class="bld gap" data-w='[&quot;i&quot;, &quot;don&#x27;t&quot;, &quot;know&quot;, &quot;why&quot;, &quot;she&quot;, &quot;was&quot;, &quot;late&quot;]'><div class="qline"><div class="line" style="flex:1"></div><span class="punct">.</span></div><div class="pool"></div></div></div><div class="item" data-a="she wanted to know whether i had finished the assignment"><p class="sit"><span>Situation</span>Your friend asks: “What did the professor ask you?”</p><div class="bld gap" data-w='[&quot;she&quot;, &quot;wanted&quot;, &quot;to&quot;, &quot;know&quot;, &quot;whether&quot;, &quot;i&quot;, &quot;had&quot;, &quot;finished&quot;, &quot;the&quot;, &quot;assignment&quot;]'><div class="qline"><div class="line" style="flex:1"></div><span class="punct">.</span></div><div class="pool"></div></div></div><div class="item" data-a="i&#x27;m not sure if it is open on weekends"><p class="sit"><span>Situation</span>A friend asks: “Is the library open on weekends?” You are not sure.</p><div class="bld gap" data-w='[&quot;i&#x27;m&quot;, &quot;not&quot;, &quot;sure&quot;, &quot;if&quot;, &quot;it&quot;, &quot;is&quot;, &quot;open&quot;, &quot;on&quot;, &quot;weekends&quot;]'><div class="qline"><div class="line" style="flex:1"></div><span class="punct">.</span></div><div class="pool"></div></div></div><div class="item" data-a="do you know what time it starts"><p class="sit"><span>Situation</span>You want to ask politely: “What time does the lecture start?”</p><div class="bld gap" data-w='[&quot;do&quot;, &quot;you&quot;, &quot;know&quot;, &quot;what&quot;, &quot;time&quot;, &quot;it&quot;, &quot;starts&quot;]'><div class="qline"><div class="line" style="flex:1"></div><span class="punct">?</span></div><div class="pool"></div></div></div><div class="item" data-a="he asked me where i had parked my car"><p class="sit"><span>Situation</span>Someone asks: “What did your friend ask you?” (He asked: “Where did you park your car?”)</p><div class="bld gap" data-w='[&quot;he&quot;, &quot;asked&quot;, &quot;me&quot;, &quot;where&quot;, &quot;i&quot;, &quot;had&quot;, &quot;parked&quot;, &quot;my&quot;, &quot;car&quot;]'><div class="qline"><div class="line" style="flex:1"></div><span class="punct">.</span></div><div class="pool"></div></div></div><div class="bar2"><button class="btn chk" type="button">Check</button><button class="btn ghost shw" type="button" hidden>Show answers</button><span class="score" aria-live="polite"></span></div></div>
+<div class="exbox" data-ex="Grammar Ex 3"><h3 class="exh">Grammar Ex 3</h3><p class="say">Finish the sentence. Write only the missing part. Then press «Check».</p><div class="item" data-a="where maria lives"><b>1.</b> Where does Maria live? → Do you know <input type="text" class="gap" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:14em"> ?</div><div class="item" data-a="what the homework is"><b>2.</b> What is the homework? → Can you tell me <input type="text" class="gap" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:14em"> ?</div><div class="item" data-a="why he left early"><b>3.</b> Why did he leave early? → I don't know <input type="text" class="gap" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:14em"> .</div><div class="item" data-a="if the exam is difficult|whether the exam is difficult"><b>4.</b> Is the exam difficult? → I wonder <input type="text" class="gap" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:14em"> .</div><div class="item" data-a="how long i had studied english|how long i have studied english"><b>5.</b> How long have you studied English? → She asked me <input type="text" class="gap" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:14em"> .</div><div class="bar2"><button class="btn chk" type="button">Check</button><button class="btn ghost shw" type="button" hidden>Show answers</button><span class="score" aria-live="polite"></span></div></div>
+</section>
+<section class="pane" id="p-x">
+<h2 class="sec"><span class="n">1</span>Write for an Academic Discussion</h2>
+<p class="say">Read the discussion. In the real test you write at least 100 words. Today we plan and write a short version.</p>
+<div class="post"><b class="who">Professor</b><p>This week we are talking about how universities prepare students for the future. Should every university student be required to take one programming course, whatever their major? Post your opinion and give reasons.</p></div>
+<div class="post"><b class="who">First student</b><p>I think yes. Programming teaches logical thinking, and many jobs now use data and software, even in biology or history.</p></div>
+<div class="post"><b class="who">Second student</b><p>I disagree. Students already have many required courses, and they should spend their time on the subjects they chose.</p></div>
+<div class="exbox" data-ex="Writing Ex 1"><h3 class="exh">Writing Ex 1</h3><p class="say">What does each sentence do? Choose the answer. Then press «Check».</p><div class="item" data-a="gives an opinion"><b>1.</b> “I think every student should learn the basics of programming.”<span class="opts gap stack"><button class="opt" type="button" data-v="gives an opinion">gives an opinion</button><button class="opt" type="button" data-v="gives a reason">gives a reason</button><button class="opt" type="button" data-v="gives an example">gives an example</button><button class="opt" type="button" data-v="answers another student">answers another student</button></span></div><div class="item" data-a="gives a reason"><b>2.</b> “One reason is that many jobs now use software and data.”<span class="opts gap stack"><button class="opt" type="button" data-v="gives an opinion">gives an opinion</button><button class="opt" type="button" data-v="gives a reason">gives a reason</button><button class="opt" type="button" data-v="gives an example">gives an example</button><button class="opt" type="button" data-v="answers another student">answers another student</button></span></div><div class="item" data-a="gives an example"><b>3.</b> “For example, biologists use code to study DNA.”<span class="opts gap stack"><button class="opt" type="button" data-v="gives an opinion">gives an opinion</button><button class="opt" type="button" data-v="gives a reason">gives a reason</button><button class="opt" type="button" data-v="gives an example">gives an example</button><button class="opt" type="button" data-v="answers another student">answers another student</button></span></div><div class="item" data-a="answers another student"><b>4.</b> “I agree with the first student, but I would add one more reason.”<span class="opts gap stack"><button class="opt" type="button" data-v="gives an opinion">gives an opinion</button><button class="opt" type="button" data-v="gives a reason">gives a reason</button><button class="opt" type="button" data-v="gives an example">gives an example</button><button class="opt" type="button" data-v="answers another student">answers another student</button></span></div><div class="bar2"><button class="btn chk" type="button">Check</button><button class="btn ghost shw" type="button" hidden>Show answers</button><span class="score" aria-live="polite"></span></div></div>
+<div class="tip" style="margin:8px 0 10px"><h3>Useful frame</h3><p><b>Opinion:</b> I think / In my opinion, ...<br><b>Reason:</b> One reason is that ... / This is important because ...<br><b>Example:</b> For example, ... / For instance, ...<br><b>Other students:</b> I agree with the first student that ... / I see the second student's point, but ...<br><b>Grammar from today:</b> Some people wonder whether ... / It is not clear how ...</p></div>
+<div class="exbox" data-ex="Writing Ex 2"><h3 class="exh">Writing Ex 2</h3><p class="say">Write your post: 4 to 6 sentences. Give your opinion, one reason and one example. Use one sentence with a question inside it. If you do not finish, finish it at home. Your teacher will check it.</p><div class="item"><textarea class="wr" style="min-height:220px"></textarea></div></div>
+</section>
+<section class="pane" id="p-c">
+<h2 class="sec"><span class="n">1</span>Cool-down</h2>
+<div class="exbox" data-ex="Cool-down Ex 1"><h3 class="exh">Cool-down Ex 1</h3><p class="say">Tick what you can do now.</p><label class="item can"><input type="checkbox" class="cb"><span>I can name the new TOEFL tasks.</span></label><label class="item can"><input type="checkbox" class="cb"><span>I can complete a word when half of it is missing.</span></label><label class="item can"><input type="checkbox" class="cb"><span>I can put the words in order in a question inside a sentence.</span></label><label class="item can"><input type="checkbox" class="cb"><span>I can write a short post with an opinion, a reason and an example.</span></label></div>
+<div class="exbox" data-ex="Cool-down Ex 2"><h3 class="exh">Cool-down Ex 2</h3><p class="say">Quick check. Choose the answer. Then press «Check».</p><div class="item" data-a="the missing letters"><b>1.</b> In Complete the Words you type…<span class="opts gap stack"><button class="opt" type="button" data-v="the missing letters">the missing letters</button><button class="opt" type="button" data-v="the whole sentence">the whole sentence</button><button class="opt" type="button" data-v="a new word of your choice">a new word of your choice</button></span></div><div class="item" data-a="Do you know where she lives?"><b>2.</b> Which sentence is correct?<span class="opts gap stack"><button class="opt" type="button" data-v="Do you know where she lives?">Do you know where she lives?</button><button class="opt" type="button" data-v="Do you know where does she live?">Do you know where does she live?</button><button class="opt" type="button" data-v="Do you know where she does live?">Do you know where she does live?</button></span></div><div class="item" data-a="more than you need"><b>3.</b> “Surplus” means…<span class="opts gap stack"><button class="opt" type="button" data-v="more than you need">more than you need</button><button class="opt" type="button" data-v="a place to live">a place to live</button><button class="opt" type="button" data-v="a kind of boat">a kind of boat</button></span></div><div class="item" data-a="Writing"><b>4.</b> Build a Sentence is part of which section?<span class="opts gap stack"><button class="opt" type="button" data-v="Writing">Writing</button><button class="opt" type="button" data-v="Listening">Listening</button><button class="opt" type="button" data-v="Speaking">Speaking</button></span></div><div class="item" data-a="She asked me whether I had finished."><b>5.</b> Which sentence is correct?<span class="opts gap stack"><button class="opt" type="button" data-v="She asked me whether I had finished.">She asked me whether I had finished.</button><button class="opt" type="button" data-v="She asked me whether had I finished.">She asked me whether had I finished.</button><button class="opt" type="button" data-v="She asked me whether did I finish.">She asked me whether did I finish.</button></span></div><div class="bar2"><button class="btn chk" type="button">Check</button><button class="btn ghost shw" type="button" hidden>Show answers</button><span class="score" aria-live="polite"></span></div></div>
+<div class="exbox" data-ex="Cool-down Ex 3"><h3 class="exh">Cool-down Ex 3</h3><p class="say">One last click for your teacher.</p><div class="item"><b>1.</b> Which task was hardest today?<span class="opts gap stack"><button class="opt" type="button" data-v="Complete the Words">Complete the Words</button><button class="opt" type="button" data-v="Read an Academic Passage">Read an Academic Passage</button><button class="opt" type="button" data-v="Build a Sentence">Build a Sentence</button><button class="opt" type="button" data-v="Write for an Academic Discussion">Write for an Academic Discussion</button></span></div></div>
+<div class="tip" style="margin-top:14px"><h3>Homework preview</h3><p>Your homework will review today's words and the word order in questions inside sentences, with one more Complete the Words paragraph.</p></div>
+<div class="sendbar"><b>Done? Copy your answers and send them to your teacher.</b><input id="who" placeholder="Your name" autocomplete="off"><button class="btn" id="copy" type="button">Copy my answers</button><span class="sendmsg" id="sendmsg" aria-live="polite"></span><textarea id="out" class="wr" readonly hidden style="min-height:180px"></textarea></div>
+</section>
+</div>
+
+<script>
+
+const SEND_URL='',SEND_KEY='1UyadeX9EmjBG7wxAyQ';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+let ST={v:{}},storeOK=true;
+const STORE='esl:'+document.title;
+try{ST=JSON.parse(localStorage.getItem(STORE))||{v:{}}}catch(e){storeOK=false}
+ST.v=ST.v||{};ST.pending=ST.pending||[];
+function save(){if(!storeOK)return;try{localStorage.setItem(STORE,JSON.stringify(ST))}catch(e){storeOK=false}}
+const norm=s=>s.toLowerCase().replace(/[’`]/g,"'").replace(/[.,!?]/g,'').replace(/\s+/g,' ').trim();
+function val(g){
+  if(g.matches('.bld'))return g.dataset.value||'';
+  if(g.matches('.opts'))return g.dataset.value||'';
+  if(g.matches('.slot')){const c=g.querySelector('.chip');return c?c.dataset.w:''}
+  if(g.matches('input.cb'))return g.checked?'yes':'';
+  return g.value||'';
+}
+function reset(it){if(!it)return;it.classList.remove('ok','no');const a=$('.ans',it);if(a)a.remove()}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* labels */
+$$('.exbox').forEach(ex=>$$('.item',ex).forEach((it,i)=>{
+  it.dataset.n=i+1;
+  $$('.gap,textarea.wr,input.cb',it).forEach((g,j)=>{g.dataset.label=ex.dataset.ex+'.'+(i+1)+'.'+(j+1)});
+}));
+
+/* photos */
+const photo=$('#photo');
+if(photo)$$('img[data-same]').forEach(i=>{i.src=photo.src});
+
+/* tabs */
+function showTab(k,scroll){
+  const t=$('.tab[data-p="'+k+'"]')||$('.tab');
+  $$('.tab').forEach(x=>x.classList.toggle('on',x===t));
+  $$('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+t.dataset.p));
+  ST.tab=t.dataset.p;save();
+  if(scroll)window.scrollTo({top:Math.max(0,$('#tabs').offsetTop-10)});
+}
+$$('.tab').forEach(t=>t.addEventListener('click',()=>showTab(t.dataset.p,true)));
+
+/* curtain */
+const grab=$('#grab'),cur=$('#curtain'),scrim=$('#scrim'),cbody=$('#cbody'),cfoot=$('#cfoot');
+let lastSeg='words',justDragged=false;
+function fill(seg){
+  lastSeg=seg;cbody.innerHTML='';
+  const src=document.querySelector('[data-ref="'+seg+'"]');
+  if(src){const c=src.cloneNode(true);c.removeAttribute('data-ref');c.hidden=false;c.style.display='';$$('[id]',c).forEach(n=>n.removeAttribute('id'));$$('img[data-same]',c).forEach(i=>{if(photo)i.src=photo.src});cbody.appendChild(c)}
+  cbody.scrollTop=0;
+  $$('.seg').forEach(b=>b.classList.toggle('on',b.dataset.seg===seg));
+}
+function setOpen(o){
+  cur.classList.toggle('open',o);scrim.classList.toggle('open',o);
+  grab.setAttribute('aria-expanded',o);
+  document.body.style.overflow=o?'hidden':'';
+  if(o)fill(lastSeg);
+}
+$$('.seg').forEach(b=>b.addEventListener('click',()=>fill(b.dataset.seg)));
+scrim.addEventListener('click',()=>setOpen(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false)});
+[grab,cfoot].forEach(h=>h.addEventListener('click',()=>{if(justDragged)return;setOpen(!cur.classList.contains('open'))}));
+function dragHandle(h){
+  let y0=null,startOpen=false,moved=0;
+  h.addEventListener('pointerdown',e=>{
+    y0=e.clientY;startOpen=cur.classList.contains('open');moved=0;
+    if(!startOpen)fill(lastSeg);
+    cur.classList.add('drag');
+    try{h.setPointerCapture(e.pointerId)}catch(_){}
+  });
+  h.addEventListener('pointermove',e=>{
+    if(y0===null)return;
+    const dy=e.clientY-y0;moved=Math.max(moved,Math.abs(dy));
+    if(moved<6)return;
+    const H=cur.offsetHeight;
+    let off=startOpen?Math.min(0,dy):dy-H;
+    off=Math.max(-H,Math.min(0,off));
+    cur.style.transform='translateY('+off+'px)';
+    scrim.style.opacity=String(1+off/H);
+  });
+  const end=e=>{
+    if(y0===null)return;
+    const dy=e.clientY-y0;
+    cur.classList.remove('drag');cur.style.transform='';scrim.style.opacity='';
+    if(moved>=6){
+      justDragged=true;setTimeout(()=>{justDragged=false},0);
+      if(startOpen)setOpen(!(dy<-60));else setOpen(dy>60);
+    }else if(!startOpen){cur.classList.remove('open')}
+    y0=null;
+  };
+  h.addEventListener('pointerup',end);h.addEventListener('pointercancel',end);
+}
+dragHandle(grab);dragHandle(cfoot);
+
+$$('.opts.stack').forEach(g=>shuffle($$('.opt',g)).forEach(x=>g.appendChild(x)));
+/* choices */
+$$('.opts.gap').forEach(g=>$$('.opt',g).forEach(b=>b.addEventListener('click',()=>{
+  $$('.opt',g).forEach(x=>x.classList.remove('on'));b.classList.add('on');g.dataset.value=b.dataset.v||b.textContent;
+  reset(g.closest('.item'));
+})));
+$$('select.gap,input.gap').forEach(g=>['input','change'].forEach(t=>g.addEventListener(t,()=>reset(g.closest('.item')))));
+
+/* word banks, drag and tap */
+let sel=null,drag=null;
+$$('.exbox').forEach(ex=>{
+  const bank=$('.bank',ex);
+  if(bank){
+    shuffle($$('.chip',bank)).forEach(c=>bank.appendChild(c));
+    const put=(s,c)=>{
+      const from=c.parentElement.closest('.item');
+      const o=$('.chip',s);if(o&&o!==c)bank.appendChild(o);
+      s.appendChild(c);c.classList.remove('sel');sel=null;
+      reset(s.closest('.item'));if(from)reset(from);
+    };
+    ex._put=put;
+    $$('.chip',ex).forEach(c=>{
+      c.draggable=true;
+      c.addEventListener('dragstart',()=>{drag=c});
+      c.addEventListener('click',e=>{
+        e.stopPropagation();
+        if(c.parentElement.classList.contains('slot')){const it=c.closest('.item');bank.appendChild(c);c.classList.remove('sel');sel=null;reset(it);return}
+        if(sel===c){c.classList.remove('sel');sel=null;return}
+        if(sel)sel.classList.remove('sel');
+        sel=c;c.classList.add('sel');
+      });
+    });
+    bank.addEventListener('dragover',e=>e.preventDefault());
+    bank.addEventListener('drop',e=>{e.preventDefault();if(drag){const it=drag.closest('.item');bank.appendChild(drag);reset(it)}});
+    $$('.slot',ex).forEach(s=>{
+      s.addEventListener('dragover',e=>{e.preventDefault();s.classList.add('over')});
+      s.addEventListener('dragleave',()=>s.classList.remove('over'));
+      s.addEventListener('drop',e=>{e.preventDefault();s.classList.remove('over');if(drag)put(s,drag)});
+      s.addEventListener('click',()=>{if(sel)put(s,sel)});
+    });
+  }
+  /* self-check */
+  const chk=$('.chk',ex);if(!chk)return;
+  const shw=$('.shw',ex),score=$('.score',ex);
+  chk.addEventListener('click',()=>{
+    let ok=0,blank=0;const items=$$('.item[data-a]',ex);
+    items.forEach(it=>{
+      reset(it);
+      const ans=it.dataset.a.split(';');let good=true,empty=false;
+      $$('.gap',it).forEach((g,i)=>{
+        const v=norm(val(g));
+        if(!v){empty=true;good=false;return}
+        if(!(ans[i]||'').split('|').map(norm).includes(v))good=false;
+      });
+      it.classList.add(good?'ok':'no');
+      if(good)ok++;if(empty)blank++;
+    });
+    score.textContent=ok+' / '+items.length+(blank?' · '+blank+' blank':'');
+    score.classList.toggle('perfect',ok===items.length);
+    shw.hidden=ok===items.length;
+  });
+  shw.addEventListener('click',()=>{
+    $$('.item.no',ex).forEach(it=>{
+      if($('.ans',it))return;
+      const d=document.createElement('div');d.className='ans';
+      d.textContent='✓ '+it.dataset.a.split(';').map(a=>a.split('|')[0]).join(' · ');
+      it.appendChild(d);
+    });
+  });
+});
+
+
+/* sentence builders */
+$$('.bld').forEach(b=>{
+  const pool=$('.pool',b),line=$('.line',b);
+  const ws=JSON.parse(b.dataset.w);
+  const upd=()=>{b.dataset.value=$$('.chip',line).map(c=>c.dataset.w).join(' ');reset(b.closest('.item'))};
+  shuffle(ws).forEach(w=>{
+    const c=document.createElement('span');c.className='chip';c.textContent=w;c.dataset.w=w;
+    c.addEventListener('click',()=>{(c.parentElement===pool?line:pool).appendChild(c);upd()});
+    pool.appendChild(c);
+  });
+  b._set=v=>{
+    if(!v)return;
+    v.split(' ').filter(Boolean).forEach(t=>{
+      const c=$$('.chip',pool).find(x=>x.dataset.w===t);
+      if(c)line.appendChild(c);
+    });
+    upd();
+  };
+});
+/* complete the words */
+$$('.cwchk').forEach(btn=>{
+  const ex=btn.closest('.exbox'),score=$('.score',ex),shw=$('.shw',ex);
+  const clr=i=>{i.classList.remove('ok','no');const a=i.parentElement.querySelector('.cwans');if(a)a.remove()};
+  $$('.cwi',ex).forEach(i=>i.addEventListener('input',()=>clr(i)));
+  btn.addEventListener('click',()=>{
+    let ok=0,blank=0;const all=$$('.cwi',ex);
+    all.forEach(i=>{
+      clr(i);const v=norm(i.value);
+      if(!v){blank++;i.classList.add('no');return}
+      const good=i.dataset.a.split('|').map(norm).includes(v);
+      i.classList.add(good?'ok':'no');if(good)ok++;
+    });
+    score.textContent=ok+' / '+all.length+(blank?' · '+blank+' blank':'');
+    score.classList.toggle('perfect',ok===all.length);
+    shw.hidden=ok===all.length;
+  });
+  shw.addEventListener('click',()=>{
+    $$('.cwi.no',ex).forEach(i=>{
+      if(i.parentElement.querySelector('.cwans'))return;
+      const s=document.createElement('span');s.className='cwans';s.textContent='✓ '+i.dataset.a.split('|')[0];
+      i.after(s);
+    });
+  });
+});
+
+/* restore saved answers */
+$$('[data-label]').forEach(g=>{
+  const v=ST.v[g.dataset.label];if(!v)return;
+  if(g.matches('.opts')){g.dataset.value=v;$$('.opt',g).forEach(b=>b.classList.toggle('on',(b.dataset.v||b.textContent)===v))}
+  else if(g.matches('.slot')){const ex=g.closest('.exbox');const c=$$('.chip',ex).find(x=>x.dataset.w===v);if(c&&ex._put)ex._put(g,c)}
+  else if(g.matches('.bld')){if(g._set)g._set(v)}
+  else if(g.matches('input.cb')){g.checked=true}
+  else g.value=v;
+});
+if(ST.name)$('#who').value=ST.name;
+showTab(ST.tab||'w',false);
+
+/* autosave */
+function collectState(){$$('[data-label]').forEach(g=>{ST.v[g.dataset.label]=val(g)});ST.name=$('#who').value;save()}
+let tm=null;function later(){clearTimeout(tm);tm=setTimeout(collectState,200)}
+['click','input','change','drop'].forEach(t=>document.addEventListener(t,later,true));
+addEventListener('pagehide',collectState);
+document.addEventListener('visibilitychange',collectState);
+
+/* send to teacher */
+function payload(){
+  const answers={},scores=[];
+  $$('.exbox').forEach(ex=>{
+    $$('.item:not(.talk)',ex).forEach(it=>{
+      const a=$$('[data-label]',it).map(val).join(' | ').replace(/^(\s*\|\s*)*$/,'');
+      answers[ex.dataset.ex+'.'+it.dataset.n]={a:a,r:it.classList.contains('ok')?'ok':it.classList.contains('no')?'no':''};
+    });
+    const sc=$('.score',ex);if(sc&&sc.textContent)scores.push(ex.dataset.ex+' '+sc.textContent);
+  });
+  return {k:SEND_KEY,sid:Date.now().toString(36)+Math.random().toString(36).slice(2,6),student:$('#who').value.trim(),lesson:document.title,scores:scores.join('; '),answers:answers};
+}
+async function flush(){
+  if(!SEND_URL||!ST.pending.length)return true;
+  while(ST.pending.length){
+    try{
+      await fetch(SEND_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(ST.pending[0]),keepalive:true});
+      ST.pending.shift();save();
+    }catch(e){return false}
+  }
+  return true;
+}
+function plain(p){
+  const l=['From: '+(p.student||'(no name)'),p.lesson];
+  Object.keys(p.answers).forEach(k=>l.push(k+': '+(p.answers[k].a||'____')));
+  if(p.scores)l.push('Scores: '+p.scores);
+  return l.join('\n');
+}
+const msg=$('#sendmsg');
+function copyText(t){
+  if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(t);
+  const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy')}catch(e){}ta.remove();return Promise.resolve();
+}
+$('#copy').addEventListener('click',async()=>{
+  collectState();
+  const t=plain(payload());const out=$('#out');
+  let ok=false;
+  try{await copyText(t);ok=true}catch(e){}
+  out.value=t;out.hidden=false;
+  msg.textContent=ok?'Скопировано. Вставь в чат с учителем и отправь. Если не вставляется, скопируй текст ниже вручную.':'Не получилось скопировать сам. Выдели текст ниже, скопируй и отправь учителю.';
+});
+addEventListener('online',()=>{flush()});
+flush();
+
+
+if(!storeOK){const n=$('#nostore');if(n)n.hidden=false}
+
+</script>
+</body>
+</html>

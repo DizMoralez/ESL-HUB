@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<title>Can / Can't Homework</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--cream:#FBF6EC;--white:#fff;--brown:#7A5230;--brown-d:#5B3B20;--line:#E6DAC6;--soft:#F3EADA;--ink:#2E2418}
+*{box-sizing:border-box}
+body{margin:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));background:var(--cream);color:var(--ink);font-family:'Atkinson Hyperlegible',system-ui,sans-serif;font-size:18px;line-height:1.5}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;color:var(--brown-d);margin:0 0 .4em}
+header{padding:24px 0 8px;max-width:860px;margin:0 auto}
+header h1{font-size:1.6rem}
+header p{margin:0;color:#6b5a46}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--cream);z-index:5;border-bottom:1px solid var(--line)}
+.tabs{max-width:860px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:10px 0}
+.tab{border:1px solid var(--line);background:var(--white);color:var(--brown-d);border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
+.tab small{font-weight:400;color:#8a7760;margin-left:4px}
+.tab.on{background:var(--brown);color:#fff;border-color:var(--brown)}
+.tab.on small{color:#f0e2cf}
+main{max-width:860px;margin:0 auto;padding:16px 0 60px}
+section{display:none}section.on{display:block}
+.card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:0 0 16px}
+.card h3{font-size:1.1rem}
+.card .ins{margin:0 0 12px;color:#4b3d2d}
+.card.rem{background:var(--soft)}
+.card h4{font-family:'Bricolage Grotesque',system-ui,sans-serif;color:var(--brown-d);margin:14px 0 4px;font-size:1rem}
+ul{margin:.3em 0 .3em 1.2em;padding:0}
+li{margin:.25em 0}
+.wrap{overflow-x:auto;margin:8px 0}
+table{border-collapse:collapse;width:100%;background:var(--white);border-radius:10px;overflow:hidden}
+th,td{padding:7px 9px;border:1px solid var(--line);text-align:left;vertical-align:top;font-size:.95rem}
+th{background:var(--brown);color:#fff;font-family:'Bricolage Grotesque',system-ui,sans-serif}
+td.k{font-weight:700;color:var(--brown-d);background:#fbf7ee}
+.words td:first-child{font-weight:700;color:var(--brown-d);width:34%}
+.ok{color:#2f6b3a;font-weight:700}
+.no{color:#a33b2b;font-weight:700}
+.box{border-left:5px solid var(--brown);background:var(--white);border-radius:8px;padding:8px 12px;margin:10px 0}
+.item{display:flex;gap:10px;align-items:baseline;margin:10px 0}
+.num{font-weight:700;color:var(--brown);min-width:1.6em}
+.line{flex:1}
+input[type=text],textarea,select{font:inherit;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;background:#fffdf9;color:var(--ink)}
+input[type=text]:focus,textarea:focus,select:focus{outline:2px solid var(--brown);border-color:var(--brown)}
+.gap{width:7.5em;text-align:center;margin:0 3px;padding:3px 6px}
+.full{width:100%}
+select{width:100%;margin-top:4px}
+textarea{width:100%;min-height:58px;resize:vertical}
+.bank{display:flex;flex-wrap:wrap;gap:8px;background:var(--soft);border:1px dashed var(--brown);border-radius:12px;padding:10px;margin:0 0 12px;min-height:50px}
+.chip{background:var(--brown);color:#fff;border-radius:10px;padding:5px 12px;font-weight:700;cursor:grab;user-select:none;border:2px solid var(--brown)}
+.chip.sel{outline:3px solid #C9A47A;background:var(--brown-d)}
+.slot{display:inline-block;min-width:5.6em;min-height:2em;border-bottom:2.5px solid var(--brown);margin:0 4px;text-align:center;vertical-align:bottom;background:#fffdf9;border-radius:6px 6px 0 0;padding:0 4px}
+.slot.over{background:var(--soft)}
+.slot .chip{padding:1px 10px;cursor:pointer}
+.opts{display:inline-flex;gap:6px;flex-wrap:wrap;margin:0 4px;vertical-align:middle}
+.opt{border:1.5px solid var(--brown);background:#fffdf9;color:var(--brown-d);border-radius:10px;padding:2px 10px;font:inherit;font-weight:700;cursor:pointer}
+.opt.on{background:var(--brown);color:#fff}
+.bad{font-weight:700;color:var(--brown-d);margin-bottom:6px}
+.cue{font-weight:700;color:var(--brown-d);display:block;margin-bottom:4px}
+.qs li{margin:.5em 0}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:8px 0}
+.chk input{width:22px;height:22px;margin-top:3px;accent-color:var(--brown)}
+.btn{background:var(--brown);color:#fff;border:0;border-radius:12px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer}
+.btn:hover{background:var(--brown-d)}
+.hint{margin-top:8px;font-size:.9rem;color:#7a6850}
+.note{font-size:.9rem;color:#7a6850}
+
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--cream)}
+.line,.item{min-width:0}
+.frame{border:2.5px solid var(--brown);border-radius:14px;background:#fffdf9;padding:10px 14px 12px;margin:14px 0}
+.frame-t{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;color:var(--brown-d);text-transform:uppercase;letter-spacing:.06em;font-size:.8rem;margin:0 0 6px}
+.frame table{margin:4px 0}
+.frame ul{margin-bottom:0}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.mbtn{display:block;width:100%;text-align:left;border:1.5px solid var(--brown);background:#fffdf9;color:var(--brown-d);border-radius:10px;padding:8px 10px;font:inherit;margin:0 0 8px;cursor:pointer}
+.mbtn.sel{outline:3px solid #C9A47A;background:var(--soft)}
+.mbtn.done{background:var(--brown);color:#fff}
+.mbtn .bd{font-weight:700;margin-right:6px}
+</style>
+<header>
+  <h1>Homework: can / can't and Words</h1>
+  <p>General English · Beginner</p>
+</header>
+<nav><div class="tabs" id="tabs"></div></nav>
+<main>
+
+<section id="welcome">
+  <div class="card">
+    <h2>Добро пожаловать</h2>
+    <p>Это домашнее задание про:</p>
+    <ul>
+      <li><b>can / can't</b>: что ты умеешь и не умеешь делать</li>
+      <li>новые слова с урока</li>
+      <li>Present Simple, Present Continuous и state verbs</li>
+      <li>рассказ о себе и вопросы к следующему уроку</li>
+    </ul>
+    <div class="box"><b>Открой эту страницу в настоящем браузере: Safari или Chrome.</b> Не открывай её во встроенном браузере Telegram: там ответы могут пропасть.</div>
+    <div class="box">Твои ответы сохраняются автоматически на этом устройстве. Можно переключаться на другие вкладки и в другие приложения.</div>
+    <div class="box"><b>В конце обязательно нажми «Скопировать мои ответы» и отправь их учителю.</b> Без этого учитель не увидит твою работу.</div>
+    <p>Предложения составляй сам. Не используй приложения для тестов и ИИ. Если не знаешь слово, посмотри его в словаре.</p>
+    <p class="note">Всего примерно 40 минут. Reminders 7 · Vocabulary 9 · Grammar 9 · Speaking 10 · Quick Check 7</p>
+    <p class="note" id="nostore" hidden>В этом браузере сохранение недоступно. Не закрывай страницу и в конце скопируй свои ответы.</p>
+  </div>
+</section>
+
+<section id="remind">
+  <div class="card rem">
+    <h3>Reminder Ex 1. Grammar: can / can't</h3>
+    <div class="frame"><div class="frame-t">Правило</div>
+      <p style="margin:0"><b>can</b> = мочь, уметь. <i>I can play the guitar.</i> — Я умею играть на гитаре.</p>
+    </div>
+    <div class="frame"><div class="frame-t">Формы</div>
+    <div class="wrap"><table>
+      <tr><th>Форма</th><th>Пример</th></tr>
+      <tr><td class="k">+ I / you / he / she / it / we / they + <b>can</b> + глагол</td><td>I can swim. He can swim.</td></tr>
+      <tr><td class="k">− <b>can't</b> + глагол</td><td>I can't drive. She can't drive.</td></tr>
+      <tr><td class="k">? <b>Can</b> + кто + глагол?</td><td>Can you cook? Can he cook?</td></tr>
+      <tr><td class="k">Короткие ответы</td><td>Yes, I can. / No, I can't.</td></tr>
+    </table></div>
+    </div>
+    <div class="frame"><div class="frame-t">Три правила</div>
+    <ul>
+      <li><b>can не меняется.</b> <span class="ok">✓</span> He can swim. <span class="no">✗</span> He cans swim.</li>
+      <li><b>После can глагол без -s и без to.</b> <span class="ok">✓</span> She can drive. <span class="no">✗</span> She can drives. <span class="no">✗</span> She can to drive.</li>
+      <li><b>В вопросе нет do / does.</b> <span class="ok">✓</span> Can he cook? <span class="no">✗</span> Does he can cook?</li>
+    </ul>
+    </div>
+    <div class="frame"><div class="frame-t">Сравни</div>
+    <div class="wrap"><table>
+      <tr><th>Present Simple</th><th>can</th></tr>
+      <tr><td>He swims every Sunday. — он плавает (делает)</td><td>He can swim. — он умеет плавать</td></tr>
+      <tr><td>Does he swim?</td><td>Can he swim?</td></tr>
+      <tr><td>He doesn't swim.</td><td>He can't swim.</td></tr>
+    </table></div>
+    </div>
+    <div class="frame"><div class="frame-t">Произношение: американский английский</div>
+      <ul>
+        <li><b>can</b> звучит слабо [кэн]: I can swim.</li>
+        <li><b>can't</b> звучит сильно [кэнт]: I can't swim. Гласная длиннее и громче, а t на конце очень слабая.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card rem">
+    <h3>Reminder Ex 2. Grammar: Simple, Continuous and state verbs</h3>
+    <div class="frame"><div class="frame-t">Напоминание</div>
+    <div class="wrap"><table>
+      <tr><th></th><th>Когда</th><th>Пример</th></tr>
+      <tr><td class="k">Present Simple</td><td>всегда, каждый день, факты</td><td>I work from home.<br>He works from home.</td></tr>
+      <tr><td class="k">Present Continuous</td><td>прямо сейчас: now, right now, at the moment</td><td>I am working now.<br>He is working now.</td></tr>
+      <tr><td class="k">State verbs</td><td>никогда с -ing, даже с now</td><td>I want a cup of coffee now.<br>I know the answer.</td></tr>
+    </table></div>
+    </div>
+    <div class="frame"><div class="frame-t">State verbs</div>
+      <p style="margin:0">know, understand, remember, believe, need, want, love, hate, like, prefer, belong, seem, hear</p>
+    </div>
+  </div>
+
+  <div class="card rem">
+    <h3>Reminder Ex 3. Words</h3>
+    <div class="frame"><div class="frame-t">Слова с урока</div>
+    <div class="wrap"><table class="words">
+      <tr><td>sing [синг]</td><td>петь. I sing in a band.</td></tr>
+      <tr><td>swim [свим]</td><td>плавать. Fish swim in the sea.</td></tr>
+      <tr><td>drive [драйв]</td><td>водить машину. My father drives a car.</td></tr>
+      <tr><td>cook [кук]</td><td>готовить. My mother cooks dinner.</td></tr>
+      <tr><td>speak [спик]</td><td>говорить. I speak Russian and English.</td></tr>
+      <tr><td>draw [дро]</td><td>рисовать. She draws cats.</td></tr>
+      <tr><td>dance [дэнс]</td><td>танцевать. We dance on Friday.</td></tr>
+      <tr><td>ride [райд]</td><td>ездить на велосипеде или на лошади. I ride a bike.</td></tr>
+      <tr><td>bike [байк]</td><td>велосипед. My bike is red.</td></tr>
+      <tr><td>language [лэнгвидж]</td><td>язык. English is a language.</td></tr>
+      <tr><td>desk [деск]</td><td>письменный стол. I'm sitting at my desk in my room.</td></tr>
+      <tr><td>band [бэнд]</td><td>группа (музыкальная). I play in a band.</td></tr>
+      <tr><td>artist [а́ртист]</td><td>исполнитель. She is an artist.</td></tr>
+      <tr><td>move [мув]</td><td>двигаться. Don't move!</td></tr>
+      <tr><td>say [сэй]</td><td>сказать. Please say it again.</td></tr>
+    </table></div>
+    </div>
+    <div class="frame"><div class="frame-t">Повтори эти слова</div>
+    <div class="wrap"><table class="words">
+      <tr><td>belong [билонг]</td><td>принадлежать. This guitar belongs to my friend.</td></tr>
+      <tr><td>sentence [сэ́нтэнс]</td><td>предложение. Write one sentence.</td></tr>
+    </table></div>
+    </div>
+    <div class="frame"><div class="frame-t">ride или drive</div>
+    <ul>
+      <li><b>ride</b> — ехать на велосипеде или на лошади. Ты сидишь сверху: <i>ride a bike</i>, <i>ride a horse</i>.</li>
+      <li><b>drive</b> — водить машину: <i>drive a car</i>.</li>
+    </ul>
+    </div>
+    <div class="frame"><div class="frame-t">person, people, human</div>
+    <ul>
+      <li><b>person</b> — один человек. <i>One person is at the door.</i></li>
+      <li><b>people</b> — люди, много людей. Это уже множественное число, без -s. <i>Ten people are in the room.</i></li>
+      <li><b>human</b> — человек как вид, с биологической точки зрения. <i>Humans need water.</i></li>
+    </ul>
+    </div>
+  </div>
+</section>
+
+<section id="vocab">
+  <div class="card">
+    <h3>Vocabulary Ex 1. Connect the words</h3>
+    <p class="ins">Нажми на английское слово, затем на его перевод. Нажми на соединённую пару, чтобы разъединить.</p>
+    <div class="match"><div id="mL"></div><div id="mR"></div></div>
+  </div>
+
+  <div class="card">
+    <h3>Vocabulary Ex 2. Fill in the gaps</h3>
+    <p class="ins">Перетащи нужное слово в каждый пропуск. На телефоне нажми на слово, затем на пропуск. Нажми на слово в пропуске, чтобы вернуть его назад.</p>
+    <div class="bank" id="bank2"></div>
+    <div id="vex2"></div>
+  </div>
+
+  <div class="card">
+    <h3>Vocabulary Ex 3. Complete the sentence</h3>
+    <p class="ins">Впиши в каждый пропуск одно из слов: person, people, human, ride, drive. Подумай, нужна ли форма с -s.</p>
+    <div id="vex3"></div>
+  </div>
+</section>
+
+<section id="grammar">
+  <div class="card">
+    <h3>Grammar Ex 1. can or can't</h3>
+    <p class="ins">Посмотри на таблицу умений моего друга. Впиши can или can't.</p>
+    <div class="wrap"><table>
+      <tr><th>My friend</th><th>can?</th></tr>
+      <tr><td class="k">sing</td><td class="no">✗</td></tr>
+      <tr><td class="k">dance</td><td class="ok">✓</td></tr>
+      <tr><td class="k">cook</td><td class="ok">✓</td></tr>
+      <tr><td class="k">draw</td><td class="no">✗</td></tr>
+      <tr><td class="k">drive</td><td class="ok">✓</td></tr>
+      <tr><td class="k">ride a bike</td><td class="ok">✓</td></tr>
+    </table></div>
+    <div id="gex1"></div>
+  </div>
+
+  <div class="card">
+    <h3>Grammar Ex 2. Questions and short answers</h3>
+    <p class="ins">Используй таблицу. Напиши вопрос и короткий ответ.</p>
+    <div id="gex2"></div>
+  </div>
+
+  <div class="card">
+    <h3>Grammar Ex 3. Make your own sentences</h3>
+    <p class="ins">Составь предложение из слов. Добавь всё, что нужно: can, can't, do / does, -s, am / is / are, -ing. Предложение 3 — вопрос.</p>
+    <div id="gex3"></div>
+  </div>
+</section>
+
+<section id="speak">
+  <div class="card">
+    <h3>Speaking Ex 1. Questions for our next lesson</h3>
+    <p class="ins">Напиши 5 вопросов, которые ты хочешь задать учителю на следующем уроке. Два вопроса со словом Can: <i>Can you...?</i> Остальные вопросы любые.</p>
+    <div id="sex1"></div>
+  </div>
+  <div class="card">
+    <h3>Speaking Ex 2. About me</h3>
+    <p class="ins">Напиши 8 предложений о себе.</p>
+    <div class="frame"><div class="frame-t">В твоём рассказе</div>
+    <ul>
+      <li>2 вещи, которые ты можешь делать (can)</li>
+      <li>2 вещи, которые ты не можешь делать (can't)</li>
+      <li>что ты делаешь прямо сейчас (Present Continuous)</li>
+      <li>что ты обычно делаешь (Present Simple с always, usually, often, sometimes или never)</li>
+      <li>2 предложения с глаголами состояния: love, hate, prefer, need, want</li>
+    </ul>
+    </div>
+    <textarea class="full" style="min-height:200px" data-label="Speaking Ex 2. About me"></textarea>
+  </div>
+</section>
+
+<section id="check">
+  <div class="card">
+    <h3>Quick Check Ex 1. Find the mistake</h3>
+    <p class="ins">В каждом предложении одна ошибка. Напиши правильное предложение.</p>
+    <div id="qc1"></div>
+  </div>
+  <div class="card">
+    <h3>Cool-down Ex 1. I can...</h3>
+    <p class="ins">Отметь то, что ты теперь можешь.</p>
+    <label class="chk"><input type="checkbox" data-label="Cool-down Ex 1. I can say what I can and can't do"><span>I can say what I can and can't do.</span></label>
+    <label class="chk"><input type="checkbox" data-label="Cool-down Ex 1. I can ask Can you...?"><span>I can ask: Can you...?</span></label>
+    <label class="chk"><input type="checkbox" data-label="Cool-down Ex 1. After can no -s no to"><span>I know: after can there is no -s and no to.</span></label>
+    <label class="chk"><input type="checkbox" data-label="Cool-down Ex 1. State verbs no -ing"><span>I know: love, need, want and know don't use -ing.</span></label>
+  </div>
+  <div class="card">
+    <h3>Отправь свои ответы</h3>
+    <p class="ins"><b>Это обязательный шаг.</b> Нажми на кнопку, вставь ответы в чат с учителем и отправь. Без этого учитель не увидит твою работу.</p>
+    <button class="btn" id="copy">Скопировать мои ответы</button>
+    <button class="btn" id="reset" style="background:transparent;color:var(--brown);border:1.5px solid var(--brown);margin-left:8px">Начать заново</button>
+    <p class="hint" id="copied"></p>
+    <textarea id="out" style="display:none;min-height:220px" readonly></textarea>
+  </div>
+</section>
+
+</main>
+<script>
+/* ---- autosave: localStorage, no account needed ---- */
+const STORE_KEY='esl-autosave:'+document.title;
+let storeOK=true,noSave=false,curTab='welcome';
+function readStore(){try{return JSON.parse(localStorage.getItem(STORE_KEY))||{}}catch(e){storeOK=false;return {}}}
+const ST=readStore();ST.f=ST.f||{};ST.d=ST.d||{};
+function writeStore(){if(noSave)return;try{localStorage.setItem(STORE_KEY,JSON.stringify(ST))}catch(e){storeOK=false}}
+
+const TABS=[["welcome","Welcome",""],["remind","Reminders","7 мин"],["vocab","Vocabulary","9 мин"],["grammar","Grammar","9 мин"],["speak","Speaking","10 мин"],["check","Quick Check","7 мин"]];
+const tabsEl=document.getElementById('tabs');
+TABS.forEach(([id,name,min],i)=>{
+  const b=document.createElement('button');b.className='tab'+(i==0?' on':'');
+  b.innerHTML=name+(min?'<small>'+min+'</small>':'');
+  b.onclick=()=>{document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));b.classList.add('on');
+    document.querySelectorAll('section').forEach(s=>s.classList.remove('on'));document.getElementById(id).classList.add('on');curTab=id;window.scrollTo(0,0)};
+  tabsEl.appendChild(b);
+});
+document.getElementById('welcome').classList.add('on');
+
+function item(n,html){const d=document.createElement('div');d.className='item';d.innerHTML='<span class="num">'+n+'.</span><div class="line">'+html+'</div>';return d}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const q=s=>s.replace(/"/g,'&quot;');
+
+/* drag and drop: shuffled sentences AND shuffled bank, no word at its own sentence position */
+let selected=null;
+function makeDnD(prefix,bankId,boxId,rows){
+  let items,chips,tries=0;
+  const sv=ST.d[prefix];
+  if(sv&&sv.items&&sv.chips&&sv.items.length===rows.length&&sv.chips.length===rows.length&&sv.items.every(i=>rows[i])&&sv.chips.every(c=>rows.some(r=>r[1]===c))){
+    items=sv.items.map(i=>rows[i]);chips=sv.chips;
+  }else{
+    do{items=shuffle(rows);chips=shuffle(rows.map(r=>r[1]));tries++}
+    while(tries<500&&chips.some((c,i)=>c===items[i][1]));
+    ST.d[prefix]={items:items.map(r=>rows.indexOf(r)),chips:chips};writeStore();
+  }
+  const bank=document.getElementById(bankId);
+  function mkChip(t){
+    const c=document.createElement('span');c.className='chip';c.textContent=t;c.draggable=true;
+    c.addEventListener('dragstart',()=>{window._drag=c});
+    c.addEventListener('click',ev=>{ev.stopPropagation();
+      if(c.parentElement.classList.contains('slot')){bank.appendChild(c);c.classList.remove('sel');selected=null;return}
+      if(selected&&selected!==c)selected.classList.remove('sel');
+      if(selected===c){c.classList.remove('sel');selected=null;return}
+      selected=c;c.classList.add('sel')});
+    c._bank=bank;return c}
+  chips.forEach(t=>bank.appendChild(mkChip(t)));
+  bank.addEventListener('dragover',e=>e.preventDefault());
+  bank.addEventListener('drop',e=>{e.preventDefault();if(window._drag&&window._drag._bank===bank)bank.appendChild(window._drag)});
+  function place(slot,chip){
+    if(chip._bank!==bank)return;
+    const old=slot.querySelector('.chip');if(old)bank.appendChild(old);
+    slot.appendChild(chip);chip.classList.remove('sel');selected=null}
+  const box=document.getElementById(boxId);
+  items.forEach((r,i)=>{
+    const label=prefix+'.'+(i+1)+' '+r[0]+'___'+r[2];
+    box.appendChild(item(i+1,r[0]+'<span class="slot" data-label="'+q(label)+'"></span>'+r[2]));
+  });
+  box.querySelectorAll('.slot').forEach(s=>{
+    s._get=()=>{const c=s.querySelector('.chip');return c?c.textContent:''};
+    s._restore=v=>{const c=[...bank.querySelectorAll('.chip')].find(x=>x.textContent===v);if(c)place(s,c)};
+    s.addEventListener('dragover',e=>{e.preventDefault();s.classList.add('over')});
+    s.addEventListener('dragleave',()=>s.classList.remove('over'));
+    s.addEventListener('drop',e=>{e.preventDefault();s.classList.remove('over');if(window._drag)place(s,window._drag)});
+    s.addEventListener('click',()=>{if(selected)place(s,selected)});
+  });
+}
+
+/* connect the parts: tap a word, then its pair; both columns shuffled, never in matching order */
+function makeMatch(prefix,leftId,rightId,pairs){
+  const n=pairs.length;let L,R,tries=0;
+  const sv=ST.d[prefix];
+  if(sv&&sv.L&&sv.R&&sv.L.length===n&&sv.R.length===n){L=sv.L;R=sv.R}
+  else{const idx=[...Array(n).keys()];
+    do{L=shuffle(idx);R=shuffle(idx);tries++}while(tries<500&&R.some((r,i)=>r===L[i]));
+    ST.d[prefix]={L:L,R:R};writeStore()}
+  const mL=document.getElementById(leftId),mR=document.getElementById(rightId);
+  const pair={},rev={},wB={},dB={};let selW=null,selD=null;
+  function paint(){
+    L.forEach(wi=>{const b=wB[wi];b.classList.toggle('sel',selW===wi);b.classList.toggle('done',pair[wi]!==undefined);b.querySelector('.bd').textContent=pair[wi]!==undefined?'✓':''});
+    R.forEach(di=>{const b=dB[di];b.classList.toggle('sel',selD===di);b.classList.toggle('done',rev[di]!==undefined);b.querySelector('.bd').textContent=rev[di]!==undefined?(L.indexOf(rev[di])+1)+'.':''});
+  }
+  function unpair(wi){const di=pair[wi];if(di===undefined)return;delete pair[wi];delete rev[di]}
+  function connect(wi,di){unpair(wi);if(rev[di]!==undefined)unpair(rev[di]);pair[wi]=di;rev[di]=wi;selW=null;selD=null}
+  L.forEach((wi,pos)=>{
+    const b=document.createElement('button');b.type='button';b.className='mbtn';
+    b.innerHTML='<span class="bd"></span>'+(pos+1)+'. <b>'+pairs[wi][0]+'</b>';
+    b.dataset.label=prefix+'.'+pairs[wi][0];
+    b._get=()=>pair[wi]!==undefined?pairs[pair[wi]][1]:'';
+    b._restore=v=>{const di=pairs.findIndex(d=>d[1]===v);if(di>-1){connect(wi,di);paint()}};
+    b.onclick=()=>{if(pair[wi]!==undefined){unpair(wi)}else{selW=(selW===wi?null:wi);if(selW!==null&&selD!==null)connect(selW,selD)}paint()};
+    wB[wi]=b;mL.appendChild(b);
+  });
+  R.forEach(di=>{
+    const b=document.createElement('button');b.type='button';b.className='mbtn';
+    b.innerHTML='<span class="bd"></span>'+pairs[di][1];
+    b.onclick=()=>{if(rev[di]!==undefined){unpair(rev[di])}else{selD=(selD===di?null:di);if(selW!==null&&selD!==null)connect(selW,selD)}paint()};
+    dB[di]=b;mR.appendChild(b);
+  });
+}
+
+/* typed gaps and cue lines */
+function gaps(boxId,prefix,rows){
+  rows.forEach((e,i)=>{
+    const lab=q(prefix+'.'+(i+1)+' '+e[0]+'___'+e[1]);
+    document.getElementById(boxId).appendChild(item(i+1,e[0]+'<input type="text" class="gap" data-label="'+lab+'" autocomplete="off" autocapitalize="off" spellcheck="false">'+e[1]));
+  });
+}
+function cues(boxId,prefix,list){
+  list.forEach((t,i)=>{document.getElementById(boxId).appendChild(item(i+1,'<span class="cue">'+t+'</span><textarea data-label="'+q(prefix+'.'+(i+1)+' '+t)+'"></textarea>'))});
+}
+
+/* Vocabulary Ex 1 */
+makeMatch('Vocabulary Ex 1','mL','mR',[
+  ["desk","письменный стол"],["band","группа (музыкальная)"],["artist","исполнитель"],["human","человек (вид, биология)"],["person","один человек"],
+  ["people","люди"],["move","двигаться"],["say","сказать"],["belong","принадлежать"],["sentence","предложение"]
+]);
+
+/* Vocabulary Ex 2 */
+makeDnD('Vocabulary Ex 2','bank2','vex2',[
+  ["I am sitting at my ","desk"," in my room."],
+  ["My brother plays the drums in a ","band","."],
+  ["This guitar ","belongs"," to my friend."],
+  ["Write one ","sentence"," about your room."],
+  ["I don't understand. Please ","say"," it again."],
+  ["Don't ","move","! Stay here."],
+  ["I ","ride"," a bike in the park."],
+  ["My father ","drives"," a car to work."],
+  ["She draws pictures. She is an ","artist","."],
+  ["English is a ","language","."]
+]);
+
+/* Vocabulary Ex 3 */
+gaps('vex3','Vocabulary Ex 3',[
+  ["There is one "," at the door."],
+  ["There are three "," at the door."],
+  ["Cats and dogs are animals. You and I are "," ."],
+  ["I "," a bike to the park."],
+  ["My father "," a car."]
+]);
+
+/* Grammar */
+gaps('gex1','Grammar Ex 1',[["My friend "," sing."],["He "," dance."],["He "," cook."],["He "," draw."],["He "," drive."],["He "," ride a bike."]]);
+["he / dance","he / sing","he / drive","he / draw"].forEach((t,i)=>{
+  document.getElementById('gex2').appendChild(item(i+1,'<span class="cue">'+t+'</span><input type="text" class="full" style="margin-bottom:6px" placeholder="Question" data-label="'+q('Grammar Ex 2.'+(i+1)+' '+t+' question')+'" autocomplete="off" spellcheck="false"><input type="text" class="full" placeholder="Short answer" data-label="'+q('Grammar Ex 2.'+(i+1)+' '+t+' short answer')+'" autocomplete="off" spellcheck="false">'));
+});
+cues('gex3','Grammar Ex 3',["I / can / speak / Russian and English","my father / not can / cook","you / can / ride / a bike","she / draw / pictures / every day","he / sing / right now"]);
+
+/* Speaking */
+for(let i=1;i<=5;i++)document.getElementById('sex1').appendChild(item(i,'<input type="text" class="full" data-label="Speaking Ex 1.'+i+'" autocomplete="off" spellcheck="false">'));
+
+/* Quick Check */
+["She can swims.","Does he can drive?","I can to cook.","I am needing a charger right now.","He work from home every day."].forEach((t,i)=>{
+  document.getElementById('qc1').appendChild(item(i+1,'<div class="bad">'+t+'</div><input type="text" class="full" data-label="'+q('Quick Check Ex 1.'+(i+1)+' '+t)+'" autocomplete="off" spellcheck="false">'));
+});
+
+/* Copy answers */
+document.getElementById('copy').onclick=()=>{
+  const lines=[];
+  document.querySelectorAll('[data-label]').forEach(el=>{
+    lines.push(el.dataset.label+': '+(valueOf(el)||'____'));
+  });
+  const text='Homework: can / can\'t and Words\n'+lines.join('\n');
+  const out=document.getElementById('out');out.value=text;out.style.display='block';
+  const msg=document.getElementById('copied');
+  if(navigator.clipboard){navigator.clipboard.writeText(text).then(()=>msg.textContent='Скопировано. Вставь в чат с учителем и отправь.',()=>{out.select();msg.textContent='Выдели текст ниже, скопируй и отправь учителю.'})}
+  else{out.select();msg.textContent='Выдели текст ниже, скопируй и отправь учителю.'}
+};
+
+/* ---- autosave: collect, restore ---- */
+function valueOf(el){
+  if(el._get)return el._get();
+  if(el.type==='checkbox')return el.checked?'yes':'';
+  return (el.value||'').trim();
+}
+function collect(){
+  if(noSave)return;
+  document.querySelectorAll('[data-label]').forEach(el=>{ST.f[el.dataset.label]=el.type==='checkbox'?(el.checked?'1':''):valueOf(el)});
+  ST.tab=curTab;writeStore();
+}
+let saveTimer=null;
+function later(){clearTimeout(saveTimer);saveTimer=setTimeout(collect,150)}
+['input','change','click','drop','dragend'].forEach(t=>document.addEventListener(t,later,true));
+document.addEventListener('visibilitychange',collect);
+window.addEventListener('pagehide',collect);
+(function restore(){
+  document.querySelectorAll('[data-label]').forEach(el=>{
+    const v=ST.f[el.dataset.label];if(!v)return;
+    if(el._restore){el._restore(v)}
+    else if(el.type==='checkbox'){el.checked=true}
+    else{el.value=v}
+  });
+  if(ST.tab){const i=TABS.findIndex(t=>t[0]===ST.tab);if(i>-1)document.querySelectorAll('.tab')[i].click()}
+  writeStore();
+  if(!storeOK)document.getElementById('nostore').hidden=false;
+})();
+let resetTimer=null;
+document.getElementById('reset').onclick=function(){
+  if(!resetTimer){this.textContent='Нажми ещё раз, чтобы стереть все ответы';resetTimer=setTimeout(()=>{this.textContent='Начать заново';resetTimer=null},4000);return}
+  noSave=true;try{localStorage.removeItem(STORE_KEY)}catch(e){}
+  location.reload();
+};
+</script>
+
+</body>
+</html>

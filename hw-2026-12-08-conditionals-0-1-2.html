@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>If Conditionals 0 1 2 Homework</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--red:#D7263D;--red-d:#A81B2E;--green:#1F8A4C;--green-l:#E6F5EC;--black:#111;--white:#fff;--line:#D9D9D9;--soft:#F6F6F6;--pink:#FDECEE}
+*{box-sizing:border-box}
+body{margin:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));background:var(--white);color:var(--black);font-family:'Atkinson Hyperlegible',system-ui,sans-serif;font-size:18px;line-height:1.5}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;color:var(--black);margin:0 0 .4em}
+body::before{content:"";position:fixed;inset:0 0 auto;height:calc(18px + env(safe-area-inset-top,0px));background:var(--white);z-index:20}
+#pull{position:fixed;top:calc(env(safe-area-inset-top,0px) + 1px);left:50%;transform:translateX(-50%);z-index:25;border:0;background:var(--black);color:#fff;font:inherit;font-size:12px;font-weight:700;border-radius:0 0 12px 12px;padding:0 14px;height:17px;line-height:17px;cursor:pointer}
+header{padding:26px 0 8px;max-width:860px;margin:0 auto}
+header h1{font-size:1.6rem}
+header p{margin:0;color:#555}
+nav{position:sticky;top:calc(18px + env(safe-area-inset-top,0px));background:var(--white);z-index:5;border-bottom:2px solid var(--black)}
+.tabs{max-width:860px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:10px 0}
+.tab{border:2px solid var(--black);background:var(--white);color:var(--black);border-radius:999px;padding:7px 14px;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
+.tab.on{background:var(--red);color:#fff;border-color:var(--red)}
+main{max-width:860px;margin:0 auto;padding:16px 0 60px}
+section{display:none}section.on{display:block}
+.card{background:var(--white);border:2px solid var(--black);border-radius:16px;padding:18px 20px;margin:0 0 16px}
+.card h3{font-size:1.15rem}
+.card .ins{margin:0 0 12px}
+.card.rem{background:var(--soft)}
+ul,ol{margin:.3em 0 .3em 1.2em;padding:0}
+li{margin:.3em 0}
+.wrap{overflow-x:auto;margin:8px 0}
+table{border-collapse:collapse;width:100%;background:var(--white)}
+th,td{padding:7px 9px;border:1.5px solid var(--black);text-align:left;vertical-align:top;font-size:.95rem}
+th{background:var(--black);color:#fff;font-family:'Bricolage Grotesque',system-ui,sans-serif}
+td.k{font-weight:700;background:var(--soft)}
+.words td:first-child{font-weight:700;width:38%}
+.ok{color:var(--green);font-weight:700}
+.no{color:var(--red);font-weight:700}
+.box{border-left:6px solid var(--red);background:var(--soft);border-radius:8px;padding:8px 12px;margin:10px 0}
+.item{display:flex;gap:10px;align-items:baseline;margin:12px 0;min-width:0}
+.num{font-weight:700;color:var(--red);min-width:1.6em}
+.line{flex:1;min-width:0}
+input[type=text],textarea{font:inherit;border:2px solid var(--black);border-radius:10px;padding:6px 10px;background:#fff;color:var(--black)}
+input[type=text]:focus,textarea:focus{outline:3px solid var(--red);border-color:var(--red)}
+.full{width:100%;margin-top:4px}
+textarea{width:100%;min-height:64px;resize:vertical}
+.bank{display:flex;flex-wrap:wrap;gap:8px;background:var(--soft);border:2px dashed var(--black);border-radius:12px;padding:10px;margin:0 0 12px;min-height:50px}
+.chip{background:var(--black);color:#fff;border-radius:10px;padding:5px 12px;font-weight:700;cursor:grab;user-select:none;border:2px solid var(--black)}
+.chip.sel{outline:3px solid var(--red);background:var(--red);border-color:var(--red)}
+.slot{display:inline-block;min-width:6em;min-height:2em;border-bottom:3px solid var(--red);margin:0 4px;text-align:center;vertical-align:bottom;background:#fff;border-radius:6px 6px 0 0;padding:0 4px}
+.slot.tight{margin-right:0}
+.slot.over{background:var(--pink)}
+.slot .chip{padding:1px 10px;cursor:pointer}
+.opts{display:inline-flex;gap:6px;flex-wrap:wrap;margin:4px;vertical-align:middle}
+.opt{border:2px solid var(--black);background:#fff;color:var(--black);border-radius:10px;padding:2px 10px;font:inherit;font-weight:700;cursor:pointer}
+.opt.on{background:var(--black);color:#fff}
+.cue{font-weight:700;display:block;margin-bottom:4px}
+.btn{background:var(--red);color:#fff;border:0;border-radius:12px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer}
+.btn:hover{background:var(--red-d)}
+.btn.alt{background:#fff;color:var(--black);border:2px solid var(--black)}
+.score{margin-left:10px;font-weight:700}
+.hint{margin-top:8px;font-size:.9rem;color:#555}
+.note{font-size:.9rem;color:#555}
+.frame{border:3px solid var(--red);border-radius:14px;background:#fff;padding:10px 14px 12px;margin:14px 0}
+.frame-t{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.06em;font-size:.8rem;margin:0 0 6px}
+.frame table{margin:4px 0}
+.right{border-color:var(--green)!important;background:var(--green-l)!important}
+.wrong{border-color:var(--red)!important;background:var(--pink)!important}
+.opts.right,.opts.wrong{border:2px solid;border-radius:10px;padding:2px}
+#curtain{position:fixed;inset:0 0 auto 0;max-height:86vh;overflow:auto;background:#fff;border-bottom:4px solid var(--red);z-index:40;transform:translateY(-105%);transition:transform .3s ease;padding:calc(30px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-left,0px)) 24px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+#curtain.open{transform:translateY(0)}
+#curtain .in{max-width:860px;margin:0 auto}
+#curtain h2{font-size:1.2rem;margin-top:16px}
+#cclose{position:sticky;top:0;float:right;margin:-10px 0 0 8px}
+input.gap{width:8.5em;max-width:100%;padding:2px 8px;margin:2px 4px;text-align:center}
+.verbs{display:inline-block;font-weight:700;color:var(--red);margin-left:6px}
+.wordline{font-weight:700;background:var(--soft);border-radius:10px;padding:8px 12px;margin:0 0 10px}
+@media (max-width:620px){
+ .chart,.chart tbody,.chart tr,.chart td{display:block;width:100%}
+ .chart tr.h{display:none}
+ .chart tr{margin-bottom:10px;border:2px solid var(--black)}
+ .chart td{border:0;border-bottom:1px solid var(--line)}
+ .chart td::before{content:attr(data-h);display:block;font-size:.75rem;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.05em}
+}
+</style>
+</head>
+<body>
+<button id="pull" type="button">Words and rules ▾</button>
+<div id="curtain"><div class="in"><button class="btn alt" id="cclose" type="button">Close ▴</button><div id="cbody"></div></div></div>
+
+<header>
+  <h1>Homework: If… (Zero, First and Second Conditional)</h1>
+  <p>General English · A2</p>
+</header>
+<nav><div class="tabs" id="tabs"></div></nav>
+<div class="card" id="noscr" style="max-width:860px;margin:16px auto"><b>Здесь задание не работает.</b> Открой ссылку на эту страницу в Safari или Chrome.</div>
+<main>
+<section id="welcome">
+  <div class="card">
+    <h2>Welcome</h2>
+    <p>В этом домашнем задании:</p>
+    <ul>
+      <li><b>Слова:</b> argue, fight, quit, resign, sign up и другие</li>
+      <li><b>Грамматика:</b> три типа предложений с <b>if</b> вперемешку: всегда, реальное будущее и воображаемое</li>
+      <li><b>Письмо:</b> советы и твои собственные предложения</li>
+    </ul>
+    <div class="box"><b>Открой эту страницу в настоящем браузере: Safari или Chrome.</b> Не открывай её в браузере Telegram. Там ответы могут пропасть.</div>
+    <div class="box">Твои ответы сохраняются автоматически на этом устройстве. Можно переключать вкладки и приложения.</div>
+    <div class="box">Потяни вниз от верхнего края экрана, чтобы снова увидеть слова и правила.</div>
+    <div class="box"><b>В конце нажми «Copy my answers» и отправь ответы преподавателю.</b> Если ты этого не сделаешь, преподаватель не увидит твою работу.</div>
+    <p class="note" id="nostore" hidden>В этом браузере сохранение не работает. Не закрывай страницу. Скопируй ответы в конце.</p>
+  </div>
+</section>
+
+<section id="reminders">
+  <div class="card rem">
+    <h3>Reminder. Grammar</h3>
+    <div id="gframes">
+    <div class="frame"><div class="frame-t">Три типа предложений с if</div>
+      <div class="wrap">
+      <table class="chart">
+        <tr class="h"><th>Тип</th><th>Когда</th><th>If-часть</th><th>Результат</th></tr>
+        <tr><td class="k" data-h="Тип">Zero</td><td data-h="Когда"><b>всегда</b> так, факт или привычка</td><td data-h="If-часть">If + <b>Present Simple</b></td><td data-h="Результат"><b>Present Simple</b></td></tr>
+        <tr><td class="k" data-h="Тип">First</td><td data-h="Когда"><b>реальная</b> ситуация в будущем</td><td data-h="If-часть">If + <b>Present Simple</b></td><td data-h="Результат"><b>will</b> + verb</td></tr>
+        <tr><td class="k" data-h="Тип">Second</td><td data-h="Когда"><b>воображаемая</b> ситуация, сейчас это неправда</td><td data-h="If-часть">If + <b>Past Simple</b></td><td data-h="Результат"><b>would</b> + verb</td></tr>
+      </table>
+      </div>
+    </div>
+    <div class="frame"><div class="frame-t">Примеры</div>
+      <ul>
+        <li><b>Zero:</b> If I drink coffee at night, I <b>don't sleep</b>.</li>
+        <li><b>First:</b> If the shop is closed tonight, I <b>will cook</b> at home.</li>
+        <li><b>Second:</b> I don't speak Chinese. If I <b>spoke</b> Chinese, I <b>would work</b> in Beijing.</li>
+      </ul>
+    </div>
+    <div class="frame"><div class="frame-t">Как понять, какой тип нужен</div>
+      <ul>
+        <li><b>always, every time, every morning, it's a fact</b> → <b>Zero</b></li>
+        <li><b>tomorrow, tonight, this weekend, on Friday</b> → <b>First</b></li>
+        <li><b>I don't have…, I'm not…, imagine</b> → <b>Second</b></li>
+      </ul>
+    </div>
+    <div class="frame"><div class="frame-t">3 правила</div>
+      <ol>
+        <li><b>После if нет will и would.</b><br><span class="no">✗</span> If it will be sunny… <span class="no">✗</span> If I would know…</li>
+        <li><b>If I were you</b>, а не <b>If I was you</b>. Со всеми лицами можно <b>were</b>: If she <b>were</b> here…</li>
+        <li><b>Запятая нужна, только если if в начале.</b><br><span class="ok">✓</span> If I'm late<b>,</b> call me.<br><span class="ok">✓</span> Call me <b>if</b> I'm late.</li>
+      </ol>
+    </div>
+    </div>
+  </div>
+
+  <div class="card rem">
+    <h3>Reminder. Vocabulary</h3>
+    <div class="frame" id="wl"><div class="frame-t">Words</div>
+    <div class="wrap">
+    <table class="words">
+      <tr><td>argue</td><td>спорить</td></tr>
+      <tr><td>fight</td><td>ссориться, драться</td></tr>
+      <tr><td>get angry</td><td>разозлиться</td></tr>
+      <tr><td>quit</td><td>бросить (работу, курить)</td></tr>
+      <tr><td>leave</td><td>уйти, уехать</td></tr>
+      <tr><td>resign</td><td>уйти в отставку, уволиться</td></tr>
+      <tr><td>resignation</td><td>заявление об уходе, отставка</td></tr>
+      <tr><td>sign</td><td>подписать</td></tr>
+      <tr><td>sign in</td><td>войти в аккаунт</td></tr>
+      <tr><td>sign out</td><td>выйти из аккаунта</td></tr>
+      <tr><td>sign up</td><td>зарегистрироваться</td></tr>
+      <tr><td>fix</td><td>починить, исправить</td></tr>
+      <tr><td>rarely</td><td>редко</td></tr>
+      <tr><td>sometimes</td><td>иногда</td></tr>
+      <tr><td>depend on</td><td>зависеть от</td></tr>
+      <tr><td>make a decision</td><td>принять решение</td></tr>
+    </table>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section id="vocab">
+  <div class="card">
+    <h3>Vocabulary Ex 1. Words and meanings</h3>
+    <p class="ins">Перетащи слово к его объяснению. На телефоне: <b>нажми на слово, потом на пропуск</b>. Нажми на слово в пропуске, чтобы вернуть его.</p>
+    <div class="bank" id="vb1"></div>
+    <div id="vx1"></div>
+    <button class="btn check" type="button">Check my answers</button><span class="score"></span>
+  </div>
+  <div class="card">
+    <h3>Vocabulary Ex 2. Fill the gaps</h3>
+    <p class="ins">Перетащи слово в пропуск. На телефоне: <b>нажми на слово, потом на пропуск</b>.</p>
+    <div class="bank" id="vb2"></div>
+    <div id="vx2"></div>
+    <button class="btn check" type="button">Check my answers</button><span class="score"></span>
+  </div>
+  <div class="card">
+    <h3>Vocabulary Ex 3. Complete the sentences</h3>
+    <p class="ins">Напиши в пропуск <b>подходящее слово</b> из списка.</p>
+    <div class="wordline" id="vw3"></div>
+    <div id="vx3"></div>
+    <button class="btn check" type="button">Check my answers</button><span class="score"></span>
+  </div>
+</section>
+
+<section id="grammar">
+  <div class="card">
+    <h3>Grammar Ex 1. Put the verbs in the correct form</h3>
+    <p class="ins">Поставь глаголы в правильную форму. <b>Сначала прочитай начало предложения: это всегда, реальное будущее или воображаемое?</b> Глаголы написаны после каждого предложения.</p>
+    <div id="gx1"></div>
+    <button class="btn check" type="button">Check my answers</button><span class="score"></span>
+  </div>
+  <div class="card">
+    <h3>Grammar Ex 2. Choose the correct option</h3>
+    <p class="ins">Нажми на правильный вариант.</p>
+    <div id="gx2"></div>
+    <button class="btn check" type="button">Check my answers</button><span class="score"></span>
+  </div>
+  <div class="card">
+    <h3>Grammar Ex 3. Find the mistake</h3>
+    <p class="ins">В каждом предложении <b>одна ошибка</b>. Напиши предложение правильно.</p>
+    <div id="gx3"></div>
+    <button class="btn check" type="button">Check my answers</button><span class="score"></span>
+  </div>
+</section>
+
+<section id="writing">
+  <div class="card">
+    <h3>Writing Ex 1. If I were you…</h3>
+    <p class="ins">Твой друг рассказывает о проблеме. Дай совет. Начни с <b>If I were you, I would…</b></p>
+    <div id="w1"></div>
+  </div>
+  <div class="card">
+    <h3>Writing Ex 2. Three types, one topic</h3>
+    <p class="ins">Для каждой темы напиши <b>3 предложения с if</b>: что бывает <b>всегда</b> (Zero), что будет <b>на этой неделе</b> (First) и <b>воображаемую</b> ситуацию (Second).</p>
+    <div id="w2"></div>
+    <p class="note">Письменные задания проверяет преподаватель.</p>
+  </div>
+</section>
+
+<section id="quick">
+  <div class="card">
+    <h3>Quick Check. Five questions</h3>
+    <p class="ins">Нажми на правильный вариант.</p>
+    <div id="qc"></div>
+    <button class="btn check" type="button">Check my answers</button><span class="score"></span>
+  </div>
+  <div class="card">
+    <h3>Send your answers</h3>
+    <p class="ins"><b>Этот шаг обязателен.</b> Нажми на кнопку, вставь ответы в чат с преподавателем и отправь. Если ты этого не сделаешь, преподаватель не увидит твою работу.</p>
+    <button class="btn" id="copy" type="button">Copy my answers</button>
+    <button class="btn alt" id="reset" type="button" style="margin-left:8px">Start again</button>
+    <p class="hint" id="copied"></p>
+    <textarea id="out" style="display:none;min-height:220px" readonly></textarea>
+  </div>
+</section>
+</main>
+
+<script>
+const STORE_KEY='esl-autosave:'+document.title;
+let storeOK=true,noSave=false,curTab='welcome';
+function readStore(){try{return JSON.parse(localStorage.getItem(STORE_KEY))||{}}catch(e){storeOK=false;return {}}}
+const ST=readStore();ST.f=ST.f||{};ST.d=ST.d||{};
+function writeStore(){if(noSave)return;try{localStorage.setItem(STORE_KEY,JSON.stringify(ST))}catch(e){storeOK=false}}
+
+const TABS=[["welcome","Welcome"],["reminders","Reminders"],["vocab","Vocabulary"],["grammar","Grammar"],["writing","Writing"],["quick","Quick Check"]];
+const tabsEl=document.getElementById('tabs');
+TABS.forEach(([id,name],i)=>{
+  const b=document.createElement('button');b.className='tab'+(i==0?' on':'');b.textContent=name;b.type='button';
+  b.onclick=()=>{document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));b.classList.add('on');
+    document.querySelectorAll('main > section').forEach(s=>s.classList.remove('on'));document.getElementById(id).classList.add('on');curTab=id;window.scrollTo(0,0)};
+  tabsEl.appendChild(b);
+});
+document.getElementById('welcome').classList.add('on');
+
+function item(n,html){const d=document.createElement('div');d.className='item';d.innerHTML='<span class="num">'+n+'.</span><div class="line">'+html+'</div>';return d}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const q=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;');
+const norm=s=>(s||'').toLowerCase().replace(/[‘’ʼ´`]/g,"'").replace(/[.,!?]/g,'').replace(/\s+/g,' ').trim();
+
+/* drag and drop: rows = [before, answer, after] */
+let selected=null;
+function makeDnD(prefix,bankId,boxId,rows){
+  let items,chips,tries=0;
+  const sv=ST.d[prefix];
+  if(sv&&sv.items&&sv.chips&&sv.items.length===rows.length&&sv.chips.length===rows.length&&sv.items.every(i=>rows[i])&&sv.chips.every(c=>rows.some(r=>r[1]===c))){
+    items=sv.items.map(i=>rows[i]);chips=sv.chips;
+  }else{
+    do{items=shuffle(rows);chips=shuffle(rows.map(r=>r[1]));tries++}
+    while(tries<500&&chips.some((c,i)=>c===items[i][1]));
+    ST.d[prefix]={items:items.map(r=>rows.indexOf(r)),chips:chips};writeStore();
+  }
+  const bank=document.getElementById(bankId);
+  function mkChip(t){
+    const c=document.createElement('span');c.className='chip';c.textContent=t;c.draggable=true;
+    c.addEventListener('dragstart',()=>{window._drag=c});
+    c.addEventListener('click',ev=>{ev.stopPropagation();
+      if(c.parentElement.classList.contains('slot')){const s=c.parentElement;bank.appendChild(c);c.classList.remove('sel');selected=null;s.classList.remove('right','wrong');return}
+      if(selected&&selected!==c)selected.classList.remove('sel');
+      if(selected===c){c.classList.remove('sel');selected=null;return}
+      selected=c;c.classList.add('sel')});
+    c._bank=bank;return c}
+  chips.forEach(t=>bank.appendChild(mkChip(t)));
+  bank.addEventListener('dragover',e=>e.preventDefault());
+  bank.addEventListener('drop',e=>{e.preventDefault();if(window._drag&&window._drag._bank===bank)bank.appendChild(window._drag)});
+  function place(slot,chip){
+    if(chip._bank!==bank)return;
+    const old=slot.querySelector('.chip');if(old)bank.appendChild(old);
+    slot.appendChild(chip);chip.classList.remove('sel');selected=null;slot.classList.remove('right','wrong')}
+  const box=document.getElementById(boxId);
+  items.forEach((r,i)=>{
+    const label=prefix+'.'+(i+1)+' '+r[0]+'___'+r[2];
+    const tight=/^[,.:;!?]/.test(r[2])?' tight':'';
+    box.appendChild(item(i+1,r[0]+'<span class="slot'+tight+'" data-ans="'+q(r[1])+'" data-label="'+q(label)+'"></span>'+r[2]));
+  });
+  box.querySelectorAll('.slot').forEach(s=>{
+    s._restore=v=>{const c=[...bank.querySelectorAll('.chip')].find(x=>x.textContent===v);if(c)place(s,c)};
+    s.addEventListener('dragover',e=>{e.preventDefault();s.classList.add('over')});
+    s.addEventListener('dragleave',()=>s.classList.remove('over'));
+    s.addEventListener('drop',e=>{e.preventDefault();s.classList.remove('over');if(window._drag)place(s,window._drag)});
+    s.addEventListener('click',()=>{if(selected)place(s,selected)});
+  });
+}
+
+/* tap options: rows = [before, [right, ...others], after] */
+function optList(prefix,boxId,rows){
+  rows.forEach((r,i)=>{
+    const o=shuffle(r[1]);
+    const html=r[0]+'<span class="opts" data-ans="'+q(r[1][0])+'" data-label="'+q(prefix+'.'+(i+1)+' '+r[0]+'___'+r[2])+'" data-value="">'+o.map(t=>'<button type="button" class="opt">'+t+'</button>').join('')+'</span>'+r[2];
+    const d=item(i+1,html);
+    document.getElementById(boxId).appendChild(d);
+    const g=d.querySelector('.opts');
+    g.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      g.querySelectorAll('.opt').forEach(x=>x.classList.remove('on'));b.classList.add('on');g.dataset.value=b.textContent;g.classList.remove('right','wrong')});
+  });
+}
+function gapInput(ans,label){return '<input type="text" class="gap" data-ans="'+q(ans)+'" data-label="'+q(label)+'" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">'}
+function fullInput(ans,label){return '<input type="text" class="full" data-ans="'+q(ans)+'" data-label="'+q(label)+'" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">'}
+
+/* Vocabulary Ex 1 */
+makeDnD('Vocabulary Ex 1','vb1','vx1',[
+  ["","argue"," to say angry words to someone because you don't agree"],
+  ["","fight"," to have a big, angry argument, sometimes with hands"],
+  ["","get angry"," to start to feel very mad"],
+  ["","quit"," to stop doing something, for example a job or smoking"],
+  ["","leave"," to go away from a place"],
+  ["","resign"," to officially leave your job"],
+  ["","resignation"," the official letter that says you are leaving your job"],
+  ["","sign"," to write your name on a document"],
+  ["","sign in"," to enter your account with your password"],
+  ["","sign out"," to close your account when you finish"],
+  ["","sign up"," to make a new account, to register"],
+  ["","fix"," to make a broken thing work again"],
+  ["","rarely"," not often"],
+  ["","sometimes"," not always, but some of the time"],
+  ["","depend on"," to change because of something else"],
+  ["","make a decision"," to choose what to do"]
+]);
+
+/* Vocabulary Ex 2 */
+makeDnD('Vocabulary Ex 2','vb2','vx2',[
+  ["I forgot my password, so I can't ","sign in","."],
+  ["My parents never ","argue",". They just stop talking."],
+  ["Please ","sign"," here, at the bottom of the page."],
+  ["I ","rarely"," eat fast food, maybe once a month."],
+  ["The plumber came to ","fix"," the shower."],
+  ["Will you come? It ","depends on"," the weather."],
+  ["She gave her ","resignation"," to the boss on Friday."],
+  ["I want to ","quit"," smoking this year."],
+  ["Don't ","get angry",", it was an accident!"],
+  ["It's a free app, you just need to ","sign up","."]
+]);
+
+/* Vocabulary Ex 3 */
+(function(){
+  const rows=[
+    ["I'm tired of this city. I want to ","leave"," and live by the sea."],
+    ["The two cats ","fight"," every night, and the neighbors can't sleep."],
+    ["I don't drink coffee every day, only ","sometimes","."],
+    ["This is my laptop. Please ","sign out"," of your account when you finish."],
+    ["Pizza or sushi? I can't ","make a decision","!"],
+    ["After the scandal, the minister had to ","resign","."]
+  ];
+  document.getElementById('vw3').textContent=shuffle(rows.map(r=>r[1])).join(' · ');
+  const box=document.getElementById('vx3');
+  rows.forEach((r,i)=>box.appendChild(item(i+1,r[0]+gapInput(r[1],'Vocabulary Ex 3.'+(i+1)+' '+r[0]+'___'+r[2])+r[2])));
+})();
+
+/* Grammar Ex 1: [before, ans1, middle, ans2, after, verbs] */
+(function(){
+  const rows=[
+    ["It's a fact: if you ","put"," a phone in water, it ","stops"," working.","put, stop"],
+    ["I don't have a car. If I ","had"," a car, I ","would drive|'d drive"," to work.","have, drive"],
+    ["My meeting is at 9 tomorrow. If I ","miss"," the bus, I ","will be|'ll be"," late.","miss, be"],
+    ["My boss never smiles. If he ","smiled",", everyone ","would be|'d be"," shocked.","smile, be"],
+    ["Every morning, if my cat ","is"," hungry, she ","screams"," at 5 a.m.","be, scream"],
+    ["I'm not you, but if I ","were"," you, I ","would sign|'d sign"," that contract.","be, sign"],
+    ["Tonight, if the restaurant ","is"," full, we ","will order|'ll order"," pizza.","be, order"],
+    ["I live in a tiny flat. If I ","lived"," in a big house, I ","would get|'d get"," a dog.","live, get"],
+    ["It's always the same: my neighbors ","argue"," if they ","don't sleep|do not sleep"," well.","argue, not sleep"],
+    ["This weekend, if it ","doesn't rain|does not rain",", we ","will go|'ll go"," to the mountains.","not rain, go"]
+  ];
+  const box=document.getElementById('gx1');
+  rows.forEach((r,i)=>{
+    const label='Grammar Ex 1.'+(i+1)+' '+r[0]+'___'+r[2]+'___'+r[4]+' ['+r[5]+']';
+    box.appendChild(item(i+1,r[0]+gapInput(r[1],label+' gap 1')+r[2]+gapInput(r[3],label+' gap 2')+r[4]+' <span class="verbs">'+r[5]+'</span>'));
+  });
+})();
+
+/* Grammar Ex 2 */
+optList('Grammar Ex 2','gx2',[
+  ["If my company paid me double, I ",["would work","will work"]," on Saturdays."],
+  ["If you mix red and blue, you ",["get","would get"]," purple."],
+  ["My exam is on Friday. If I pass it, I ",["will celebrate","would celebrate"],"."],
+  ["If I ",["were","was"]," the president, I would cancel Mondays."],
+  ["If she ",["calls","will call"]," me tonight, I'll tell her the news."],
+  ["I don't know the answer. If I knew it, I ",["would tell","will tell"]," you."]
+]);
+
+/* Grammar Ex 3 */
+(function(){
+  const rows=[
+    ["If I was you, I would quit.","If I were you, I would quit.|If I were you, I'd quit."],
+    ["If it will snow tomorrow, we will stay home.","If it snows tomorrow, we will stay home.|If it snows tomorrow, we'll stay home."],
+    ["If I would have time, I would learn guitar.","If I had time, I would learn guitar.|If I had time, I'd learn guitar."],
+    ["If you heat ice, it will melts.","If you heat ice, it melts."],
+    ["If he quits his job, he would travel.","If he quits his job, he will travel.|If he quits his job, he'll travel.|If he quit his job, he would travel.|If he quit his job, he'd travel."]
+  ];
+  const box=document.getElementById('gx3');
+  rows.forEach((r,i)=>box.appendChild(item(i+1,'<span class="cue">'+r[0]+'</span>'+fullInput(r[1],'Grammar Ex 3.'+(i+1)+' '+r[0]))));
+})();
+
+/* Writing */
+function areaList(prefix,boxId,cues){
+  cues.forEach((c,i)=>{
+    document.getElementById(boxId).appendChild(item(i+1,'<span class="cue">'+c+'</span><textarea data-label="'+q(prefix+'.'+(i+1)+' '+c)+'" aria-label="'+q(c)+'"></textarea>'));
+  });
+}
+areaList('Writing Ex 1','w1',[
+  "\"My coworker argues with me every day.\"",
+  "\"I want to quit my job, but I'm scared.\"",
+  "\"I can't make a decision about a new job offer.\""
+]);
+areaList('Writing Ex 2','w2',[
+  "My job · always (Zero)","My job · this week (First)","My job · imagine (Second)",
+  "My phone · always (Zero)","My phone · this week (First)","My phone · imagine (Second)"
+]);
+
+/* Quick Check */
+optList('Quick Check','qc',[
+  ["If I ",["had","have","will have"]," more free time, I would learn Spanish."],
+  ["If you don't sign in, you ",["can't","couldn't","won't can"]," see your messages."],
+  ["If my brother ",["is","will be","were"]," late again tomorrow, Mom will get angry."],
+  ["If I were you, I ",["wouldn't","won't","don't"]," argue with the boss."],
+  ["It depends: if it rains, I usually ",["take","would take","will taking"]," the bus."]
+]);
+
+/* self-check: right / wrong and a score only, no answers shown */
+function valueOf(el){
+  if(el.classList.contains('slot')){const c=el.querySelector('.chip');return c?c.textContent:''}
+  if(el.classList.contains('opts'))return el.dataset.value||'';
+  return el.value||'';
+}
+document.querySelectorAll('input[data-ans]').forEach(el=>el.addEventListener('input',()=>el.classList.remove('right','wrong')));
+document.querySelectorAll('.check').forEach(btn=>{
+  btn.onclick=()=>{
+    const card=btn.closest('.card');let ok=0,tot=0,blank=0;
+    card.querySelectorAll('[data-ans]').forEach(el=>{
+      tot++;
+      const v=norm(valueOf(el));
+      el.classList.remove('right','wrong');
+      if(!v){blank++;el.classList.add('wrong');return}
+      const right=el.dataset.ans.split('|').some(a=>norm(a)===v);
+      el.classList.add(right?'right':'wrong');
+      if(right)ok++;
+    });
+    const sc=card.querySelector('.score');if(sc)sc.textContent=ok+' / '+tot+(blank?' · пустых: '+blank:'');
+  };
+});
+
+/* copy answers */
+document.getElementById('copy').onclick=()=>{
+  collect();
+  const lines=[];
+  document.querySelectorAll('[data-label]').forEach(el=>{lines.push(el.dataset.label+': '+(valueOf(el).trim()||'____'))});
+  const text='Homework: If (Zero, First and Second Conditional)\n'+lines.join('\n');
+  const out=document.getElementById('out');out.value=text;out.style.display='block';
+  const msg=document.getElementById('copied');
+  if(navigator.clipboard){navigator.clipboard.writeText(text).then(()=>msg.textContent='Скопировано. Вставь ответы в чат с преподавателем.',()=>{out.select();msg.textContent='Выдели текст ниже и скопируй его сам.'})}
+  else{out.select();msg.textContent='Выдели текст ниже и скопируй его сам.'}
+};
+
+/* autosave */
+function collect(){
+  if(noSave)return;
+  document.querySelectorAll('[data-label]').forEach(el=>{ST.f[el.dataset.label]=valueOf(el)});
+  ST.tab=curTab;writeStore();
+}
+let saveTimer=null;
+function later(){clearTimeout(saveTimer);saveTimer=setTimeout(collect,150)}
+['input','change','click','drop','dragend'].forEach(t=>document.addEventListener(t,later,true));
+document.addEventListener('visibilitychange',collect);
+window.addEventListener('pagehide',collect);
+(function restore(){
+  document.querySelectorAll('[data-label]').forEach(el=>{
+    const v=ST.f[el.dataset.label];if(!v)return;
+    if(el._restore){el._restore(v)}
+    else if(el.classList.contains('opts')){el.dataset.value=v;el.querySelectorAll('.opt').forEach(b=>b.classList.toggle('on',b.textContent===v))}
+    else{el.value=v}
+  });
+  if(ST.tab){const i=TABS.findIndex(t=>t[0]===ST.tab);if(i>-1)document.querySelectorAll('.tab')[i].click()}
+  writeStore();
+  if(!storeOK)document.getElementById('nostore').hidden=false;
+})();
+let resetTimer=null;
+document.getElementById('reset').onclick=function(){
+  if(!resetTimer){this.textContent='Нажми ещё раз, чтобы стереть все ответы';resetTimer=setTimeout(()=>{this.textContent='Start again';resetTimer=null},4000);return}
+  noSave=true;try{localStorage.removeItem(STORE_KEY)}catch(e){}
+  location.reload();
+};
+
+/* curtain */
+(function(){
+  const cur=document.getElementById('curtain'),body=document.getElementById('cbody');
+  function clone(id,title){
+    const src=document.getElementById(id);if(!src)return;
+    const c=src.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
+    const h=document.createElement('h2');h.textContent=title;body.appendChild(h);body.appendChild(c);
+  }
+  clone('gframes','Reminder. Grammar');
+  clone('wl','Reminder. Vocabulary');
+  const open=()=>cur.classList.add('open'),close=()=>cur.classList.remove('open');
+  document.getElementById('pull').onclick=()=>cur.classList.contains('open')?close():open();
+  document.getElementById('cclose').onclick=close;
+  let y0=null,fromTop=false;
+  document.addEventListener('touchstart',e=>{const t=e.touches[0];y0=t.clientY;fromTop=t.clientY<70&&!cur.classList.contains('open')},{passive:true});
+  document.addEventListener('touchend',e=>{
+    if(y0===null)return;const dy=e.changedTouches[0].clientY-y0;
+    if(fromTop&&dy>60)open();
+    else if(cur.classList.contains('open')&&dy<-60&&cur.scrollTop<=0)close();
+    y0=null;
+  },{passive:true});
+})();
+document.getElementById('noscr').remove();
+</script>
+</body>
+</html>

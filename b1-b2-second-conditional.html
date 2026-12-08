@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Second Conditional Lesson</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--cream:#FBF6EC;--white:#fff;--brown:#7A5230;--brown-d:#5B3B20;--line:#E6DAC6;--soft:#F3EADA;--ink:#2E2418;--sky:#E3F1F6;--sage:#7FA66B}
+*{box-sizing:border-box}
+body{margin:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));background:var(--cream);color:var(--ink);font-family:'Atkinson Hyperlegible',system-ui,sans-serif;font-size:18px;line-height:1.5}
+h1,h2,h3,h4{font-family:'Bricolage Grotesque',system-ui,sans-serif;color:var(--brown-d);margin:0 0 .4em}
+header{padding:24px 0 8px;max-width:860px;margin:0 auto}
+header h1{font-size:1.6rem}
+header p{margin:0;color:#6b5a46}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--cream);z-index:5;border-bottom:1px solid var(--line)}
+.tabs{max-width:860px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:10px 0}
+.tab{border:1px solid var(--line);background:var(--white);color:var(--brown-d);border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
+.tab small{font-weight:400;color:#8a7760;margin-left:4px}
+.tab.on{background:var(--brown);color:#fff;border-color:var(--brown)}
+.tab.on small{color:#f0e2cf}
+main{max-width:860px;margin:0 auto;padding:16px 0 60px}
+section{display:none}section.on{display:block}
+.card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:0 0 16px}
+.card h3{font-size:1.1rem}
+.card .ins{margin:0 0 12px;color:#4b3d2d}
+.card.rem{background:var(--soft)}
+ul{margin:.3em 0 .3em 1.2em;padding:0}
+li{margin:.25em 0}
+.wrap{overflow-x:auto;margin:8px 0}
+table{border-collapse:collapse;width:100%;background:var(--white);border-radius:10px;overflow:hidden}
+th,td{padding:7px 9px;border:1px solid var(--line);text-align:left;vertical-align:top;font-size:.95rem}
+th{background:var(--brown);color:#fff;font-family:'Bricolage Grotesque',system-ui,sans-serif}
+.words td:first-child{width:36%;font-weight:700;color:var(--brown-d);text-align:center}
+.ok{color:#2f6b3a;font-weight:700}
+.no{color:#a33b2b;font-weight:700}
+.box{border-left:5px solid var(--brown);background:var(--white);border-radius:8px;padding:8px 12px;margin:10px 0}
+.item{display:flex;gap:10px;align-items:baseline;margin:12px 0}
+.num{font-weight:700;color:var(--brown);min-width:1.6em}
+.line,.item{min-width:0}
+.line{flex:1}
+input[type=text],textarea{font:inherit;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;background:#fffdf9;color:var(--ink)}
+input[type=text]:focus,textarea:focus{outline:2px solid var(--brown);border-color:var(--brown)}
+.gap{width:9.5em;text-align:center;margin:0 3px;padding:3px 6px}
+.full{width:100%}
+textarea{width:100%;min-height:58px;resize:vertical}
+.bank{display:flex;flex-wrap:wrap;gap:8px;background:var(--soft);border:1px dashed var(--brown);border-radius:12px;padding:10px;margin:0 0 12px;min-height:50px}
+.chip{background:var(--brown);color:#fff;border-radius:10px;padding:5px 12px;font-weight:700;cursor:grab;user-select:none;border:2px solid var(--brown);white-space:normal}
+.chip.sel{outline:3px solid #C9A47A;background:var(--brown-d)}
+.slot{display:inline-block;min-width:7em;min-height:2em;border-bottom:2.5px solid var(--brown);margin:0 4px;text-align:center;vertical-align:bottom;background:#fffdf9;border-radius:6px 6px 0 0;padding:0 4px}
+.slot.over{background:var(--soft)}
+.slot .chip{padding:1px 10px;cursor:pointer}
+.opts{display:inline-flex;gap:6px;flex-wrap:wrap;margin:4px 4px 0 0;vertical-align:middle}
+.opt{border:1.5px solid var(--brown);background:#fffdf9;color:var(--brown-d);border-radius:10px;padding:4px 12px;font:inherit;font-weight:700;cursor:pointer}
+.opt.on{background:var(--brown);color:#fff}
+.opts.stack{display:flex;flex-direction:column;align-items:stretch;counter-reset:o;margin:6px 0 0}
+.opts.stack .opt{text-align:left;padding:8px 12px;font-weight:400}
+.opts.stack .opt::before{counter-increment:o;content:counter(o,lower-alpha) ") ";font-weight:700}
+.q{font-weight:700;color:var(--brown-d);margin-bottom:2px}
+.bad{font-weight:700;color:var(--brown-d);margin-bottom:6px}
+.btn{background:var(--brown);color:#fff;border:0;border-radius:12px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer}
+.btn:hover{background:var(--brown-d)}
+.hint{margin-top:8px;font-size:.9rem;color:#7a6850}
+.note{font-size:.9rem;color:#7a6850}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--cream)}
+.frame{border:2.5px solid var(--brown);border-radius:14px;background:#fffdf9;padding:10px 14px 12px;margin:14px 0}
+.frame-t{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;color:var(--brown-d);text-transform:uppercase;letter-spacing:.06em;font-size:.8rem;margin:0 0 6px}
+.frame ul{margin-bottom:0}
+.frame p{margin:.3em 0}
+.formula{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;color:var(--brown-d);background:var(--soft);border-radius:10px;padding:6px 12px;margin:6px 0}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.mbtn{display:block;width:100%;text-align:left;border:1.5px solid var(--brown);background:#fffdf9;color:var(--brown-d);border-radius:10px;padding:8px 10px;font:inherit;margin:0 0 8px;cursor:pointer}
+.mbtn.sel{outline:3px solid #C9A47A;background:var(--soft)}
+.mbtn.done{background:var(--brown);color:#fff}
+.mbtn .bd{font-weight:700;margin-right:6px}
+.hero{display:block;width:100%;height:auto;border-radius:14px;margin:0 0 14px}
+.scene{display:block;width:100%;max-width:520px;height:auto;margin:0 auto 12px}
+.ico{display:block;width:54px;height:54px;margin:0 auto 4px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:6px 0 12px}
+.fig{background:var(--sky);border-radius:14px;padding:8px;text-align:center}
+.fig svg{display:block;width:100%;height:auto}
+.fig b{display:block;font-family:'Bricolage Grotesque',system-ui,sans-serif;color:var(--brown-d);font-size:.95rem}
+.fig span{font-size:.85rem;color:#4b3d2d}
+.dcard{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;margin:12px 0 4px;background:#fffdf9}
+.dcard svg{flex:0 0 56px;width:56px;height:56px}
+.dcard .tx{min-width:0}
+.dcard h4{margin:0 0 2px;font-size:1rem}
+.dcard p{margin:0}
+.cool-pic{display:flex;gap:14px;align-items:center}
+.cool-pic svg{flex:0 0 64px;width:64px;height:64px}
+</style></head><body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="ic-imagine" viewBox="0 0 64 64"><ellipse cx="32" cy="24" rx="26" ry="18" fill="#fff" stroke="#5B3B20" stroke-width="2.5"/><circle cx="12" cy="46" r="4.5" fill="#fff" stroke="#5B3B20" stroke-width="2.2"/><circle cx="6" cy="57" r="2.8" fill="#fff" stroke="#5B3B20" stroke-width="2"/><polygon points="32,12 36,21 46,22 38,28 41,38 32,33 23,38 26,28 18,22 28,21" fill="#F2D36B" stroke="#5B3B20" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="ic-suppose" viewBox="0 0 64 64"><ellipse cx="32" cy="24" rx="26" ry="18" fill="#E3F1F6" stroke="#5B3B20" stroke-width="2.5"/><path d="M20 40l-6 14 16-10z" fill="#E3F1F6" stroke="#5B3B20" stroke-width="2.5" stroke-linejoin="round"/><text x="32" y="33" text-anchor="middle" font-family="Bricolage Grotesque, system-ui, sans-serif" font-weight="700" font-size="26" fill="#5B3B20">?</text></symbol>
+<symbol id="ic-unless" viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="#fff" stroke="#5B3B20" stroke-width="2.5"/><text x="32" y="41" text-anchor="middle" font-family="Bricolage Grotesque, system-ui, sans-serif" font-weight="700" font-size="26" fill="#5B3B20">if</text><path d="M15 15L49 49" stroke="#A33B2B" stroke-width="5" stroke-linecap="round"/></symbol>
+<symbol id="ic-aslong" viewBox="0 0 64 64"><rect x="8" y="8" width="48" height="48" rx="10" fill="#EAF3D8" stroke="#5B3B20" stroke-width="2.5"/><path d="M19 33l9 9 17-20" fill="none" stroke="#4F7A2A" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="ic-provided" viewBox="0 0 64 64"><rect x="12" y="6" width="36" height="50" rx="4" fill="#fff" stroke="#5B3B20" stroke-width="2.5"/><path d="M19 18h22M19 26h22M19 34h14" stroke="#5B3B20" stroke-width="2.2" stroke-linecap="round"/><circle cx="44" cy="46" r="11" fill="#EAF3D8" stroke="#4F7A2A" stroke-width="2.5"/><path d="M39 46l4 4 7-8" fill="none" stroke="#4F7A2A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="ic-chance" viewBox="0 0 64 64"><rect x="9" y="12" width="42" height="42" rx="9" fill="#fff" stroke="#5B3B20" stroke-width="2.5" transform="rotate(-8 30 33)"/><g fill="#5B3B20" transform="rotate(-8 30 33)"><circle cx="21" cy="23" r="3.6"/><circle cx="39" cy="23" r="3.6"/><circle cx="30" cy="33" r="3.6"/><circle cx="21" cy="43" r="3.6"/><circle cx="39" cy="43" r="3.6"/></g><path d="M52 8l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#F2D36B" stroke="#5B3B20" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+<symbol id="ic-risk" viewBox="0 0 64 64"><path d="M32 7L59 55H5z" fill="#F2D36B" stroke="#5B3B20" stroke-width="2.8" stroke-linejoin="round"/><text x="32" y="48" text-anchor="middle" font-family="Bricolage Grotesque, system-ui, sans-serif" font-weight="700" font-size="30" fill="#5B3B20">!</text></symbol>
+<symbol id="ic-afford" viewBox="0 0 64 64"><circle cx="22" cy="13" r="9" fill="#F2D36B" stroke="#5B3B20" stroke-width="2.2"/><text x="22" y="17.5" text-anchor="middle" font-family="Bricolage Grotesque, system-ui, sans-serif" font-weight="700" font-size="12" fill="#5B3B20">$</text><rect x="5" y="22" width="50" height="34" rx="7" fill="#C9A47A" stroke="#5B3B20" stroke-width="2.5"/><rect x="36" y="33" width="24" height="14" rx="5" fill="#EBD8B0" stroke="#5B3B20" stroke-width="2.5"/><circle cx="46" cy="40" r="2.6" fill="#5B3B20"/></symbol>
+<symbol id="ic-regret" viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="#F0C9A4" stroke="#5B3B20" stroke-width="2.5"/><circle cx="23" cy="27" r="2.8" fill="#5B3B20"/><circle cx="41" cy="27" r="2.8" fill="#5B3B20"/><path d="M21 46q11-11 22 0" fill="none" stroke="#5B3B20" stroke-width="2.8" stroke-linecap="round"/><path d="M46 31q4 6 0 9q-4-3 0-9z" fill="#6FB3CC" stroke="#5B3B20" stroke-width="1.8"/></symbol>
+<symbol id="ic-benefit" viewBox="0 0 64 64"><rect x="10" y="28" width="44" height="28" rx="3" fill="#C98593" stroke="#5B3B20" stroke-width="2.5"/><rect x="7" y="19" width="50" height="12" rx="3" fill="#E8B6BE" stroke="#5B3B20" stroke-width="2.5"/><rect x="29" y="19" width="6" height="37" fill="#F2D36B" stroke="#5B3B20" stroke-width="1.8"/><path d="M32 19q-13-15-19-6t19 6zM32 19q13-15 19-6t-19 6z" fill="#F2D36B" stroke="#5B3B20" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="ic-plane" viewBox="0 0 64 64"><g transform="rotate(-25 32 32)"><ellipse cx="32" cy="32" rx="27" ry="6.5" fill="#fff" stroke="#5B3B20" stroke-width="2.5"/><path d="M26 32L14 10h8l17 22zM26 32L14 54h8l17-22z" fill="#6FB3CC" stroke="#5B3B20" stroke-width="2.2" stroke-linejoin="round"/><path d="M55 31l6-8v11z" fill="#6FB3CC" stroke="#5B3B20" stroke-width="2" stroke-linejoin="round"/></g></symbol>
+<symbol id="ic-cap" viewBox="0 0 64 64"><path d="M16 34v11q16 9 32 0V34l-16 8z" fill="#C9A47A" stroke="#5B3B20" stroke-width="2.4" stroke-linejoin="round"/><path d="M32 12L61 26 32 40 3 26z" fill="#7A5230" stroke="#5B3B20" stroke-width="2.4" stroke-linejoin="round"/><path d="M56 28v15" stroke="#5B3B20" stroke-width="2.4"/><circle cx="56" cy="46" r="3.4" fill="#F2D36B" stroke="#5B3B20" stroke-width="1.8"/></symbol>
+<symbol id="ic-phone" viewBox="0 0 64 64"><rect x="17" y="5" width="30" height="54" rx="7" fill="#fff" stroke="#5B3B20" stroke-width="2.5"/><rect x="21" y="13" width="22" height="34" rx="2" fill="#E3F1F6"/><path d="M26 22l12 14M38 22L26 36" stroke="#A33B2B" stroke-width="3.4" stroke-linecap="round"/><circle cx="32" cy="53" r="2.6" fill="#5B3B20"/></symbol>
+<symbol id="ic-bubbles" viewBox="0 0 64 64"><ellipse cx="22" cy="22" rx="17" ry="13" fill="#fff" stroke="#5B3B20" stroke-width="2.4"/><ellipse cx="42" cy="42" rx="17" ry="13" fill="#E3F1F6" stroke="#5B3B20" stroke-width="2.4"/><path d="M13 32l-3 8 10-5zM52 53l3 8-10-5z" fill="#fff" stroke="#5B3B20" stroke-width="2" stroke-linejoin="round"/><path d="M14 22h16M34 42h16" stroke="#5B3B20" stroke-width="2.2" stroke-linecap="round"/></symbol>
+</defs></svg>
+
+<header><h1>Lesson: What Would You Do?</h1><p>General English · B1-B2 · 55 minutes</p></header>
+<nav><div class="tabs" id="tabs"></div></nav>
+<main>
+
+<section id="welcome"><div class="card">
+<svg class="hero" viewBox="0 0 600 150" role="img" aria-label="A mountain, a stack of money and a signpost that says If I were">
+<rect width="600" height="150" rx="18" fill="#EFE3CE"/>
+<circle cx="520" cy="34" r="20" fill="#F2D36B" stroke="#5B3B20" stroke-width="3.5"/>
+<path d="M0 150L110 52l62 62 70-84 120 120z" fill="#C9B79A" stroke="#5B3B20" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M242 30l-28 34 18-8 12 10 10-8z" fill="#fff" stroke="#5B3B20" stroke-width="2.5" stroke-linejoin="round"/>
+<g stroke="#5B3B20" stroke-width="3.2" stroke-linejoin="round">
+<rect x="330" y="108" width="84" height="22" rx="4" fill="#CFE5B5"/><rect x="336" y="88" width="84" height="22" rx="4" fill="#DDEEC6"/><rect x="326" y="68" width="84" height="22" rx="4" fill="#CFE5B5"/>
+</g>
+<circle cx="372" cy="79" r="7" fill="none" stroke="#5B3B20" stroke-width="3"/><circle cx="378" cy="99" r="7" fill="none" stroke="#5B3B20" stroke-width="3"/><circle cx="372" cy="119" r="7" fill="none" stroke="#5B3B20" stroke-width="3"/>
+<rect x="487" y="62" width="9" height="78" fill="#7A5230" stroke="#5B3B20" stroke-width="3"/>
+<rect x="446" y="56" width="104" height="36" rx="8" fill="#fff" stroke="#5B3B20" stroke-width="3.5"/>
+<text x="498" y="79" text-anchor="middle" font-family="Bricolage Grotesque, system-ui, sans-serif" font-weight="700" font-size="16" fill="#5B3B20">If I were...</text>
+</svg>
+<h2>Welcome</h2>
+<p>Today's lesson is about:</p>
+<ul>
+<li><b>Warm-up:</b> a million dollars and a quick review</li>
+<li><b>Vocabulary:</b> 10 words for talking about choices and conditions</li>
+<li><b>Reading:</b> a short text about winning the lottery</li>
+<li><b>Grammar:</b> second conditional (imaginary situations), with a revision of the zero and first conditional</li>
+<li><b>Speaking:</b> six dilemmas and one negotiation</li>
+</ul>
+<p class="note">Warm-up 5 min · Vocabulary 10 min · Reading 10 min · Grammar 15 min · Speaking 10 min · Cool-down 5 min</p>
+<div class="box"><b>Open this page in a real browser: Safari or Chrome.</b> Do not open it in the built-in browser of Telegram. There your answers can disappear.</div>
+<div class="box">Your answers are saved automatically on this device. You can switch to other tabs and other apps.</div>
+<div class="box"><b>At the end, press "Copy my answers" and send them to your teacher.</b> Without this, your teacher cannot see your work.</div>
+<p class="note" id="nostore" hidden>Saving is not available in this browser. Do not close the page, and copy your answers at the end.</p>
+</div></section>
+
+<section id="warm">
+<div class="card">
+<h3>Warm-up Ex 1. The million-dollar question</h3>
+<svg class="scene" viewBox="0 0 400 118" role="img" aria-label="A bag of money, a sports car and a diamond">
+<rect x="10" y="102" width="380" height="8" rx="4" fill="#C9A47A"/>
+<path d="M76 54q-18 10-18 30a22 22 0 0 0 22 18h24a22 22 0 0 0 22-18q0-20-18-30z" fill="#CFE5B5" stroke="#5B3B20" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M72 54q4-10 8-10t8 10" fill="#CFE5B5" stroke="#5B3B20" stroke-width="3.5"/><rect x="68" y="50" width="40" height="7" rx="3" fill="#C9A47A" stroke="#5B3B20" stroke-width="3"/>
+<text x="92" y="90" text-anchor="middle" font-family="Bricolage Grotesque, system-ui, sans-serif" font-weight="700" font-size="30" fill="#5B3B20">$</text>
+<path d="M170 92v-14q0-8 8-10l20-4 16-14h44l20 14 22 4q10 2 10 12v12z" fill="#C98593" stroke="#5B3B20" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M216 62h30l12 10h-48z" fill="#E3F1F6" stroke="#5B3B20" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="200" cy="96" r="12" fill="#3B2A1E" stroke="#5B3B20" stroke-width="3"/><circle cx="268" cy="96" r="12" fill="#3B2A1E" stroke="#5B3B20" stroke-width="3"/><circle cx="200" cy="96" r="4" fill="#fff"/><circle cx="268" cy="96" r="4" fill="#fff"/>
+<path d="M330 56h44l12 16-34 34-34-34z" fill="#9CCDDE" stroke="#5B3B20" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M318 72h68M330 56l12 16 12 34 12-34 12-16M342 72l12 34 12-34" fill="none" stroke="#5B3B20" stroke-width="2.4" stroke-linejoin="round"/>
+</svg>
+<p class="ins">Write one sentence. You will tell it to your teacher.</p>
+<p class="q">If you won $1,000,000 tomorrow, what is the first dumb thing you would buy?</p>
+<textarea data-label="Warm-up Ex 1. First dumb thing I would buy"></textarea>
+</div>
+<div class="card">
+<h3>Warm-up Ex 2. Quick review</h3>
+<p class="ins">Choose the correct word.</p>
+<div id="wu2"></div>
+</div>
+</section>
+
+<section id="vocab">
+<div class="card rem">
+<h3>Wordlist</h3>
+<div class="wrap"><table class="words">
+<tr><th>Word</th><th>Meaning and example</th></tr>
+<tr><td><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><use href="#ic-imagine"/></svg>imagine</td><td><b>представлять себе</b><br>Imagine your boss is a cat. Would you still obey him?</td></tr>
+<tr><td><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><use href="#ic-suppose"/></svg>suppose</td><td><b>предположим; допустим</b><br>Suppose you wake up tomorrow with a million dollars and a hangover.</td></tr>
+<tr><td><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><use href="#ic-unless"/></svg>unless</td><td><b>если не</b><br>You won't pass the exam unless you stop scrolling TikTok.</td></tr>
+<tr><td><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><use href="#ic-aslong"/></svg>as long as</td><td><b>при условии, что; лишь бы</b><br>I'll lend you money as long as you stop asking every week.</td></tr>
+<tr><td><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><use href="#ic-provided"/></svg>provided that</td><td><b>при условии, что (более формально)</b><br>Provided that the visa is approved, I'll move to Berlin.</td></tr>
+<tr><td><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><use href="#ic-chance"/></svg>chance</td><td><b>шанс, возможность</b><br>If I had the chance, I'd skip every Monday forever.</td></tr>
+<tr><td><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><use href="#ic-risk"/></svg>risk</td><td><b>риск; рисковать</b><br>He took a big risk and quit his job to become a DJ.</td></tr>
+<tr><td><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><use href="#ic-afford"/></svg>afford</td><td><b>позволить себе (по деньгам)</b><br>I can't afford a Ferrari, but I can afford instant noodles.</td></tr>
+<tr><td><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><use href="#ic-regret"/></svg>regret</td><td><b>сожалеть</b><br>I regret nothing. Well, except that haircut.</td></tr>
+<tr><td><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><use href="#ic-benefit"/></svg>benefit</td><td><b>польза, выгода</b><br>The main benefit of living abroad: nobody knows your embarrassing past.</td></tr>
+</table></div>
+<div class="frame"><div class="frame-t">Word partners</div><ul>
+<li><b>take a risk</b>, <b>run a risk</b>: take a big risk</li>
+<li><b>have a chance</b> / <b>get the chance</b> <b>to</b> + verb: I had the chance to study abroad.</li>
+<li><b>can't afford</b> + noun or <b>to</b> + verb: I can't afford a new phone. I can't afford to travel.</li>
+<li><b>regret</b> + <b>-ing</b>: I regret telling him the truth.</li>
+<li><b>unless</b> = if ... not. <b>as long as</b> and <b>provided that</b> = only if. After all three, use the present simple, not <b>will</b>.</li>
+</ul></div>
+</div>
+
+<div class="card">
+<h3>Vocabulary Ex 1. Match the word and the explanation</h3>
+<p class="ins">Tap a word, then tap its explanation. Tap a connected pair to disconnect it.</p>
+<div class="match"><div id="mL"></div><div id="mR"></div></div>
+</div>
+
+<div class="card">
+<h3>Vocabulary Ex 2. Complete the sentences</h3>
+<p class="ins">Drag the right word to each gap. On a phone, tap a word, then tap the gap. Tap a word in a gap to put it back.</p>
+<div class="bank" id="bank2"></div>
+<div id="v2"></div>
+</div>
+
+<div class="card">
+<h3>Vocabulary Ex 3. Choose the right word</h3>
+<p class="ins">Choose the word that completes the sentence.</p>
+<div id="v3"></div>
+</div>
+</section>
+
+<section id="read">
+<div class="card">
+<h3>Reading Ex 1. If I Won the Lottery</h3>
+<p class="ins">Read the text. Then answer the questions. You can look at the text again while you answer.</p>
+<div class="frame">
+<div class="frame-t">If I Won the Lottery</div>
+<p>I can imagine what my life would be like if I won the lottery. Wow! I could do so many things, and my life would be so different. I would love the chance to change my life with the money. The first thing I would do is buy a big, new house. I live in a small apartment, and I have always dreamed of living in a big house in the country. With all that money, I could buy anything I wanted. I don't have a car right now, so I would buy a new car. Or, I might even buy a new motorcycle. I like motorcycles, and I can imagine myself driving down the highway with the wind in my hair.</p>
+<p>Of course, if I won the lottery, I should give some of the money to charity. I would probably give my money to a charity that helps sick children. Also, if any of my friends needed anything, I could help them pay for it. I know many people that have student loans, and I could help them pay the loans back. That would make them very happy. Plus, if I won a lot of money, I would certainly save some of it in the bank.</p>
+<p>Also, I think that if I won a huge amount of money, I would open a business. I love to cook, and I have always wanted to open a restaurant. With all that money I could open a fancy restaurant.</p>
+<p>However, I know one thing I would not do is travel. I have a friend who won $100,000 in the lottery three years ago. She took the money and travelled for three months. I think she is crazy. Travelling is nice, but then she had nothing left after her vacation.</p>
+<p>I think, however, that the only problem with dreaming about the money I could win is that I have never even played the lottery before. As they say: "You can't win if you don't play."</p>
+</div>
+</div>
+<div class="card"><h3>Reading Ex 2. Understanding the text</h3>
+<p class="ins">Choose the best answer.</p><div id="r1"></div></div>
+</section>
+
+<section id="grammar">
+<div class="card rem">
+<h3>Grammar. Zero, first and second conditional</h3>
+<div class="figs">
+<div class="fig"><svg viewBox="0 0 160 112" role="img" aria-label="Sun melting an ice cube"><circle cx="36" cy="34" r="15" fill="#F2D36B" stroke="#5B3B20" stroke-width="3"/><path d="M36 8v8M36 52v8M10 34h8M54 34h8M17 15l6 6M49 47l6 6M55 15l-6 6M23 47l-6 6" stroke="#5B3B20" stroke-width="3" stroke-linecap="round"/><ellipse cx="108" cy="99" rx="40" ry="8" fill="#6FB3CC"/><path d="M80 56q0-10 10-10h26q10 0 10 10v28q0 10-10 10H90q-10 0-10-10z" fill="#CDE7F0" stroke="#5B3B20" stroke-width="3" stroke-linejoin="round"/><path d="M88 56v12M88 74v4" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M126 70q4 7 0 10q-4-3 0-10z" fill="#6FB3CC" stroke="#5B3B20" stroke-width="2"/></svg><b>Zero</b><span>always true</span></div>
+<div class="fig"><svg viewBox="0 0 160 112" role="img" aria-label="A cloud and an umbrella for tomorrow"><path d="M40 46a16 16 0 0 1 4-31 22 22 0 0 1 42-3 18 18 0 0 1 28 12 14 14 0 0 1-4 22z" fill="#fff" stroke="#5B3B20" stroke-width="3" stroke-linejoin="round"/><path d="M52 58l-4 12M72 58l-4 12M92 58l-4 12M112 58l-4 12" stroke="#6FB3CC" stroke-width="4" stroke-linecap="round"/><path d="M62 104q0-26 24-26t24 26z" fill="#C98593" stroke="#5B3B20" stroke-width="3" stroke-linejoin="round"/><text x="132" y="100" text-anchor="middle" font-family="Bricolage Grotesque, system-ui, sans-serif" font-weight="700" font-size="11" fill="#5B3B20">tomorrow</text></svg><b>First</b><span>a real possibility</span></div>
+<div class="fig"><svg viewBox="0 0 160 112" role="img" aria-label="A thought bubble with a mountain inside"><ellipse cx="86" cy="46" rx="62" ry="38" fill="#fff" stroke="#5B3B20" stroke-width="3"/><path d="M52 66L76 24l16 26 10-14 20 30z" fill="#C9B79A" stroke="#5B3B20" stroke-width="3" stroke-linejoin="round"/><circle cx="116" cy="28" r="8" fill="#F2D36B" stroke="#5B3B20" stroke-width="2.4"/><circle cx="34" cy="92" r="7" fill="#fff" stroke="#5B3B20" stroke-width="2.6"/><circle cx="20" cy="104" r="4" fill="#fff" stroke="#5B3B20" stroke-width="2.4"/></svg><b>Second</b><span>imaginary or unlikely</span></div>
+</div>
+
+<div class="frame"><div class="frame-t">Zero conditional: facts that are always true</div>
+<div class="formula">If + present simple, present simple</div>
+<ul><li>If you heat ice, it melts.</li><li>If you ignore your teacher, you stay dumb.</li></ul>
+<p>You can use <b>when</b> instead of <b>if</b>.</p></div>
+
+<div class="frame"><div class="frame-t">First conditional: a real possibility in the future</div>
+<div class="formula">If + present simple, will + infinitive</div>
+<ul><li>If you don't sleep tonight, you will look like a zombie tomorrow.</li><li>If it rains, we will cancel the picnic.</li></ul></div>
+
+<div class="frame"><div class="frame-t">Second conditional: imaginary or unlikely situations</div>
+<div class="formula">If + past simple, would + infinitive</div>
+<ul><li>If I were a billionaire, I would buy a mountain.</li><li>If my cat could talk, she would probably insult me.</li></ul>
+<p>The past simple here does not mean the past. It means the situation is <b>not real</b>.</p>
+<p>With <b>I, he, she, it</b>, use <b>were</b> in tests and exams: If I <b>were</b> you, I would apologize. In speech, people also say <i>was</i>.</p></div>
+
+<div class="frame"><div class="frame-t">Real or imaginary?</div>
+<p>If I <b>win</b> the lottery, I <b>will</b> quit my job. <i>I bought a ticket. It is possible.</i></p>
+<p>If I <b>won</b> the lottery, I <b>would</b> quit my job. <i>I did not buy a ticket. I am just dreaming.</i></p></div>
+
+<div class="frame"><div class="frame-t">Unless, as long as, provided that</div>
+<ul><li><b>unless</b> = if ... not: You will miss the bus unless you hurry. (= if you don't hurry)</li>
+<li><b>as long as</b> and <b>provided that</b> = only if: I'll go as long as you come with me.</li></ul>
+<p>They go with the first conditional. Use the present simple after them.</p></div>
+
+<div class="frame"><div class="frame-t">The most common mistakes</div>
+<p>Never use <b>would</b> in the <b>if</b>-part.</p>
+<p><span class="no">✗</span> If I would have money, I would travel.</p>
+<p><span class="ok">✓</span> If I had money, I would travel.</p>
+<p>Never use <b>will</b> in the <b>if</b>-part.</p>
+<p><span class="no">✗</span> If you will heat ice, it melts.</p>
+<p><span class="ok">✓</span> If you heat ice, it melts.</p></div>
+</div>
+
+<div class="card"><h3>Grammar Ex 1. Zero, first or second?</h3>
+<p class="ins">Which conditional is it?</p><div id="g1"></div></div>
+
+<div class="card"><h3>Grammar Ex 2. Put the verbs in the correct form</h3>
+<p class="ins">Write the verbs in brackets in the correct form.</p><div id="g2"></div></div>
+
+<div class="card"><h3>Grammar Ex 3. Choose the best ending</h3>
+<p class="ins">Choose the ending that makes a correct sentence.</p><div id="g3"></div></div>
+
+<div class="card"><h3>Grammar Ex 4. Find the mistake</h3>
+<p class="ins">Each sentence has one mistake. Write the correct sentence.</p><div id="g4"></div></div>
+</section>
+
+<section id="speak">
+<div class="card">
+<h3>Speaking Ex 1. Dilemma cards</h3>
+<p class="ins">Choose at least four cards. For each one, write one full sentence with <b>would</b>. Use at least one new word from today. Then say your answers to your teacher.</p>
+<div class="frame"><div class="frame-t">Sentence frame</div><p>If I ___ (past simple), I would ___.</p></div>
+
+<div class="dcard"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ic-afford"/></svg><div class="tx"><h4>Card A</h4><p>You find a wallet with $10,000 in it, and nobody sees you. What would you do?</p></div></div>
+<textarea data-label="Speaking Ex 1. Card A (wallet)"></textarea>
+
+<div class="dcard"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ic-plane"/></svg><div class="tx"><h4>Card B</h4><p>You can study abroad for free for five years. Would you leave your hometown?</p></div></div>
+<textarea data-label="Speaking Ex 1. Card B (study abroad)"></textarea>
+
+<div class="dcard"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ic-cap"/></svg><div class="tx"><h4>Card C</h4><p>You are the rector of your university for one day. What is the first rule you would ban?</p></div></div>
+<textarea data-label="Speaking Ex 1. Card C (rector)"></textarea>
+
+<div class="dcard"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ic-bubbles"/></svg><div class="tx"><h4>Card D</h4><p>Your best friend lied to you. Would you tell them that you know?</p></div></div>
+<textarea data-label="Speaking Ex 1. Card D (best friend lied)"></textarea>
+
+<div class="dcard"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ic-phone"/></svg><div class="tx"><h4>Card E</h4><p>You can delete one app from the world forever. Which app would you delete, and why?</p></div></div>
+<textarea data-label="Speaking Ex 1. Card E (delete an app)"></textarea>
+
+<div class="dcard"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ic-risk"/></svg><div class="tx"><h4>Card F</h4><p>What would be the most terrifying thing for you to do? What would you do if you had to do it?</p></div></div>
+<textarea data-label="Speaking Ex 1. Card F (terrifying)"></textarea>
+</div>
+
+<div class="card">
+<h3>Speaking Ex 2. Persuade your teacher</h3>
+<p class="ins">You want your teacher to pay for your English exam registration. Write three offers. Use the first conditional with <b>unless</b>, <b>as long as</b> or <b>provided that</b>. Then negotiate with your teacher.</p>
+<div class="frame"><div class="frame-t">Sentence frames</div>
+<p>I will ___ as long as you ___.</p>
+<p>You will not regret it provided that I ___.</p>
+<p>I will fail unless you ___.</p></div>
+<textarea data-label="Speaking Ex 2. Offer 1"></textarea>
+<textarea data-label="Speaking Ex 2. Offer 2" style="margin-top:8px"></textarea>
+<textarea data-label="Speaking Ex 2. Offer 3" style="margin-top:8px"></textarea>
+</div>
+</section>
+
+<section id="cool">
+<div class="card"><h3>Cool-down Ex 1. Quick check</h3>
+<p class="ins">Choose the correct answer.</p><div id="cd1"></div></div>
+<div class="card"><div class="cool-pic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ic-bubbles"/></svg>
+<div><h3>Homework preview</h3><p style="margin:0">Your homework will review the second conditional, the zero and first conditional and today's 10 words. It will also include the grammar and the words from your other recent lessons. The longer speaking task will be in the homework.</p></div></div></div>
+<div class="card"><h3>Send your answers</h3>
+<p class="ins"><b>This step is required.</b> Press the button, paste your answers into the chat with your teacher and send them. Without this, your teacher cannot see your work.</p>
+<button class="btn" id="copy">Copy my answers</button>
+<button class="btn" id="reset" style="background:transparent;color:var(--brown);border:1.5px solid var(--brown);margin-left:8px">Start over</button>
+<p class="hint" id="copied"></p>
+<textarea id="out" style="display:none;min-height:220px" readonly></textarea></div>
+</section>
+
+</main>
+
+<script>
+/* ---- autosave: localStorage, no account needed ---- */
+const STORE_KEY='esl-autosave:'+document.title;
+let storeOK=true,noSave=false,curTab='welcome';
+function readStore(){try{return JSON.parse(localStorage.getItem(STORE_KEY))||{}}catch(e){storeOK=false;return {}}}
+const ST=readStore();ST.f=ST.f||{};ST.d=ST.d||{};
+function writeStore(){if(noSave)return;try{localStorage.setItem(STORE_KEY,JSON.stringify(ST))}catch(e){storeOK=false}}
+const TABS=[["welcome","Welcome",""],["warm","Warm-up","5 min"],["vocab","Vocabulary","10 min"],["read","Reading","10 min"],["grammar","Grammar","15 min"],["speak","Speaking","10 min"],["cool","Cool-down","5 min"]];
+const tabsEl=document.getElementById('tabs');
+TABS.forEach(([id,name,min],i)=>{
+  const b=document.createElement('button');b.className='tab'+(i==0?' on':'');
+  b.innerHTML=name+(min?'<small>'+min+'</small>':'');
+  b.onclick=()=>{document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));b.classList.add('on');
+    document.querySelectorAll('section').forEach(s=>s.classList.remove('on'));document.getElementById(id).classList.add('on');curTab=id;window.scrollTo(0,0)};
+  tabsEl.appendChild(b);
+});
+document.getElementById('welcome').classList.add('on');
+
+function item(n,html){const d=document.createElement('div');d.className='item';d.innerHTML='<span class="num">'+n+'.</span><div class="line">'+html+'</div>';return d}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const q=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+
+/* Choice buttons. The right answer is not stored on the page. */
+function makeChoices(boxId,prefix,rows,stack,fixed){
+  const box=document.getElementById(boxId);
+  rows.forEach((r,i)=>{
+    const opts=fixed||shuffleOnce(prefix+'.'+i,r[1]);
+    const btns=opts.map(t=>'<button type="button" class="opt">'+t+'</button>').join('');
+    box.appendChild(item(i+1,'<div class="q">'+r[0]+'</div><div class="opts'+(stack?' stack':'')+'" data-label="'+q(prefix+'.'+(i+1)+' '+r[0])+'" data-value="">'+btns+'</div>'));
+  });
+}
+/* shuffle answer order once per device and keep it, so the correct answer is not always in the same place */
+function shuffleOnce(key,arr){
+  const sv=ST.d['o:'+key];
+  if(sv&&sv.length===arr.length&&sv.every(x=>arr.includes(x)))return sv;
+  const s=shuffle(arr);ST.d['o:'+key]=s;writeStore();return s;
+}
+
+/* Drag and drop gap-fill: sentences and word bank shuffled, order kept in autosave */
+let selected=null;
+function makeDnD(prefix,bankId,boxId,rows){
+  let items,chips,tries=0;
+  const sv=ST.d[prefix];
+  if(sv&&sv.items&&sv.chips&&sv.items.length===rows.length&&sv.chips.length===rows.length&&sv.items.every(i=>rows[i])&&sv.chips.every(c=>rows.some(r=>r[1]===c))){
+    items=sv.items.map(i=>rows[i]);chips=sv.chips;
+  }else{
+    do{items=shuffle(rows);chips=shuffle(rows.map(r=>r[1]));tries++}
+    while(tries<500&&chips.some((c,i)=>c===items[i][1]));
+    ST.d[prefix]={items:items.map(r=>rows.indexOf(r)),chips:chips};writeStore();
+  }
+  const bank=document.getElementById(bankId);
+  function mkChip(t){
+    const c=document.createElement('span');c.className='chip';c.textContent=t;c.draggable=true;
+    c.addEventListener('dragstart',()=>{window._drag=c});
+    c.addEventListener('click',ev=>{ev.stopPropagation();
+      if(c.parentElement.classList.contains('slot')){bank.appendChild(c);c.classList.remove('sel');selected=null;return}
+      if(selected&&selected!==c)selected.classList.remove('sel');
+      if(selected===c){c.classList.remove('sel');selected=null;return}
+      selected=c;c.classList.add('sel')});
+    c._bank=bank;return c}
+  chips.forEach(t=>bank.appendChild(mkChip(t)));
+  bank.addEventListener('dragover',e=>e.preventDefault());
+  bank.addEventListener('drop',e=>{e.preventDefault();if(window._drag&&window._drag._bank===bank)bank.appendChild(window._drag)});
+  function place(slot,chip){
+    if(chip._bank!==bank)return;
+    const old=slot.querySelector('.chip');if(old)bank.appendChild(old);
+    slot.appendChild(chip);chip.classList.remove('sel');selected=null}
+  const box=document.getElementById(boxId);
+  items.forEach((r,i)=>{
+    const label=prefix+'.'+(i+1)+' '+r[0]+'___'+r[2];
+    box.appendChild(item(i+1,r[0]+'<span class="slot" data-label="'+q(label)+'"></span>'+r[2]));
+  });
+  box.querySelectorAll('.slot').forEach(s=>{
+    s._restore=v=>{const c=[...bank.querySelectorAll('.chip')].find(x=>x.textContent===v);if(c)place(s,c)};
+    s.addEventListener('dragover',e=>{e.preventDefault();s.classList.add('over')});
+    s.addEventListener('dragleave',()=>s.classList.remove('over'));
+    s.addEventListener('drop',e=>{e.preventDefault();s.classList.remove('over');if(window._drag)place(s,window._drag)});
+    s.addEventListener('click',()=>{if(selected)place(s,selected)});
+  });
+}
+
+/* Warm-up Ex 2 */
+makeChoices('wu2','Warm-up Ex 2',[
+  ["The plane shook for ten minutes. I was completely ____.",["terrified","terrifying"]],
+  ["The storm was absolutely ____.",["terrified","terrifying"]],
+  ["I'm cooking dinner. ____, my brother is playing video games.",["While","Meanwhile"]],
+  ["____ I was cooking dinner, my brother was playing video games.",["While","Meanwhile"]]
+],false);
+
+/* Vocabulary Ex 1: connect the parts */
+const defs=[["imagine","to make a picture of something in your mind"],["suppose","to ask someone to think about a situation"],["unless","if not"],["as long as","only if; on the condition that"],["provided that","only if (more formal)"],["chance","an opportunity to do something"],["risk","the possibility that something bad will happen"],["afford","to have enough money to pay for something"],["regret","to feel sorry about something you did or did not do"],["benefit","an advantage or a good result"]];
+(function(){
+  const n=defs.length;let L,R,tries=0;
+  const sv=ST.d['Vocabulary Ex 1'];
+  if(sv&&sv.L&&sv.R&&sv.L.length===n&&sv.R.length===n){L=sv.L;R=sv.R}
+  else{const idx=[...Array(n).keys()];
+    do{L=shuffle(idx);R=shuffle(idx);tries++}while(tries<500&&R.some((r,i)=>r===L[i]));
+    ST.d['Vocabulary Ex 1']={L:L,R:R};writeStore()}
+  const mL=document.getElementById('mL'),mR=document.getElementById('mR');
+  const pair={},rev={},wB={},dB={};let selW=null,selD=null;
+  function paint(){
+    L.forEach(wi=>{const b=wB[wi];b.classList.toggle('sel',selW===wi);b.classList.toggle('done',pair[wi]!==undefined);b.querySelector('.bd').textContent=pair[wi]!==undefined?'✓':''});
+    R.forEach(di=>{const b=dB[di];b.classList.toggle('sel',selD===di);b.classList.toggle('done',rev[di]!==undefined);b.querySelector('.bd').textContent=rev[di]!==undefined?(L.indexOf(rev[di])+1)+'.':''});
+  }
+  function unpair(wi){const di=pair[wi];if(di===undefined)return;delete pair[wi];delete rev[di]}
+  function connect(wi,di){unpair(wi);if(rev[di]!==undefined)unpair(rev[di]);pair[wi]=di;rev[di]=wi;selW=null;selD=null}
+  L.forEach((wi,pos)=>{
+    const b=document.createElement('button');b.type='button';b.className='mbtn';
+    b.innerHTML='<span class="bd"></span>'+(pos+1)+'. <b>'+defs[wi][0]+'</b>';
+    b.dataset.label='Vocabulary Ex 1.'+defs[wi][0];
+    b._get=()=>pair[wi]!==undefined?defs[pair[wi]][1]:'';
+    b._restore=v=>{const di=defs.findIndex(d=>d[1]===v);if(di>-1){connect(wi,di);paint()}};
+    b.onclick=()=>{if(pair[wi]!==undefined){unpair(wi)}else{selW=(selW===wi?null:wi);if(selW!==null&&selD!==null)connect(selW,selD)}paint()};
+    wB[wi]=b;mL.appendChild(b);
+  });
+  R.forEach(di=>{
+    const b=document.createElement('button');b.type='button';b.className='mbtn';
+    b.innerHTML='<span class="bd"></span>'+defs[di][1];
+    b.onclick=()=>{if(rev[di]!==undefined){unpair(rev[di])}else{selD=(selD===di?null:di);if(selW!==null&&selD!==null)connect(selW,selD)}paint()};
+    dB[di]=b;mR.appendChild(b);
+  });
+})();
+
+/* Vocabulary Ex 2 */
+makeDnD('Vocabulary Ex 2','bank2','v2',[
+  ["Let's ","suppose"," that you win a million dollars tomorrow. What do you do first?"],
+  ["You will fail the exam ","unless"," you start studying."],
+  ["I'll lend you my car ","as long as"," you fill the tank."],
+  ["You can enter the club, ","provided that"," you are over 18."],
+  ["If I had the ","chance",", I would live in Tokyo."],
+  ["Quitting a stable job to become a DJ is a big ","risk","."],
+  ["I can't ","afford"," a new phone this month."],
+  ["I don't ","regret"," anything. Well, maybe the haircut."],
+  ["The main ","benefit"," of living abroad is learning a new language fast."],
+  ["Can you ","imagine"," a world without Wi-Fi? That would be terrifying."]
+]);
+
+/* Vocabulary Ex 3 */
+makeChoices('v3','Vocabulary Ex 3',[
+  ["She took a big ____ when she started her own company.",["risk","benefit","regret"]],
+  ["I'll go to the party ____ you come too.",["unless","as long as","afford"]],
+  ["He can't ____ a flat in the city centre on his salary.",["afford","imagine","regret"]],
+  ["Everyone deserves a second ____.",["chance","unless","suppose"]],
+  ["The main ____ of exercise is that you sleep better.",["benefit","risk","afford"]]
+],true);
+
+/* Reading Ex 2 */
+makeChoices('r1','Reading Ex 2',[
+  ["What would the person NOT buy if she won the lottery?",["Apartment","Motorcycle","House","Car"]],
+  ["What would the person NOT do if she won the lottery?",["Save money","Give money to friends","Pay off student loans","Give money to charity","Travel for three months"]],
+  ["Why would she open a restaurant?",["She likes fancy restaurants.","They are a good investment.","She is a great cook.","She likes to cook."]],
+  ["Why would she not travel?",["She would be left with no money when she finished.","She has travelled a lot before.","Her friend did not have fun travelling.","It is too expensive."]],
+  ["Do you think she will win the lottery?",["Maybe. It depends on her luck.","No. It is too difficult with only a few tickets.","Yes! She is lucky.","No. She did not buy a ticket."]]
+],true);
+
+/* Grammar Ex 1 */
+makeChoices('g1','Grammar Ex 1',[
+  ["If you heat ice, it melts."],
+  ["If I won the lottery, I would quit my job."],
+  ["If it rains tomorrow, we will cancel the picnic."],
+  ["If I were the president, I would ban Mondays."],
+  ["If you don't sleep, you look like a zombie."],
+  ["Unless you hurry, you will miss the bus."],
+  ["If my cat could talk, she would probably insult me."],
+  ["If you ignore your teacher, you stay dumb."]
+],false,["Zero","First","Second"]);
+
+/* Grammar Ex 2: typed */
+[
+  ["If water ","(reach)"," 100 degrees, it ","(boil)","."],
+  ["If I ","(be)"," a billionaire, I ","(buy)"," a mountain in Switzerland."],
+  ["If you ","(not sleep)"," tonight, you ","(feel)"," terrible tomorrow."],
+  ["If he ","(have)"," the chance, he ","(move)"," abroad."],
+  ["You ","(fail)"," the exam unless you ","(study)","."],
+  ["If I ","(can)"," fly, I ","(never take)"," the metro again."]
+].forEach((e,i)=>{
+  const inp=k=>'<input type="text" class="gap" data-label="'+q('Grammar Ex 2.'+(i+1)+' gap '+k+' '+(k==1?e[1]:e[3]))+'" autocomplete="off" autocapitalize="off" spellcheck="false">';
+  document.getElementById('g2').appendChild(item(i+1,e[0]+inp(1)+' '+e[1]+e[2]+inp(2)+' '+e[3]+e[4]));
+});
+
+/* Grammar Ex 3 */
+makeChoices('g3','Grammar Ex 3',[
+  ["If I were rich, ...",["I will buy an island.","I would buy an island.","I bought an island."]],
+  ["If you don't back up your files, ...",["you will cry later.","you would cry later.","you cried later."]],
+  ["She wouldn't be so tired if ...",["she goes to bed earlier.","she went to bed earlier.","she will go to bed earlier."]],
+  ["Unless it rains, ...",["we would go to the lake.","we will go to the lake.","we went to the lake."]],
+  ["If he knew the answer, ...",["he would tell us.","he will tell us.","he tells us."]],
+  ["You will get a discount as long as ...",["you would pay in cash.","you pay in cash.","you paid in cash."]]
+],true);
+
+/* Grammar Ex 4: typed */
+["If I would have a million dollars, I would buy a yacht.","If I were taller, I will play basketball.","If you will heat ice, it melts.","Unless you don't hurry, you will miss the train.","If she knew the answer, she will tell us."].forEach((t,i)=>{
+  document.getElementById('g4').appendChild(item(i+1,'<div class="bad">'+t+'</div><input type="text" class="full" data-label="'+q('Grammar Ex 4.'+(i+1)+' '+t)+'" autocomplete="off" spellcheck="false">'));
+});
+
+/* Cool-down Ex 1 */
+makeChoices('cd1','Cool-down Ex 1',[
+  ["If I ____ more money, I would travel more.",["have","had","will have"]],
+  ["If it ____ tomorrow, we will stay home.",["rains","would rain","rained"]],
+  ["I won't go ____ you come with me.",["unless","as long as","provided that"]],
+  ["We can't ____ a new car right now.",["afford","regret","imagine"]],
+  ["If you heat chocolate, it ____.",["will melt","melts","would melt"]]
+],true);
+
+/* wire up all choice buttons */
+document.querySelectorAll('.opts').forEach(g=>{
+  g.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    g.querySelectorAll('.opt').forEach(x=>x.classList.remove('on'));b.classList.add('on');g.dataset.value=b.textContent});
+});
+
+/* ---- autosave: collect, restore ---- */
+function valueOf(el){
+  if(el._get)return el._get();
+  if(el.classList.contains('slot')){const c=el.querySelector('.chip');return c?c.textContent:''}
+  if(el.classList.contains('opts'))return el.dataset.value||'';
+  if(el.type==='checkbox')return el.checked?'1':'';
+  return el.value||'';
+}
+function collect(){
+  if(noSave)return;
+  document.querySelectorAll('[data-label]').forEach(el=>{ST.f[el.dataset.label]=valueOf(el)});
+  ST.tab=curTab;writeStore();
+}
+let saveTimer=null;
+function later(){clearTimeout(saveTimer);saveTimer=setTimeout(collect,150)}
+['input','change','click','drop','dragend'].forEach(t=>document.addEventListener(t,later,true));
+document.addEventListener('visibilitychange',collect);
+window.addEventListener('pagehide',collect);
+(function restore(){
+  document.querySelectorAll('[data-label]').forEach(el=>{
+    const v=ST.f[el.dataset.label];if(!v)return;
+    if(el._restore){el._restore(v)}
+    else if(el.classList.contains('opts')){el.dataset.value=v;el.querySelectorAll('.opt').forEach(b=>b.classList.toggle('on',b.textContent===v))}
+    else if(el.type==='checkbox'){el.checked=true}
+    else{el.value=v}
+  });
+  if(ST.tab){const i=TABS.findIndex(t=>t[0]===ST.tab);if(i>-1)document.querySelectorAll('.tab')[i].click()}
+  writeStore();
+  if(!storeOK)document.getElementById('nostore').hidden=false;
+})();
+let resetTimer=null;
+document.getElementById('reset').onclick=function(){
+  if(!resetTimer){this.textContent='Press again to erase all answers';resetTimer=setTimeout(()=>{this.textContent='Start over';resetTimer=null},4000);return}
+  noSave=true;try{localStorage.removeItem(STORE_KEY)}catch(e){}
+  location.reload();
+};
+
+/* Copy answers */
+document.getElementById('copy').onclick=()=>{
+  const lines=[];
+  document.querySelectorAll('[data-label]').forEach(el=>{
+    const v=(valueOf(el)||'').trim();
+    lines.push(el.dataset.label+': '+(v||'____'));
+  });
+  const text=document.title+'\n'+lines.join('\n');
+  const out=document.getElementById('out');out.value=text;out.style.display='block';
+  const msg=document.getElementById('copied');
+  if(navigator.clipboard){navigator.clipboard.writeText(text).then(()=>msg.textContent='Copied. Paste it into the chat with your teacher.',()=>{out.select();msg.textContent='Select the text below and copy it yourself.'})}
+  else{out.select();msg.textContent='Select the text below and copy it yourself.'}
+};
+</script>
+</body></html>

@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Third Conditional (B1-B2)</title>
+<style>
+:root{color-scheme:light;--ink:#111;--paper:#fff;--soft:#F5F5F4;--line:#D9D9D6;--green:#0A7B34;--green-t:#E5F6EC;--red:#C4122F;--red-t:#FDE9EC;--purple:#6A2FB5;--purple-t:#EFE7FB;--mute:#555}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0 14px}
+.wrap{max-width:1180px;margin:0 auto;padding:44px 0 48px}
+h1,h2,h3,p{margin:0}
+/* header card */
+.hdr{background:var(--ink);color:#fff;border-radius:18px;padding:18px 24px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.hdr h1{font-size:1.8rem;line-height:1.1;letter-spacing:-.01em}
+.hdr p{color:#cfcfcf;margin-top:6px}
+.meta{text-align:right;color:#cfcfcf;font-size:.95rem}
+.meta b{color:#fff}
+/* tabs */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 6px}
+.tab{border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:6px 15px;font:inherit;font-weight:700;cursor:pointer}
+.tab.on{background:var(--ink);color:#fff}
+.pane{display:none}.pane.on{display:block}
+/* section headings */
+h2.sec{display:flex;align-items:center;gap:10px;font-size:1.05rem;text-transform:uppercase;letter-spacing:.07em;border-bottom:3px solid var(--ink);padding-bottom:6px;margin:22px 0 10px}
+.n{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;align-items:center;justify-content:center;font-size:.9rem;letter-spacing:0;flex:none}
+.say{color:var(--mute);font-style:italic;margin:0 0 10px}
+/* two columns */
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 26px;align-items:start}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+/* formula */
+.formula{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;border:2px solid var(--ink);border-radius:14px;padding:12px;background:var(--soft);margin-bottom:8px}
+.part{flex:1 1 130px;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:8px 10px;text-align:center}
+.part b{display:block;font-size:1.25rem}
+.lab{display:inline-block;background:var(--purple-t);color:#4A1D8C;border-radius:6px;padding:0 7px;font-size:.74rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-top:4px}
+.plus{align-self:center;font-weight:700;font-size:1.3rem}
+/* active -> passive */
+.swap{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin-top:10px}
+@media(max-width:640px){.swap{grid-template-columns:1fr}.swap .arr{transform:rotate(90deg);justify-self:center}}
+.card{border:2px solid var(--ink);border-radius:12px;padding:10px 12px}
+.u{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+.arr{font-size:1.6rem;font-weight:700}
+/* rule cards */
+.cheat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:560px){.cheat{grid-template-columns:minmax(0,1fr)}}
+.term{border:2px solid var(--ink);border-radius:14px;padding:10px 12px;background:#fff}
+.term h3{font-size:1.1rem;margin-bottom:6px}
+.rule{display:flex;gap:9px;align-items:flex-start;border-radius:8px;padding:5px 9px;margin:5px 0;font-size:.95rem}
+.rule i{font-style:normal;font-weight:800;font-size:1.1rem;line-height:1.25}
+.rule.ok{background:var(--green-t);border-left:5px solid var(--green)}.rule.ok i{color:var(--green)}
+.rule.no{background:var(--red-t);border-left:5px solid var(--red)}.rule.no i{color:var(--red)}
+.ex-line{font-style:italic;margin-top:6px;font-size:.94rem}
+/* question order */
+.order{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.order .part{flex:0 1 auto;padding:6px 12px;min-width:96px}
+.order .part b{font-size:1.05rem}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.9rem;margin:10px 0 0}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.sw{width:14px;height:14px;border-radius:4px;display:inline-block}
+/* words + text */
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.w{border:2px solid var(--ink);border-radius:12px;padding:8px 12px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.w b{font-size:1.05rem}.w span.ru{color:var(--mute)}
+.reading{font-size:1.1rem;line-height:1.7;max-width:70ch;border-left:5px solid var(--ink);padding-left:16px}
+/* practice items */
+.exbox{margin-bottom:14px}
+.item{position:relative;border:2px solid var(--ink);border-radius:12px;padding:9px 46px 9px 13px;margin:9px 0;background:#fff}
+.item.ok{border-color:var(--green);background:var(--green-t)}
+.item.no{border-color:var(--red);background:var(--red-t)}
+.item.ok::after,.item.no::after{position:absolute;right:13px;top:6px;font-weight:800;font-size:1.4rem;line-height:1.3}
+.item.ok::after{content:"✓";color:var(--green)}
+.item.no::after{content:"✗";color:var(--red)}
+.ans{margin-top:4px;font-weight:700;color:var(--green)}
+.opts{display:inline-flex;gap:6px;vertical-align:middle;margin:0 3px;flex-wrap:wrap}
+.opt{border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:0 12px;font:inherit;font-weight:700;cursor:pointer}
+.opt.on{background:var(--ink);color:#fff}
+select.gap{font:inherit;font-weight:700;border:2px solid var(--ink);border-radius:8px;padding:1px 6px;background:#fff;max-width:100%}
+input.gap{font:inherit;font-weight:700;border:0;border-bottom:3px solid var(--ink);background:var(--soft);border-radius:6px 6px 0 0;padding:1px 8px;width:9em;max-width:100%}
+input.gap:focus{outline:3px solid var(--purple);outline-offset:1px}
+.bank{display:flex;gap:8px;flex-wrap:wrap;border:2px dashed var(--ink);border-radius:12px;padding:9px;min-height:50px}
+.chip{background:var(--ink);color:#fff;border-radius:10px;padding:3px 11px;font-weight:700;cursor:grab;user-select:none;border:2px solid var(--ink)}
+.chip.sel{outline:3px solid var(--purple);outline-offset:1px}
+.slot{display:inline-block;min-width:7.5em;min-height:1.8em;border-bottom:3px solid var(--ink);background:var(--soft);border-radius:6px 6px 0 0;margin:0 4px;text-align:center;vertical-align:bottom;padding:0 4px}
+.slot.over{background:var(--purple-t)}
+.slot .chip{padding:0 9px;cursor:pointer}
+textarea.wr{width:100%;min-height:110px;font:inherit;border:2px solid var(--ink);border-radius:12px;padding:9px 12px;resize:vertical}
+.bar2{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.btn{background:var(--ink);color:#fff;border:2px solid var(--ink);border-radius:12px;padding:7px 16px;font:inherit;font-weight:700;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--ink)}
+.score{font-weight:800;border:2px solid var(--ink);border-radius:999px;padding:0 14px}
+.score.perfect{background:var(--green);border-color:var(--green);color:#fff}
+.score:empty{display:none}
+.badge{display:inline-flex;gap:6px;align-items:center;border:2px dashed var(--ink);border-radius:999px;padding:0 12px;font-weight:700;font-size:.92rem}
+.hint{font-size:.9rem;color:var(--mute);margin-top:6px}
+.tip{border:3px solid var(--green);background:var(--green-t);border-radius:14px;padding:11px 15px}
+.tip h3{font-size:1.05rem;margin-bottom:3px}
+/* curtain */
+.grab{position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:50;background:var(--ink);color:#fff;border:0;border-radius:0 0 16px 16px;padding:calc(6px + env(safe-area-inset-top,0px)) 20px 8px;font:inherit;cursor:grab;touch-action:none;display:flex;flex-direction:column;gap:4px;align-items:center;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.grab .lbl{font-size:.78rem;font-weight:700;letter-spacing:.02em;line-height:1}
+.grab .bar{width:30px;height:4px;border-radius:2px;background:#fff;opacity:.8}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:55;opacity:0;pointer-events:none;transition:opacity .28s}
+.scrim.open{opacity:1;pointer-events:auto}
+.curtain{position:fixed;left:0;right:0;top:0;z-index:60;height:min(80vh,740px);height:min(80dvh,740px);transform:translateY(-102%);visibility:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s .3s;display:flex;justify-content:center;padding:0 10px;pointer-events:none}
+.curtain.open{transform:translateY(0);visibility:visible;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s;pointer-events:auto}
+.curtain.drag{transition:none;visibility:visible}
+.cpanel{padding-top:env(safe-area-inset-top,0px);width:min(1180px,100%);height:100%;background:#fff;border:3px solid var(--ink);border-top:0;border-radius:0 0 24px 24px;display:flex;flex-direction:column;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.chead{display:flex;gap:8px;align-items:center;padding:14px 16px 6px;flex-wrap:wrap}
+.chead .ttl{font-weight:800;margin-right:auto}
+.seg{border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:3px 14px;font:inherit;font-weight:700;cursor:pointer}
+.seg.on{background:var(--ink);color:#fff}
+.cbody{flex:1;overflow:auto;overscroll-behavior:contain;padding:0 16px 10px}
+.cfoot{padding:8px 0 10px;display:flex;justify-content:center;touch-action:none;cursor:grab;border:0;background:none}
+.cfoot .bar{width:54px;height:5px;background:var(--ink);border-radius:3px}
+@media(prefers-reduced-motion:reduce){.curtain,.scrim{transition:none}}
+
+.readwrap{margin-top:18px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:22px;align-items:start}
+@media(max-width:900px){.readwrap{grid-template-columns:minmax(0,1fr)}}
+.pic{margin:0}
+.pic img{width:100%;display:block;border:3px solid var(--ink);border-radius:16px}
+.pic figcaption{font-size:.88rem;color:var(--mute);margin-top:6px}
+.sendbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:3px solid var(--ink);border-radius:16px;padding:12px 16px;margin-top:22px;background:var(--soft)}
+.sendbar b{margin-right:auto}
+.sendbar input{font:inherit;border:2px solid var(--ink);border-radius:10px;padding:6px 10px;min-width:12em}
+.sendmsg{flex-basis:100%;font-weight:700}
+.note{font-size:.92rem;color:var(--mute)}
+@media(max-width:640px){.meta{text-align:left}.hdr h1{font-size:1.45rem}.hdr{padding:16px 18px}.wrap{padding-top:44px}}
+@media(max-width:640px){.chead .ttl{display:none}.chead .seg{flex:1}.formula{flex-direction:column}.formula .plus{align-self:center;line-height:1}.part{flex:0 0 auto}}
+
+.exh{font-size:1.02rem;margin:4px 0 2px}
+.opts.stack{display:flex;flex-direction:column;align-items:stretch;margin:6px 0 0;gap:6px}
+.opts.stack .opt{text-align:left;border-radius:12px;padding:5px 12px}
+.item.talk{padding-right:13px}
+.item.can{display:flex;gap:12px;align-items:center;cursor:pointer;padding-right:13px}
+.item.can input{width:24px;height:24px;accent-color:var(--green);flex:none}
+.hero img{max-height:340px;object-fit:cover}
+.hero{margin-bottom:6px}
+.linkbtn{display:inline-block;text-decoration:none;margin-top:16px}
+table.v3{width:100%;border-collapse:collapse;border:2px solid var(--ink);border-radius:10px;overflow:hidden;font-size:.95rem}
+table.v3 th{background:var(--ink);color:#fff;padding:4px 8px;text-align:left}
+table.v3 td{padding:4px 8px;border-top:1px solid var(--line)}
+table.v3 .v3c{font-weight:800}
+table.v3 .ru{color:var(--mute)}
+.v3wrap h3{margin:4px 0 6px}
+.cols .exbox{min-width:0}
+.cols .pic{align-self:start}
+
+
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+@media(max-width:820px){.three{grid-template-columns:minmax(0,1fr)}}
+.term img{width:100%;max-height:210px;object-fit:cover;display:block;border:2px solid var(--ink);border-radius:10px;margin-bottom:8px}
+.term h3 .lab{margin-left:6px;vertical-align:middle}
+.wordtab{overflow-x:auto}
+.hero{max-width:760px}
+.hero img{max-height:none;object-fit:contain}
+.pic{max-width:760px;margin-bottom:10px}
+
+.gap.wide{width:min(100%,27em)}
+input.gap.wide{padding:3px 8px}
+.cue{font-weight:700;display:block;margin-bottom:6px}
+.fr{display:block;margin-top:2px;line-height:2}
+svg.strip,svg.tl{width:100%;height:auto;display:block;border:3px solid var(--ink);border-radius:16px;background:#fff}
+.reading p{margin:0 0 .85em}
+.colR{color:var(--red);font-weight:800}.colG{color:var(--green);font-weight:800}
+.fig{margin:10px 0 14px;max-width:980px}
+.fig figcaption{font-size:.88rem;color:var(--mute);margin-top:6px}
+table.v3 td.big{font-size:1.02rem}
+.pt{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px 12px}
+.pt div{border:2px solid var(--ink);border-radius:10px;padding:3px 10px;display:flex;justify-content:space-between;gap:8px}
+.pt .ru{color:var(--mute)}
+</style>
+</head>
+<body>
+<button class="grab" id="grab" type="button" aria-expanded="false" aria-controls="curtain"><span class="bar"></span><span class="lbl">Words · Rules · Text</span></button><div class="scrim" id="scrim"></div><div class="curtain" id="curtain" role="dialog" aria-label="Quick look"><div class="cpanel"><div class="chead"><span class="ttl">Quick look</span><button class="seg on" data-seg="words" type="button">Words</button><button class="seg" data-seg="rules" type="button">Rules</button><button class="seg" data-seg="text" type="button">Text</button></div><div class="cbody" id="cbody"></div><button class="cfoot" id="cfoot" type="button" aria-label="Close"><span class="bar"></span></button></div></div>
+<div class="wrap">
+<header class="hdr"><div><h1>Third conditional: If she hadn't...</h1><p>Marge's terrible day: what would have happened if...?</p></div>
+<div class="meta">Level: <b>B1-B2</b><br>Track: <b>General English</b></div></header>
+<nav class="tabs" id="tabs"><button class="tab" data-p="w" type="button">Welcome</button><button class="tab" data-p="u" type="button">Warm-up</button><button class="tab" data-p="v" type="button">Vocabulary</button><button class="tab" data-p="r" type="button">Reading</button><button class="tab" data-p="g" type="button">Grammar</button><button class="tab" data-p="s" type="button">Speaking</button><button class="tab" data-p="c" type="button">Cool-down</button></nav>
+<section class="pane" id="p-w"><figure class="fig"><svg class="strip" viewBox="0 0 880 220" role="img" aria-label="Four pictures of a bad day: a woman at a bus stop without her ticket, keys on a table, a boss shouting LATE, and a woman with a stomach ache holding a hot dog"><rect x="10" y="10" width="200" height="170" rx="14" fill="#fff" stroke="#111" stroke-width="3"/><line x1="22" y1="150" x2="198" y2="150" stroke="#111" stroke-width="3"/><rect x="162" y="38" width="6" height="112" fill="#111"/><circle cx="165" cy="36" r="17" fill="#0A7B34" stroke="#111" stroke-width="3"/><text x="165" y="41" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="12" fill="#fff">BUS</text><circle cx="80" cy="60" r="15.0" fill="#F7D9B5" stroke="#111" stroke-width="3"/><circle cx="80" cy="40.0" r="7.0" fill="#9A9A96" stroke="#111" stroke-width="3"/><rect x="62.0" y="77.0" width="36.0" height="50.0" rx="12" fill="#C4122F" stroke="#111" stroke-width="3"/><path d="M71.0 127.0v30.0M89.0 127.0v30.0" stroke="#111" stroke-width="4" stroke-linecap="round"/><path d="M62 90l-20 16M98 90l20 16" stroke="#111" stroke-width="4" stroke-linecap="round"/><text x="122" y="60" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="30" fill="#C4122F">?</text><text x="110" y="204" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="17" fill="#111">1. No ticket</text><rect x="230" y="10" width="200" height="170" rx="14" fill="#fff" stroke="#111" stroke-width="3"/><line x1="242" y1="150" x2="418" y2="150" stroke="#111" stroke-width="3"/><rect x="318" y="104" width="94" height="10" rx="3" fill="#E8E2D6" stroke="#111" stroke-width="3"/><path d="M328 114V150M402 114V150" stroke="#111" stroke-width="4"/><rect x="330" y="82" width="38" height="20" rx="5" fill="#111"/><path d="M334 80q15-9 30 0" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/><circle cx="388" cy="92" r="8" fill="none" stroke="#C4122F" stroke-width="4"/><path d="M396 92h18M406 92v8M413 92v6" stroke="#C4122F" stroke-width="4" stroke-linecap="round"/><circle cx="278" cy="60" r="15.0" fill="#F7D9B5" stroke="#111" stroke-width="3"/><circle cx="278" cy="40.0" r="7.0" fill="#9A9A96" stroke="#111" stroke-width="3"/><rect x="260.0" y="77.0" width="36.0" height="50.0" rx="12" fill="#C4122F" stroke="#111" stroke-width="3"/><path d="M269.0 127.0v30.0M287.0 127.0v30.0" stroke="#111" stroke-width="4" stroke-linecap="round"/><text x="330" y="204" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="17" fill="#111">2. Keys on the table</text><rect x="450" y="10" width="200" height="170" rx="14" fill="#fff" stroke="#111" stroke-width="3"/><line x1="462" y1="150" x2="638" y2="150" stroke="#111" stroke-width="3"/><ellipse cx="528" cy="38" rx="52" ry="21" fill="#fff" stroke="#111" stroke-width="3"/><path d="M550 56l24 14l-4-22z" fill="#fff" stroke="#111" stroke-width="3" stroke-linejoin="round"/><path d="M547 54l18 10" stroke="#fff" stroke-width="5"/><text x="528" y="45" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="19" fill="#C4122F">LATE!</text><circle cx="590" cy="82" r="19" fill="#F2B8B8" stroke="#111" stroke-width="3"/><path d="M578 72l10 5M602 72l-10 5" stroke="#111" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="590" cy="92" rx="6" ry="4.5" fill="#111"/><rect x="566" y="103" width="48" height="47" rx="8" fill="#111"/><path d="M590 103l-5 10l5 22l5-22z" fill="#C4122F"/><circle cx="498" cy="72" r="12.0" fill="#F7D9B5" stroke="#111" stroke-width="3"/><circle cx="498" cy="55.0" r="5.6000000000000005" fill="#9A9A96" stroke="#111" stroke-width="3"/><rect x="483.6" y="86.0" width="28.8" height="40.0" rx="12" fill="#C4122F" stroke="#111" stroke-width="3"/><path d="M490.8 125.6v24.0M505.2 125.6v24.0" stroke="#111" stroke-width="4" stroke-linecap="round"/><text x="550" y="204" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="17" fill="#111">3. Boss shouting</text><rect x="670" y="10" width="200" height="170" rx="14" fill="#fff" stroke="#111" stroke-width="3"/><line x1="682" y1="150" x2="858" y2="150" stroke="#111" stroke-width="3"/><circle cx="750" cy="60" r="15.0" fill="#CDE8B5" stroke="#111" stroke-width="3"/><circle cx="750" cy="40.0" r="7.0" fill="#9A9A96" stroke="#111" stroke-width="3"/><rect x="732.0" y="77.0" width="36.0" height="50.0" rx="12" fill="#C4122F" stroke="#111" stroke-width="3"/><path d="M741.0 127.0v30.0M759.0 127.0v30.0" stroke="#111" stroke-width="4" stroke-linecap="round"/><path d="M738 54l9 8M747 54l-9 8M755 54l9 8M764 54l-9 8" stroke="#111" stroke-width="3" stroke-linecap="round"/><path d="M740 76q5-5 10 0t10 0" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/><ellipse cx="820" cy="100" rx="26" ry="9" fill="#E0B070" stroke="#111" stroke-width="3"/><path d="M800 100h40" stroke="#C4122F" stroke-width="7" stroke-linecap="round"/><path d="M768 96l24 4" stroke="#111" stroke-width="4" stroke-linecap="round"/><polyline points="718,104 726,114 718,124 726,134" fill="none" stroke="#C4122F" stroke-width="4" stroke-linejoin="round"/><text x="770" y="204" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="17" fill="#111">4. Hot dog</text></svg></figure><h2 class="sec"><span class="n">1</span>Today's lesson</h2><p class="say">Today we talk about the past we cannot change: what would have happened if...?</p><div class="cheat"><div class="term"><h3>Warm-up</h3><p class="ex-line">A quick review of the second conditional, and four pictures of a bad day.</p></div><div class="term"><h3>Vocabulary</h3><p class="ex-line">10 words for talking about a bad day.</p></div><div class="term"><h3>Reading</h3><p class="ex-line">Marge's terrible day, with 3 questions.</p></div><div class="term"><h3>Grammar</h3><p class="ex-line">The third conditional, and how it is different from the second.</p></div><div class="term"><h3>Speaking</h3><p class="ex-line">Four situation cards: you write first, then you say.</p></div><div class="term"><h3>Cool-down</h3><p class="ex-line">A quick check.</p></div></div><div class="tip" style="margin-top:14px"><h3>Open this page in a real browser: Safari or Chrome.</h3><p>Do not open it in the built-in browser of Telegram. There your answers can disappear.</p></div><div class="tip" style="margin-top:10px"><h3>Your answers are saved automatically.</h3><p>You can switch tabs and apps. The bar at the top of the screen, «Words · Rules · Text», opens the words, the rules and the reading text. Tap it or pull it down.</p></div><div class="tip" style="margin-top:10px"><h3>At the end, press «Copy my answers» and send them to your teacher.</h3><p>Without this, your teacher cannot see your work. The button is at the bottom of the Cool-down tab.</p></div><p class="note" id="nostore" hidden>Saving is not available in this browser. Do not close the page, and copy your answers at the end.</p></section><section class="pane" id="p-u"><h2 class="sec"><span class="n">1</span>Warm-up</h2><div class="exbox" data-ex="Warm-up Ex 1"><h3 class="exh">Warm-up Ex 1</h3><p class="say">Review from last lesson: the second conditional. Choose the correct form. Then tap Check.</p><div class="item" data-a="had"><b>1.</b> If I ____ a million dollars, I would buy a mountain.<span class="opts gap stack"><button class="opt" type="button" data-v="had">had</button><button class="opt" type="button" data-v="have">have</button><button class="opt" type="button" data-v="would have">would have</button></span></div><div class="item" data-a="knew"><b>2.</b> If she ____ the answer, she would tell you.<span class="opts gap stack"><button class="opt" type="button" data-v="knew">knew</button><button class="opt" type="button" data-v="knows">knows</button><button class="opt" type="button" data-v="would know">would know</button></span></div><div class="item" data-a="had"><b>3.</b> I would travel more if I ____ more time.<span class="opts gap stack"><button class="opt" type="button" data-v="had">had</button><button class="opt" type="button" data-v="have">have</button><button class="opt" type="button" data-v="will have">will have</button></span></div><div class="item" data-a="would"><b>4.</b> If I were you, I ____ apologize.<span class="opts gap stack"><button class="opt" type="button" data-v="would">would</button><button class="opt" type="button" data-v="will">will</button><button class="opt" type="button" data-v="had">had</button></span></div><div class="bar2"><button class="btn chk" type="button">Check</button><button class="btn ghost shw" type="button" hidden>Show answers</button><span class="score" aria-live="polite"></span></div></div><div class="exbox" data-ex="Warm-up Ex 2"><h3 class="exh">Warm-up Ex 2</h3><p class="say">Look at the four pictures. This is Marge's day. True or False? Then tap Check.</p><figure class="fig"><svg class="strip" viewBox="0 0 880 220" role="img" aria-label="Four pictures of a bad day: a woman at a bus stop without her ticket, keys on a table, a boss shouting LATE, and a woman with a stomach ache holding a hot dog"><rect x="10" y="10" width="200" height="170" rx="14" fill="#fff" stroke="#111" stroke-width="3"/><line x1="22" y1="150" x2="198" y2="150" stroke="#111" stroke-width="3"/><rect x="162" y="38" width="6" height="112" fill="#111"/><circle cx="165" cy="36" r="17" fill="#0A7B34" stroke="#111" stroke-width="3"/><text x="165" y="41" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="12" fill="#fff">BUS</text><circle cx="80" cy="60" r="15.0" fill="#F7D9B5" stroke="#111" stroke-width="3"/><circle cx="80" cy="40.0" r="7.0" fill="#9A9A96" stroke="#111" stroke-width="3"/><rect x="62.0" y="77.0" width="36.0" height="50.0" rx="12" fill="#C4122F" stroke="#111" stroke-width="3"/><path d="M71.0 127.0v30.0M89.0 127.0v30.0" stroke="#111" stroke-width="4" stroke-linecap="round"/><path d="M62 90l-20 16M98 90l20 16" stroke="#111" stroke-width="4" stroke-linecap="round"/><text x="122" y="60" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="30" fill="#C4122F">?</text><text x="110" y="204" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="17" fill="#111">1. No ticket</text><rect x="230" y="10" width="200" height="170" rx="14" fill="#fff" stroke="#111" stroke-width="3"/><line x1="242" y1="150" x2="418" y2="150" stroke="#111" stroke-width="3"/><rect x="318" y="104" width="94" height="10" rx="3" fill="#E8E2D6" stroke="#111" stroke-width="3"/><path d="M328 114V150M402 114V150" stroke="#111" stroke-width="4"/><rect x="330" y="82" width="38" height="20" rx="5" fill="#111"/><path d="M334 80q15-9 30 0" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/><circle cx="388" cy="92" r="8" fill="none" stroke="#C4122F" stroke-width="4"/><path d="M396 92h18M406 92v8M413 92v6" stroke="#C4122F" stroke-width="4" stroke-linecap="round"/><circle cx="278" cy="60" r="15.0" fill="#F7D9B5" stroke="#111" stroke-width="3"/><circle cx="278" cy="40.0" r="7.0" fill="#9A9A96" stroke="#111" stroke-width="3"/><rect x="260.0" y="77.0" width="36.0" height="50.0" rx="12" fill="#C4122F" stroke="#111" stroke-width="3"/><path d="M269.0 127.0v30.0M287.0 127.0v30.0" stroke="#111" stroke-width="4" stroke-linecap="round"/><text x="330" y="204" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="17" fill="#111">2. Keys on the table</text><rect x="450" y="10" width="200" height="170" rx="14" fill="#fff" stroke="#111" stroke-width="3"/><line x1="462" y1="150" x2="638" y2="150" stroke="#111" stroke-width="3"/><ellipse cx="528" cy="38" rx="52" ry="21" fill="#fff" stroke="#111" stroke-width="3"/><path d="M550 56l24 14l-4-22z" fill="#fff" stroke="#111" stroke-width="3" stroke-linejoin="round"/><path d="M547 54l18 10" stroke="#fff" stroke-width="5"/><text x="528" y="45" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="19" fill="#C4122F">LATE!</text><circle cx="590" cy="82" r="19" fill="#F2B8B8" stroke="#111" stroke-width="3"/><path d="M578 72l10 5M602 72l-10 5" stroke="#111" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="590" cy="92" rx="6" ry="4.5" fill="#111"/><rect x="566" y="103" width="48" height="47" rx="8" fill="#111"/><path d="M590 103l-5 10l5 22l5-22z" fill="#C4122F"/><circle cx="498" cy="72" r="12.0" fill="#F7D9B5" stroke="#111" stroke-width="3"/><circle cx="498" cy="55.0" r="5.6000000000000005" fill="#9A9A96" stroke="#111" stroke-width="3"/><rect x="483.6" y="86.0" width="28.8" height="40.0" rx="12" fill="#C4122F" stroke="#111" stroke-width="3"/><path d="M490.8 125.6v24.0M505.2 125.6v24.0" stroke="#111" stroke-width="4" stroke-linecap="round"/><text x="550" y="204" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="17" fill="#111">3. Boss shouting</text><rect x="670" y="10" width="200" height="170" rx="14" fill="#fff" stroke="#111" stroke-width="3"/><line x1="682" y1="150" x2="858" y2="150" stroke="#111" stroke-width="3"/><circle cx="750" cy="60" r="15.0" fill="#CDE8B5" stroke="#111" stroke-width="3"/><circle cx="750" cy="40.0" r="7.0" fill="#9A9A96" stroke="#111" stroke-width="3"/><rect x="732.0" y="77.0" width="36.0" height="50.0" rx="12" fill="#C4122F" stroke="#111" stroke-width="3"/><path d="M741.0 127.0v30.0M759.0 127.0v30.0" stroke="#111" stroke-width="4" stroke-linecap="round"/><path d="M738 54l9 8M747 54l-9 8M755 54l9 8M764 54l-9 8" stroke="#111" stroke-width="3" stroke-linecap="round"/><path d="M740 76q5-5 10 0t10 0" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/><ellipse cx="820" cy="100" rx="26" ry="9" fill="#E0B070" stroke="#111" stroke-width="3"/><path d="M800 100h40" stroke="#C4122F" stroke-width="7" stroke-linecap="round"/><path d="M768 96l24 4" stroke="#111" stroke-width="4" stroke-linecap="round"/><polyline points="718,104 726,114 718,124 726,134" fill="none" stroke="#C4122F" stroke-width="4" stroke-linejoin="round"/><text x="770" y="204" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="17" fill="#111">4. Hot dog</text></svg></figure><div class="item" data-a="False"><b>1.</b> In picture 1, Marge has her bus ticket. <span class="opts gap"><button class="opt" type="button" data-v="True">True</button><button class="opt" type="button" data-v="False">False</button></span></div><div class="item" data-a="True"><b>2.</b> In picture 2, the keys are on a table. <span class="opts gap"><button class="opt" type="button" data-v="True">True</button><button class="opt" type="button" data-v="False">False</button></span></div><div class="item" data-a="True"><b>3.</b> In picture 3, a man is shouting at Marge. <span class="opts gap"><button class="opt" type="button" data-v="True">True</button><button class="opt" type="button" data-v="False">False</button></span></div><div class="item" data-a="False"><b>4.</b> In picture 4, Marge is eating a salad. <span class="opts gap"><button class="opt" type="button" data-v="True">True</button><button class="opt" type="button" data-v="False">False</button></span></div><div class="bar2"><button class="btn chk" type="button">Check</button><button class="btn ghost shw" type="button" hidden>Show answers</button><span class="score" aria-live="polite"></span></div></div></section><section class="pane" id="p-v"><div data-ref="words"><h2 class="sec"><span class="n">1</span>Third conditional. Wordlist</h2><p class="say">Words for a bad day. Read the words and the examples before the exercises.</p><div class="wordtab"><table class="v3"><tr><th>Word</th><th>Перевод</th><th>Example</th></tr><tr><td class="v3c">argument</td><td class="ru">ссора, спор</td><td>We had an argument about who ate the last pizza.</td></tr><tr><td class="v3c">shout at</td><td class="ru">кричать на (кого-то)</td><td>Don&#x27;t shout at me! I can hear you.</td></tr><tr><td class="v3c">mood</td><td class="ru">настроение</td><td>He&#x27;s in a terrible mood today. Don&#x27;t talk to him.</td></tr><tr><td class="v3c">realize</td><td class="ru">осознать, понять (вдруг)</td><td>I realized I had left my phone on the bus. (UK: realise)</td></tr><tr><td class="v3c">hurry</td><td class="ru">спешить</td><td>Hurry up! The bus is leaving.</td></tr><tr><td class="v3c">spare</td><td class="ru">запасной</td><td>I keep a spare key under the flowerpot.</td></tr><tr><td class="v3c">cafeteria</td><td class="ru">столовая (UK: canteen)</td><td>The food in our cafeteria is a crime.</td></tr><tr><td class="v3c">employee</td><td class="ru">сотрудник</td><td>The new employee told hilarious jokes all day.</td></tr><tr><td class="v3c">stay behind</td><td class="ru">остаться (после работы, уроков)</td><td>I had to stay behind and clean the whiteboard.</td></tr><tr><td class="v3c">as a result</td><td class="ru">в результате</td><td>He didn&#x27;t study. As a result, he failed the exam.</td></tr></table></div></div><h2 class="sec"><span class="n">2</span>Practice</h2><div class="exbox" data-ex="Vocabulary Ex 1"><h3 class="exh">Vocabulary Ex 1</h3><p class="say">Read the explanation. Tap the word that fits. Then tap Check.</p><div class="item" data-a="realize"><b>1.</b> to suddenly understand or notice something<span class="opts gap stack"><button class="opt" type="button" data-v="realize">realize</button><button class="opt" type="button" data-v="spare">spare</button><button class="opt" type="button" data-v="mood">mood</button></span></div><div class="item" data-a="argument"><b>2.</b> a loud, angry fight with words<span class="opts gap stack"><button class="opt" type="button" data-v="argument">argument</button><button class="opt" type="button" data-v="employee">employee</button><button class="opt" type="button" data-v="mood">mood</button></span></div><div class="item" data-a="spare"><b>3.</b> extra, kept in case you need it<span class="opts gap stack"><button class="opt" type="button" data-v="spare">spare</button><button class="opt" type="button" data-v="argument">argument</button><button class="opt" type="button" data-v="cafeteria">cafeteria</button></span></div><div class="item" data-a="employee"><b>4.</b> a person who works for a company<span class="opts gap stack"><button class="opt" type="button" data-v="employee">employee</button><button class="opt" type="button" data-v="argument">argument</button><button class="opt" type="button" data-v="spare">spare</button></span></div><div class="item" data-a="mood"><b>5.</b> how you feel at a particular time<span class="opts gap stack"><button class="opt" type="button" data-v="mood">mood</button><button class="opt" type="button" data-v="hurry">hurry</button><button class="opt" type="button" data-v="employee">employee</button></span></div><div class="item" data-a="shout at"><b>6.</b> to speak to someone in a loud, angry voice<span class="opts gap stack"><button class="opt" type="button" data-v="shout at">shout at</button><button class="opt" type="button" data-v="hurry">hurry</button><button class="opt" type="button" data-v="realize">realize</button></span></div><div class="item" data-a="stay behind"><b>7.</b> to stay at work or school after other people have left<span class="opts gap stack"><button class="opt" type="button" data-v="stay behind">stay behind</button><button class="opt" type="button" data-v="shout at">shout at</button><button class="opt" type="button" data-v="hurry">hurry</button></span></div><div class="item" data-a="hurry"><b>8.</b> to move or act fast because you have little time<span class="opts gap stack"><button class="opt" type="button" data-v="hurry">hurry</button><button class="opt" type="button" data-v="stay behind">stay behind</button><button class="opt" type="button" data-v="cafeteria">cafeteria</button></span></div><div class="bar2"><button class="btn chk" type="button">Check</button><button class="btn ghost shw" type="button" hidden>Show answers</button><span class="score" aria-live="polite"></span></div></div><div class="exbox" data-ex="Vocabulary Ex 2"><h3 class="exh">Vocabulary Ex 2</h3><p class="say">Drag the word into the gap. On a phone or iPad: tap the word, then tap the gap. Tap a word in a gap to put it back. Then tap Check.</p><div class="bank"><span class="chip" data-w="shout at">shout at</span><span class="chip" data-w="mood">mood</span><span class="chip" data-w="argument">argument</span><span class="chip" data-w="spare">spare</span><span class="chip" data-w="employee">employee</span><span class="chip" data-w="cafeteria">cafeteria</span><span class="chip" data-w="stay behind">stay behind</span><span class="chip" data-w="hurry">hurry</span><span class="chip" data-w="as a result">as a result</span><span class="chip" data-w="realize">realize</span></div><div class="item" data-a="shout at"><b>1.</b> Please don&#x27;t <span class="slot gap"></span> me! I can hear you.</div><div class="item" data-a="mood"><b>2.</b> He&#x27;s in a bad <span class="slot gap"></span> today, so don&#x27;t ask him for money.</div><div class="item" data-a="argument"><b>3.</b> We had a huge <span class="slot gap"></span> about politics, and nobody spoke at dinner.</div><div class="item" data-a="spare"><b>4.</b> I always keep a <span class="slot gap"></span> key under the flowerpot.</div><div class="item" data-a="employee"><b>5.</b> The new <span class="slot gap"></span> told jokes all day and everyone loved him.</div><div class="item" data-a="cafeteria"><b>6.</b> We eat lunch in the <span class="slot gap"></span> at work.</div><div class="item" data-a="stay behind"><b>7.</b> I had to <span class="slot gap"></span> after class and clean the whiteboard.</div><div class="item" data-a="hurry"><b>8.</b> We have to <span class="slot gap"></span>! The movie starts in five minutes.</div><div class="item" data-a="as a result"><b>9.</b> He didn&#x27;t study. <span class="slot gap"></span>, he failed the test.</div><div class="item" data-a="realize"><b>10.</b> I didn&#x27;t <span class="slot gap"></span> I had left my keys until I got home.</div><div class="bar2"><button class="btn chk" type="button">Check</button><button class="btn ghost shw" type="button" hidden>Show answers</button><span class="score" aria-live="polite"></span></div></div><div class="exbox" data-ex="Vocabulary Ex 3"><h3 class="exh">Vocabulary Ex 3</h3><p class="say">Write the right word or phrase from the wordlist. Then tap Check.</p><div class="item" data-a="hurry"><b>1.</b> The alarm didn&#x27;t ring, so he had to <input type="text" class="gap" autocomplete="off" autocapitalize="off" spellcheck="false"> to catch the bus.</div><div class="item" data-a="as a result"><b>2.</b> He missed the bus. <input type="text" class="gap" autocomplete="off" autocapitalize="off" spellcheck="false">, he was late for work.</div><div class="item" data-a="spare"><b>3.</b> She keeps a <input type="text" class="gap" autocomplete="off" autocapitalize="off" spellcheck="false"> set of keys at her sister&#x27;s house.</div><div class="item" data-a="employee"><b>4.</b> I&#x27;m a new <input type="text" class="gap" autocomplete="off" autocapitalize="off" spellcheck="false"> here. Today is my first day.</div><div class="item" data-a="mood"><b>5.</b> Sorry I shouted. I was in a terrible <input type="text" class="gap" autocomplete="off" autocapitalize="off" spellcheck="false">.</div><div class="bar2"><button class="btn chk" type="button">Check</button><button class="btn ghost shw" type="button" hidden>Show answers</button><span class="score" aria-live="polite"></span></div></div></section><section class="pane" id="p-r"><h2 class="sec"><span class="n">1</span>Reading. Marge's terrible day</h2><p class="say">Read the text about Marge's day. (In the text you see British spelling: realise = realize, cafeteria = canteen.)</p><figure class="fig"><svg class="strip" viewBox="0 0 880 220" role="img" aria-label="Four pictures of a bad day: a woman at a bus stop without her ticket, keys on a table, a boss shouting LATE, and a woman with a stomach ache holding a hot dog"><rect x="10" y="10" width="200" height="170" rx="14" fill="#fff" stroke="#111" stroke-width="3"/><line x1="22" y1="150" x2="198" y2="150" stroke="#111" stroke-width="3"/><rect x="162" y="38" width="6" height="112" fill="#111"/><circle cx="165" cy="36" r="17" fill="#0A7B34" stroke="#111" stroke-width="3"/><text x="165" y="41" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="12" fill="#fff">BUS</text><circle cx="80" cy="60" r="15.0" fill="#F7D9B5" stroke="#111" stroke-width="3"/><circle cx="80" cy="40.0" r="7.0" fill="#9A9A96" stroke="#111" stroke-width="3"/><rect x="62.0" y="77.0" width="36.0" height="50.0" rx="12" fill="#C4122F" stroke="#111" stroke-width="3"/><path d="M71.0 127.0v30.0M89.0 127.0v30.0" stroke="#111" stroke-width="4" stroke-linecap="round"/><path d="M62 90l-20 16M98 90l20 16" stroke="#111" stroke-width="4" stroke-linecap="round"/><text x="122" y="60" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="30" fill="#C4122F">?</text><text x="110" y="204" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="17" fill="#111">1. No ticket</text><rect x="230" y="10" width="200" height="170" rx="14" fill="#fff" stroke="#111" stroke-width="3"/><line x1="242" y1="150" x2="418" y2="150" stroke="#111" stroke-width="3"/><rect x="318" y="104" width="94" height="10" rx="3" fill="#E8E2D6" stroke="#111" stroke-width="3"/><path d="M328 114V150M402 114V150" stroke="#111" stroke-width="4"/><rect x="330" y="82" width="38" height="20" rx="5" fill="#111"/><path d="M334 80q15-9 30 0" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/><circle cx="388" cy="92" r="8" fill="none" stroke="#C4122F" stroke-width="4"/><path d="M396 92h18M406 92v8M413 92v6" stroke="#C4122F" stroke-width="4" stroke-linecap="round"/><circle cx="278" cy="60" r="15.0" fill="#F7D9B5" stroke="#111" stroke-width="3"/><circle cx="278" cy="40.0" r="7.0" fill="#9A9A96" stroke="#111" stroke-width="3"/><rect x="260.0" y="77.0" width="36.0" height="50.0" rx="12" fill="#C4122F" stroke="#111" stroke-width="3"/><path d="M269.0 127.0v30.0M287.0 127.0v30.0" stroke="#111" stroke-width="4" stroke-linecap="round"/><text x="330" y="204" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="17" fill="#111">2. Keys on the table</text><rect x="450" y="10" width="200" height="170" rx="14" fill="#fff" stroke="#111" stroke-width="3"/><line x1="462" y1="150" x2="638" y2="150" stroke="#111" stroke-width="3"/><ellipse cx="528" cy="38" rx="52" ry="21" fill="#fff" stroke="#111" stroke-width="3"/><path d="M550 56l24 14l-4-22z" fill="#fff" stroke="#111" stroke-width="3" stroke-linejoin="round"/><path d="M547 54l18 10" stroke="#fff" stroke-width="5"/><text x="528" y="45" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="19" fill="#C4122F">LATE!</text><circle cx="590" cy="82" r="19" fill="#F2B8B8" stroke="#111" stroke-width="3"/><path d="M578 72l10 5M602 72l-10 5" stroke="#111" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="590" cy="92" rx="6" ry="4.5" fill="#111"/><rect x="566" y="103" width="48" height="47" rx="8" fill="#111"/><path d="M590 103l-5 10l5 22l5-22z" fill="#C4122F"/><circle cx="498" cy="72" r="12.0" fill="#F7D9B5" stroke="#111" stroke-width="3"/><circle cx="498" cy="55.0" r="5.6000000000000005" fill="#9A9A96" stroke="#111" stroke-width="3"/><rect x="483.6" y="86.0" width="28.8" height="40.0" rx="12" fill="#C4122F" stroke="#111" stroke-width="3"/><path d="M490.8 125.6v24.0M505.2 125.6v24.0" stroke="#111" stroke-width="4" stroke-linecap="round"/><text x="550" y="204" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="17" fill="#111">3. Boss shouting</text><rect x="670" y="10" width="200" height="170" rx="14" fill="#fff" stroke="#111" stroke-width="3"/><line x1="682" y1="150" x2="858" y2="150" stroke="#111" stroke-width="3"/><circle cx="750" cy="60" r="15.0" fill="#CDE8B5" stroke="#111" stroke-width="3"/><circle cx="750" cy="40.0" r="7.0" fill="#9A9A96" stroke="#111" stroke-width="3"/><rect x="732.0" y="77.0" width="36.0" height="50.0" rx="12" fill="#C4122F" stroke="#111" stroke-width="3"/><path d="M741.0 127.0v30.0M759.0 127.0v30.0" stroke="#111" stroke-width="4" stroke-linecap="round"/><path d="M738 54l9 8M747 54l-9 8M755 54l9 8M764 54l-9 8" stroke="#111" stroke-width="3" stroke-linecap="round"/><path d="M740 76q5-5 10 0t10 0" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/><ellipse cx="820" cy="100" rx="26" ry="9" fill="#E0B070" stroke="#111" stroke-width="3"/><path d="M800 100h40" stroke="#C4122F" stroke-width="7" stroke-linecap="round"/><path d="M768 96l24 4" stroke="#111" stroke-width="4" stroke-linecap="round"/><polyline points="718,104 726,114 718,124 726,134" fill="none" stroke="#C4122F" stroke-width="4" stroke-linejoin="round"/><text x="770" y="204" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="17" fill="#111">4. Hot dog</text></svg></figure><div data-ref="text"><div class="reading"><p>Marge is a woman of 55 who lives on her own in a small house in Scotland. She did not have a very nice day yesterday!</p><p>As she was leaving the house, she forgot her bus ticket. Only when she got to the bus stop did she realise this, so she had to hurry back to the house. She opened the door, put the keys on the telephone table, went into the kitchen to get her bus ticket and left again without her keys.</p><p>She caught the 8.42 a.m bus instead of her usual 8.30 a.m bus and arrived at work about ten minutes late. Mr. Jones, her boss, was in a bad mood yesterday and shouted at her when she arrived late. As a result, they had an argument in front of all the other people in the office. Mr. Jones told her she would have to stay behind for fifteen minutes at lunch to finish some important work.</p><p>At lunch, Marge only had time for a quick sandwich and didn&#x27;t go to the office cafeteria with the others as normal. Everyone returned from lunch very happy because they had met a new employee who had told some very funny jokes. Marge was not happy. She was hungry and tired.</p><p>She was so hungry as she left the office at 5 o&#x27;clock that she bought a hot dog from the man on the street corner. Within an hour, she didn&#x27;t feel very well and had a pain in her stomach. It was not her day!</p><p>She arrived home and realised she didn&#x27;t have her keys, so had to walk two miles to her sister&#x27;s house to get a spare set of keys. She went into her house, closed the door and went straight to bed.</p></div></div><h2 class="sec"><span class="n">2</span>Practice</h2><div class="exbox" data-ex="Reading Ex 1"><h3 class="exh">Reading Ex 1</h3><p class="say">Read the text again if you need to. Choose the best answer. Then tap Check.</p><div class="item" data-a="She forgot her bus ticket."><b>1.</b> <span class="exh"><b>Why did Marge go back to the house?</b></span><span class="opts gap stack"><button class="opt" type="button" data-v="She forgot her bus ticket.">She forgot her bus ticket.</button><button class="opt" type="button" data-v="She forgot her keys.">She forgot her keys.</button><button class="opt" type="button" data-v="She missed her bus.">She missed her bus.</button><button class="opt" type="button" data-v="She was hungry.">She was hungry.</button></span></div><div class="item" data-a="She had an argument with her boss."><b>2.</b> <span class="exh"><b>What happened because Marge was late for work?</b></span><span class="opts gap stack"><button class="opt" type="button" data-v="She had an argument with her boss.">She had an argument with her boss.</button><button class="opt" type="button" data-v="She lost her job.">She lost her job.</button><button class="opt" type="button" data-v="She met a new employee.">She met a new employee.</button><button class="opt" type="button" data-v="She went to the cafeteria.">She went to the cafeteria.</button></span></div><div class="item" data-a="She had to stay behind at lunch and work."><b>3.</b> <span class="exh"><b>Why did Marge not meet the new employee?</b></span><span class="opts gap stack"><button class="opt" type="button" data-v="She had to stay behind at lunch and work.">She had to stay behind at lunch and work.</button><button class="opt" type="button" data-v="She was on holiday.">She was on holiday.</button><button class="opt" type="button" data-v="She did not like jokes.">She did not like jokes.</button><button class="opt" type="button" data-v="She left the office early.">She left the office early.</button></span></div><div class="bar2"><button class="btn chk" type="button">Check</button><button class="btn ghost shw" type="button" hidden>Show answers</button><span class="score" aria-live="polite"></span></div></div></section><section class="pane" id="p-g"><div data-ref="rules"><h2 class="sec"><span class="n">1</span>Third conditional. Grammar</h2><p class="say">We use the <b>third conditional</b> for the past that we cannot change. We imagine a different past and a different result. Often we feel regret.</p><div class="formula"><div class="part"><b>If</b><span class="lab">condition</span></div><span class="plus">+</span><div class="part"><b>had + V3</b><span class="lab">past perfect</span></div><span class="plus">,</span><div class="part"><b>would have + V3</b><span class="lab">result</span></div></div><div class="rule ok"><i>✓</i><span>If Marge <b>hadn't forgotten</b> her ticket, she <b>wouldn't have gone</b> back to the house.</span></div><div class="rule ok"><i>✓</i><span>If she <b>hadn't left</b> her keys on the table, she <b>wouldn't have had</b> to walk to her sister's house.</span></div><div class="rule ok"><i>✓</i><span>She <b>would have met</b> the new employee if she <b>had gone</b> to the cafeteria.</span></div><div class="rule ok"><i>✓</i><span>She <b>might have had</b> a better day if she <b>had stayed</b> in bed.</span></div><figure class="fig"><svg class="tl" viewBox="0 0 900 330" role="img" aria-label="Timeline: the second conditional is about now, the third conditional is about the past">
+<line x1="30" y1="160" x2="860" y2="160" stroke="#111" stroke-width="5"/>
+<path d="M880 160l-26-14v28z" fill="#111"/>
+<line x1="450" y1="148" x2="450" y2="172" stroke="#111" stroke-width="5"/>
+<text x="130" y="150" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="19" fill="#111">PAST</text>
+<text x="450" y="198" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="19" fill="#111">NOW</text>
+<text x="770" y="150" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="19" fill="#111">FUTURE</text>
+<rect x="250" y="14" width="400" height="104" rx="16" fill="#E5F6EC" stroke="#0A7B34" stroke-width="4"/>
+<text x="450" y="42" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="19" fill="#0A7B34">SECOND: imaginary now</text>
+<text x="450" y="72" text-anchor="middle" font-family="system-ui,sans-serif" font-size="18" fill="#111">If I had a car,</text>
+<text x="450" y="97" text-anchor="middle" font-family="system-ui,sans-serif" font-size="18" fill="#111">I would drive to work.</text>
+<line x1="450" y1="118" x2="450" y2="150" stroke="#0A7B34" stroke-width="4"/>
+<circle cx="450" cy="160" r="8" fill="#0A7B34"/>
+<rect x="30" y="224" width="440" height="96" rx="16" fill="#FDE9EC" stroke="#C4122F" stroke-width="4"/>
+<text x="250" y="252" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="19" fill="#C4122F">THIRD: impossible past</text>
+<text x="250" y="281" text-anchor="middle" font-family="system-ui,sans-serif" font-size="18" fill="#111">If I had left earlier,</text>
+<text x="250" y="306" text-anchor="middle" font-family="system-ui,sans-serif" font-size="18" fill="#111">I wouldn't have missed the bus.</text>
+<line x1="150" y1="224" x2="150" y2="172" stroke="#C4122F" stroke-width="4"/>
+<circle cx="150" cy="160" r="8" fill="#C4122F"/>
+<path d="M138 170l24 -20M162 170l-24 -20" stroke="#C4122F" stroke-width="0"/>
+</svg><figcaption>Second = imaginary now. Third = impossible past.</figcaption></figure><div class="exbox"><h3 class="exh">Second or third? The chart</h3><table class="v3"><tr><th></th><th>Second conditional</th><th>Third conditional</th></tr><tr><td class="v3c">Time</td><td class="big">now or future</td><td class="big">the past</td></tr><tr><td class="v3c">Situation</td><td class="big">imaginary or unlikely</td><td class="big">impossible: it already happened</td></tr><tr><td class="v3c">If-part</td><td class="big colG">past simple</td><td class="big colR">had + V3</td></tr><tr><td class="v3c">Result</td><td class="big colG">would + infinitive</td><td class="big colR">would have + V3</td></tr><tr><td class="v3c">Example</td><td class="big">If I had a car, I would drive to work.</td><td class="big">If I had had a car, I would have driven to work.</td></tr><tr><td class="v3c">Feeling</td><td class="big">&laquo;What if I had...?&raquo;</td><td class="big">&laquo;I regret it. Too late.&raquo;</td></tr></table></div><div class="tip" style="margin-top:14px"><h3>How to choose: two quick questions</h3><p><b>1.</b> Is it about the past, something that already happened? → <b>third</b>: <b>had + V3</b> in the if-part and <b>have</b> in the result.<br><b>2.</b> Is it about now or an imaginary situation? → <b>second</b>: past simple in the if-part, <b>would + infinitive</b> in the result.<br>Look for <b>had</b> + V3 and <b>have</b>: they mean the past.</p></div><div class="exbox" style="margin-top:14px"><h3 class="exh">Russian and English do not match</h3><table class="v3"><tr><th>По-русски</th><th>По-английски</th></tr><tr><td class="ru">Если бы у меня <b>была</b> машина (сейчас), я бы <b>ездил</b> на работу.</td><td>If I <b>had</b> a car, I <b>would drive</b> to work. <span class="colG">second</span></td></tr><tr><td class="ru">Если бы я вчера <b>не опоздал</b>, босс бы <b>не накричал</b>.</td><td>If I <b>hadn't been</b> late yesterday, my boss <b>wouldn't have shouted</b>. <span class="colR">third</span></td></tr></table><p class="ex-line">По-русски в обоих случаях «бы». По-английски нужно показать время: прошлое, которое нельзя изменить, это had + V3 и would have + V3.</p></div><div class="cheat" style="margin-top:14px"><div class="term"><h3>Common mistakes</h3><div class="rule no"><i>✗</i><span>If I <b>would have</b> known, I would have told you.</span></div><div class="rule ok"><i>✓</i><span>If I <b>had known</b>, I would have told you.</span></div><div class="rule no"><i>✗</i><span>If I had known, I would <b>told</b> you.</span></div><div class="rule ok"><i>✓</i><span>If I had known, I would <b>have told</b> you.</span></div><div class="rule no"><i>✗</i><span>If I <b>knew</b>, I would have told you. (wrong time)</span></div></div><div class="term"><h3>Contractions and word order</h3><div class="rule ok"><i>✓</i><span><b>hadn't</b> = had not. <b>wouldn't have</b> = would not have.</span></div><div class="rule ok"><i>✓</i><span><b>I'd</b> = I had <b>or</b> I would: If <b>I'd</b> known, <b>I'd</b> have told you.</span></div><div class="rule ok"><i>✓</i><span>Use a comma when the if-part comes first. No comma when it comes second.</span></div><div class="rule ok"><i>✓</i><span>The result can also be <b>could have</b> or <b>might have</b>: she might have caught the bus.</span></div></div></div><div class="exbox" style="margin-top:14px"><h3 class="exh">Past participles you need today</h3><div class="pt"><div><span><b>forget</b> → <b>forgotten</b></span><span class="ru">забыть</span></div><div><span><b>put</b> → <b>put</b></span><span class="ru">положить</span></div><div><span><b>catch</b> → <b>caught</b></span><span class="ru">поймать</span></div><div><span><b>be</b> → <b>been</b></span><span class="ru">быть</span></div><div><span><b>have</b> → <b>had</b></span><span class="ru">иметь</span></div><div><span><b>go</b> → <b>gone</b></span><span class="ru">идти</span></div><div><span><b>meet</b> → <b>met</b></span><span class="ru">встретить</span></div><div><span><b>buy</b> → <b>bought</b></span><span class="ru">купить</span></div><div><span><b>feel</b> → <b>felt</b></span><span class="ru">чувствовать</span></div><div><span><b>stay</b> → <b>stayed</b></span><span class="ru">остаться</span></div><div><span><b>shout</b> → <b>shouted</b></span><span class="ru">кричать</span></div><div><span><b>argue</b> → <b>argued</b></span><span class="ru">спорить</span></div></div></div></div><h2 class="sec"><span class="n">2</span>Practice</h2><div class="exbox" data-ex="Grammar Ex 1"><h3 class="exh">Grammar Ex 1</h3><p class="say">Marge's bad day. Use the words to write the missing part. Write one sentence part in the gap. Then tap Check.</p><div class="item" data-a="If she had not forgotten her bus ticket|If she hadn&#x27;t forgotten her bus ticket"><b>1.</b> <span class="cue">if / not / forget / bus ticket / not / have to / return home</span><span class="fr"><input type="text" class="gap wide" autocomplete="off" autocapitalize="off" spellcheck="false">, she wouldn&#x27;t have had to return home.</span></div><div class="item" data-a="she would not have forgotten them|she wouldn&#x27;t have forgotten them"><b>2.</b> <span class="cue">if / not / put / keys on table / not / forget them</span><span class="fr">If she hadn&#x27;t put her keys on the table, <input type="text" class="gap wide" autocomplete="off" autocapitalize="off" spellcheck="false">.</span></div><div class="item" data-a="She would not have been late|She wouldn&#x27;t have been late"><b>3.</b> <span class="cue">she / not late / if / catch / an earlier bus</span><span class="fr"><input type="text" class="gap wide" autocomplete="off" autocapitalize="off" spellcheck="false"> if she had caught an earlier bus.</span></div><div class="item" data-a="if he had not been in a bad mood|if he hadn&#x27;t been in a bad mood"><b>4.</b> <span class="cue">her boss / not / shout at her / if / not / be / bad mood</span><span class="fr">Her boss wouldn&#x27;t have shouted at her <input type="text" class="gap wide" autocomplete="off" autocapitalize="off" spellcheck="false">.</span></div><div class="item" data-a="they would not have argued in the office|they wouldn&#x27;t have argued in the office"><b>5.</b> <span class="cue">if / Marge / not late / they / not argue / in office</span><span class="fr">If Marge hadn&#x27;t been late, <input type="text" class="gap wide" autocomplete="off" autocapitalize="off" spellcheck="false">.</span></div><div class="item" data-a="Marge would have met the new worker|Marge would have met the new employee|Marge would have met a new worker|Marge would have met a new employee|She would have met the new worker|She would have met the new employee|She would have met a new worker|She would have met a new employee"><b>6.</b> <span class="cue">Marge / meet / new worker / if / go / to canteen</span><span class="fr"><input type="text" class="gap wide" autocomplete="off" autocapitalize="off" spellcheck="false"> if she had gone to the canteen.</span></div><div class="item" data-a="she would not have felt unwell|she wouldn&#x27;t have felt unwell|she would not have felt ill|she wouldn&#x27;t have felt ill"><b>7.</b> <span class="cue">if / not buy / hot dog / not / feel unwell</span><span class="fr">If she hadn&#x27;t bought the hot dog, <input type="text" class="gap wide" autocomplete="off" autocapitalize="off" spellcheck="false">.</span></div><div class="item" data-a="if she had stayed in bed all day|if she&#x27;d stayed in bed all day"><b>8.</b> <span class="cue">she / have / better day / if / stay / in bed all day!!!</span><span class="fr">She would have had a better day <input type="text" class="gap wide" autocomplete="off" autocapitalize="off" spellcheck="false">!!!</span></div><div class="bar2"><button class="btn chk" type="button">Check</button><button class="btn ghost shw" type="button" hidden>Show answers</button><span class="score" aria-live="polite"></span></div></div><div class="exbox" data-ex="Grammar Ex 2"><h3 class="exh">Grammar Ex 2</h3><p class="say">Second or third conditional? Tap the correct word. Then tap Check.</p><div class="item" data-a="Second"><b>1.</b> <b>If I had a car, I would drive to work.</b> <span class="opts gap"><button class="opt" type="button" data-v="Second">Second</button><button class="opt" type="button" data-v="Third">Third</button></span></div><div class="item" data-a="Third"><b>2.</b> <b>If I had known the answer, I would have told you.</b> <span class="opts gap"><button class="opt" type="button" data-v="Second">Second</button><button class="opt" type="button" data-v="Third">Third</button></span></div><div class="item" data-a="Third"><b>3.</b> <b>If she hadn&#x27;t missed the bus, she wouldn&#x27;t have been late.</b> <span class="opts gap"><button class="opt" type="button" data-v="Second">Second</button><button class="opt" type="button" data-v="Third">Third</button></span></div><div class="item" data-a="Second"><b>4.</b> <b>If he won the lottery, he would buy a motorcycle.</b> <span class="opts gap"><button class="opt" type="button" data-v="Second">Second</button><button class="opt" type="button" data-v="Third">Third</button></span></div><div class="item" data-a="Third"><b>5.</b> <b>If we had left earlier, we wouldn&#x27;t have missed the train.</b> <span class="opts gap"><button class="opt" type="button" data-v="Second">Second</button><button class="opt" type="button" data-v="Third">Third</button></span></div><div class="item" data-a="Second"><b>6.</b> <b>If I were you, I would apologize.</b> <span class="opts gap"><button class="opt" type="button" data-v="Second">Second</button><button class="opt" type="button" data-v="Third">Third</button></span></div><div class="item" data-a="Third"><b>7.</b> <b>If they had taken a taxi, they would have arrived on time.</b> <span class="opts gap"><button class="opt" type="button" data-v="Second">Second</button><button class="opt" type="button" data-v="Third">Third</button></span></div><div class="item" data-a="Second"><b>8.</b> <b>If my boss were nicer, I would enjoy my job.</b> <span class="opts gap"><button class="opt" type="button" data-v="Second">Second</button><button class="opt" type="button" data-v="Third">Third</button></span></div><div class="bar2"><button class="btn chk" type="button">Check</button><button class="btn ghost shw" type="button" hidden>Show answers</button><span class="score" aria-live="polite"></span></div></div><div class="exbox" data-ex="Grammar Ex 3"><h3 class="exh">Grammar Ex 3</h3><p class="say">Choose the correct form. Then tap Check.</p><div class="item" data-a="had heard"><b>1.</b> If I ____ the alarm, I wouldn&#x27;t have been late.<span class="opts gap stack"><button class="opt" type="button" data-v="had heard">had heard</button><button class="opt" type="button" data-v="heard">heard</button><button class="opt" type="button" data-v="would have heard">would have heard</button></span></div><div class="item" data-a="had studied"><b>2.</b> She would have passed the exam if she ____ harder.<span class="opts gap stack"><button class="opt" type="button" data-v="studied">studied</button><button class="opt" type="button" data-v="had studied">had studied</button><button class="opt" type="button" data-v="would study">would study</button></span></div><div class="item" data-a="had taken"><b>3.</b> If we ____ the map, we wouldn&#x27;t have gotten lost.<span class="opts gap stack"><button class="opt" type="button" data-v="took">took</button><button class="opt" type="button" data-v="had taken">had taken</button><button class="opt" type="button" data-v="would have taken">would have taken</button></span></div><div class="item" data-a="hadn&#x27;t been"><b>4.</b> They wouldn&#x27;t have argued if he ____ in a bad mood.<span class="opts gap stack"><button class="opt" type="button" data-v="wasn&#x27;t">wasn&#x27;t</button><button class="opt" type="button" data-v="hadn&#x27;t been">hadn&#x27;t been</button><button class="opt" type="button" data-v="wouldn&#x27;t be">wouldn&#x27;t be</button></span></div><div class="item" data-a="would have bought"><b>5.</b> If I had saved money, I ____ a better phone.<span class="opts gap stack"><button class="opt" type="button" data-v="would buy">would buy</button><button class="opt" type="button" data-v="would have bought">would have bought</button><button class="opt" type="button" data-v="had bought">had bought</button></span></div><div class="item" data-a="would have called"><b>6.</b> He ____ you if he had known.<span class="opts gap stack"><button class="opt" type="button" data-v="would call">would call</button><button class="opt" type="button" data-v="had called">had called</button><button class="opt" type="button" data-v="would have called">would have called</button></span></div><div class="bar2"><button class="btn chk" type="button">Check</button><button class="btn ghost shw" type="button" hidden>Show answers</button><span class="score" aria-live="polite"></span></div></div><div class="exbox" data-ex="Grammar Ex 4"><h3 class="exh">Grammar Ex 4</h3><p class="say">Each sentence has one mistake. Write the correct sentence. Then tap Check.</p><div class="item" data-a="If I had known, I would have helped"><b>1.</b> <span class="cue">If I would have known, I would have helped.</span><input type="text" class="gap wide" style="width:100%" autocomplete="off" autocapitalize="off" spellcheck="false"></div><div class="item" data-a="She would not have been late if she had caught an earlier bus|She wouldn&#x27;t have been late if she had caught an earlier bus"><b>2.</b> <span class="cue">She wouldn&#x27;t have been late if she would have caught an earlier bus.</span><input type="text" class="gap wide" style="width:100%" autocomplete="off" autocapitalize="off" spellcheck="false"></div><div class="item" data-a="If he had not eaten the hot dog, he would not have felt ill|If he had not eaten the hot dog, he wouldn&#x27;t have felt ill|If he hadn&#x27;t eaten the hot dog, he would not have felt ill|If he hadn&#x27;t eaten the hot dog, he wouldn&#x27;t have felt ill"><b>3.</b> <span class="cue">If he hadn&#x27;t ate the hot dog, he wouldn&#x27;t have felt ill.</span><input type="text" class="gap wide" style="width:100%" autocomplete="off" autocapitalize="off" spellcheck="false"></div><div class="item" data-a="If we had left earlier, we would not have missed the train|If we had left earlier, we wouldn&#x27;t have missed the train"><b>4.</b> <span class="cue">If we had left earlier, we wouldn&#x27;t have miss the train.</span><input type="text" class="gap wide" style="width:100%" autocomplete="off" autocapitalize="off" spellcheck="false"></div><div class="bar2"><button class="btn chk" type="button">Check</button><button class="btn ghost shw" type="button" hidden>Show answers</button><span class="score" aria-live="polite"></span></div></div></section><section class="pane" id="p-s"><h2 class="sec"><span class="n">1</span>Speaking</h2><div class="exbox" data-ex="Speaking Ex 1"><h3 class="exh">Speaking Ex 1</h3><p class="say">Write two third-conditional sentences for each card. Write first, then say your sentences to your teacher.</p><div class="tip" style="margin-bottom:10px"><h3>Example</h3><p>I did not study, so I failed the test.<br>→ If I <b>had studied</b>, I <b>wouldn't have failed</b> the test.</p></div><div class="item"><b>Card A.</b> <span class="cue">Dan stayed up all night playing games. He fell asleep during his exam.</span><textarea class="wr" style="min-height:76px" placeholder="If ..."></textarea></div><div class="item"><b>Card B.</b> <span class="cue">Lena did not take an umbrella. A bus splashed her with dirty water.</span><textarea class="wr" style="min-height:76px" placeholder="If ..."></textarea></div><div class="item"><b>Card C.</b> <span class="cue">Max sold his guitar to buy sneakers. Now he regrets it.</span><textarea class="wr" style="min-height:76px" placeholder="If ..."></textarea></div><div class="item"><b>Card D.</b> <span class="cue">Marge ate a hot dog from a street stand. She felt terrible.</span><textarea class="wr" style="min-height:76px" placeholder="If ..."></textarea></div></div></section><section class="pane" id="p-c"><h2 class="sec"><span class="n">1</span>Cool-down</h2><div class="exbox" data-ex="Cool-down Ex 1"><h3 class="exh">Cool-down Ex 1</h3><p class="say">Quick check. Choose the correct answer. Then tap Check.</p><div class="item" data-a="were"><b>1.</b> If I ____ rich, I would buy an island.<span class="opts gap stack"><button class="opt" type="button" data-v="were">were</button><button class="opt" type="button" data-v="had been">had been</button><button class="opt" type="button" data-v="would be">would be</button></span></div><div class="item" data-a="had been"><b>2.</b> If I ____ rich, I would have bought an island.<span class="opts gap stack"><button class="opt" type="button" data-v="had been">had been</button><button class="opt" type="button" data-v="were">were</button><button class="opt" type="button" data-v="would have been">would have been</button></span></div><div class="item" data-a="had left"><b>3.</b> She would have caught the bus if she ____ earlier.<span class="opts gap stack"><button class="opt" type="button" data-v="left">left</button><button class="opt" type="button" data-v="had left">had left</button><button class="opt" type="button" data-v="would leave">would leave</button></span></div><div class="item" data-a="had taken"><b>4.</b> If we ____ a taxi, we would have arrived on time.<span class="opts gap stack"><button class="opt" type="button" data-v="took">took</button><button class="opt" type="button" data-v="had taken">had taken</button><button class="opt" type="button" data-v="would take">would take</button></span></div><div class="item" data-a="If I had had a car, I would have driven to work."><b>5.</b> Which sentence is about the past that cannot change?<span class="opts gap stack"><button class="opt" type="button" data-v="If I had a car, I would drive to work.">If I had a car, I would drive to work.</button><button class="opt" type="button" data-v="If I had had a car, I would have driven to work.">If I had had a car, I would have driven to work.</button><button class="opt" type="button" data-v="If I have a car, I will drive to work.">If I have a car, I will drive to work.</button></span></div><div class="bar2"><button class="btn chk" type="button">Check</button><button class="btn ghost shw" type="button" hidden>Show answers</button><span class="score" aria-live="polite"></span></div></div><div class="exbox" data-ex="Cool-down Ex 2"><h3 class="exh">Cool-down Ex 2</h3><p class="say">Tick what you can do now.</p><label class="item can"><input type="checkbox" class="cb"><span>I can talk about the past I cannot change: If + had + V3, would have + V3.</span></label><label class="item can"><input type="checkbox" class="cb"><span>I can tell the second conditional from the third conditional.</span></label><label class="item can"><input type="checkbox" class="cb"><span>I know: never would in the if-part.</span></label><label class="item can"><input type="checkbox" class="cb"><span>I know the 10 new words from today.</span></label></div><div class="tip" style="margin-top:14px"><h3>Homework preview</h3><p>Your homework will review the third conditional and today's 10 words. The longer writing task will be in the homework.</p></div><div class="sendbar"><b>Done? Copy your answers and send them to your teacher.</b><input id="who" placeholder="Your name" autocomplete="off"><button class="btn" id="copy" type="button">Copy my answers</button><span class="sendmsg" id="sendmsg" aria-live="polite"></span><textarea id="out" class="wr" readonly hidden style="min-height:180px"></textarea></div></section>
+</div>
+<script>
+
+
+const SEND_URL='',SEND_KEY='1UyadeX9EmjBG7wxAyQ';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+let ST={v:{}},storeOK=true;
+const STORE='esl:'+document.title;
+try{ST=JSON.parse(localStorage.getItem(STORE))||{v:{}}}catch(e){storeOK=false}
+ST.v=ST.v||{};ST.pending=ST.pending||[];
+function save(){if(!storeOK)return;try{localStorage.setItem(STORE,JSON.stringify(ST))}catch(e){storeOK=false}}
+const norm=s=>s.toLowerCase().replace(/[’`]/g,"'").replace(/[.,!?]/g,'').replace(/\s+/g,' ').trim();
+function val(g){
+  if(g.matches('.opts'))return g.dataset.value||'';
+  if(g.matches('.slot')){const c=g.querySelector('.chip');return c?c.dataset.w:''}
+  if(g.matches('input.cb'))return g.checked?'yes':'';
+  return g.value||'';
+}
+function reset(it){if(!it)return;it.classList.remove('ok','no');const a=$('.ans',it);if(a)a.remove()}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* labels */
+$$('.exbox').forEach(ex=>$$('.item',ex).forEach((it,i)=>{
+  it.dataset.n=i+1;
+  $$('.gap,textarea.wr,input.cb',it).forEach((g,j)=>{g.dataset.label=ex.dataset.ex+'.'+(i+1)+'.'+(j+1)});
+}));
+
+/* photos */
+
+/* tabs */
+function showTab(k,scroll){
+  const t=$('.tab[data-p="'+k+'"]')||$('.tab');
+  $$('.tab').forEach(x=>x.classList.toggle('on',x===t));
+  $$('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+t.dataset.p));
+  ST.tab=t.dataset.p;save();
+  if(scroll)window.scrollTo({top:Math.max(0,$('#tabs').offsetTop-10)});
+}
+$$('.tab').forEach(t=>t.addEventListener('click',()=>showTab(t.dataset.p,true)));
+
+/* curtain */
+const grab=$('#grab'),cur=$('#curtain'),scrim=$('#scrim'),cbody=$('#cbody'),cfoot=$('#cfoot');
+let lastSeg='words',justDragged=false;
+function fill(seg){
+  lastSeg=seg;cbody.innerHTML='';
+  const src=document.querySelector('[data-ref="'+seg+'"]');
+  if(src){const c=src.cloneNode(true);c.removeAttribute('data-ref');c.hidden=false;c.style.display='';$$('[id]',c).forEach(n=>n.removeAttribute('id'));cbody.appendChild(c)}
+  cbody.scrollTop=0;
+  $$('.seg').forEach(b=>b.classList.toggle('on',b.dataset.seg===seg));
+}
+function setOpen(o){
+  cur.classList.toggle('open',o);scrim.classList.toggle('open',o);
+  grab.setAttribute('aria-expanded',o);
+  document.body.style.overflow=o?'hidden':'';
+  if(o)fill(lastSeg);
+}
+$$('.seg').forEach(b=>b.addEventListener('click',()=>fill(b.dataset.seg)));
+scrim.addEventListener('click',()=>setOpen(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false)});
+[grab,cfoot].forEach(h=>h.addEventListener('click',()=>{if(justDragged)return;setOpen(!cur.classList.contains('open'))}));
+function dragHandle(h){
+  let y0=null,startOpen=false,moved=0;
+  h.addEventListener('pointerdown',e=>{
+    y0=e.clientY;startOpen=cur.classList.contains('open');moved=0;
+    if(!startOpen)fill(lastSeg);
+    cur.classList.add('drag');
+    try{h.setPointerCapture(e.pointerId)}catch(_){}
+  });
+  h.addEventListener('pointermove',e=>{
+    if(y0===null)return;
+    const dy=e.clientY-y0;moved=Math.max(moved,Math.abs(dy));
+    if(moved<6)return;
+    const H=cur.offsetHeight;
+    let off=startOpen?Math.min(0,dy):dy-H;
+    off=Math.max(-H,Math.min(0,off));
+    cur.style.transform='translateY('+off+'px)';
+    scrim.style.opacity=String(1+off/H);
+  });
+  const end=e=>{
+    if(y0===null)return;
+    const dy=e.clientY-y0;
+    cur.classList.remove('drag');cur.style.transform='';scrim.style.opacity='';
+    if(moved>=6){
+      justDragged=true;setTimeout(()=>{justDragged=false},0);
+      if(startOpen)setOpen(!(dy<-60));else setOpen(dy>60);
+    }else if(!startOpen){cur.classList.remove('open')}
+    y0=null;
+  };
+  h.addEventListener('pointerup',end);h.addEventListener('pointercancel',end);
+}
+dragHandle(grab);dragHandle(cfoot);
+
+$$('.opts.stack').forEach(g=>shuffle($$('.opt',g)).forEach(x=>g.appendChild(x)));
+/* choices */
+$$('.opts.gap').forEach(g=>$$('.opt',g).forEach(b=>b.addEventListener('click',()=>{
+  $$('.opt',g).forEach(x=>x.classList.remove('on'));b.classList.add('on');g.dataset.value=b.dataset.v||b.textContent;
+  reset(g.closest('.item'));
+})));
+$$('select.gap,input.gap').forEach(g=>['input','change'].forEach(t=>g.addEventListener(t,()=>reset(g.closest('.item')))));
+
+/* word banks, drag and tap */
+let sel=null,drag=null;
+$$('.exbox').forEach(ex=>{
+  const bank=$('.bank',ex);
+  if(bank){
+    shuffle($$('.chip',bank)).forEach(c=>bank.appendChild(c));
+    const put=(s,c)=>{
+      const from=c.parentElement.closest('.item');
+      const o=$('.chip',s);if(o&&o!==c)bank.appendChild(o);
+      s.appendChild(c);c.classList.remove('sel');sel=null;
+      reset(s.closest('.item'));if(from)reset(from);
+    };
+    ex._put=put;
+    $$('.chip',ex).forEach(c=>{
+      c.draggable=true;
+      c.addEventListener('dragstart',()=>{drag=c});
+      c.addEventListener('click',e=>{
+        e.stopPropagation();
+        if(c.parentElement.classList.contains('slot')){const it=c.closest('.item');bank.appendChild(c);c.classList.remove('sel');sel=null;reset(it);return}
+        if(sel===c){c.classList.remove('sel');sel=null;return}
+        if(sel)sel.classList.remove('sel');
+        sel=c;c.classList.add('sel');
+      });
+    });
+    bank.addEventListener('dragover',e=>e.preventDefault());
+    bank.addEventListener('drop',e=>{e.preventDefault();if(drag){const it=drag.closest('.item');bank.appendChild(drag);reset(it)}});
+    $$('.slot',ex).forEach(s=>{
+      s.addEventListener('dragover',e=>{e.preventDefault();s.classList.add('over')});
+      s.addEventListener('dragleave',()=>s.classList.remove('over'));
+      s.addEventListener('drop',e=>{e.preventDefault();s.classList.remove('over');if(drag)put(s,drag)});
+      s.addEventListener('click',()=>{if(sel)put(s,sel)});
+    });
+  }
+  /* self-check */
+  const chk=$('.chk',ex);if(!chk)return;
+  const shw=$('.shw',ex),score=$('.score',ex);
+  chk.addEventListener('click',()=>{
+    let ok=0,blank=0;const items=$$('.item[data-a]',ex);
+    items.forEach(it=>{
+      reset(it);
+      const ans=it.dataset.a.split(';');let good=true,empty=false;
+      $$('.gap',it).forEach((g,i)=>{
+        const v=norm(val(g));
+        if(!v){empty=true;good=false;return}
+        if(!(ans[i]||'').split('|').map(norm).includes(v))good=false;
+      });
+      it.classList.add(good?'ok':'no');
+      if(good)ok++;if(empty)blank++;
+    });
+    score.textContent=ok+' / '+items.length+(blank?' · '+blank+' blank':'');
+    score.classList.toggle('perfect',ok===items.length);
+    shw.hidden=ok===items.length;
+  });
+  shw.addEventListener('click',()=>{
+    $$('.item.no',ex).forEach(it=>{
+      if($('.ans',it))return;
+      const d=document.createElement('div');d.className='ans';
+      d.textContent='✓ '+it.dataset.a.split(';').map(a=>a.split('|')[0]).join(' · ');
+      it.appendChild(d);
+    });
+  });
+});
+
+/* restore saved answers */
+$$('[data-label]').forEach(g=>{
+  const v=ST.v[g.dataset.label];if(!v)return;
+  if(g.matches('.opts')){g.dataset.value=v;$$('.opt',g).forEach(b=>b.classList.toggle('on',(b.dataset.v||b.textContent)===v))}
+  else if(g.matches('.slot')){const ex=g.closest('.exbox');const c=$$('.chip',ex).find(x=>x.dataset.w===v);if(c&&ex._put)ex._put(g,c)}
+  else if(g.matches('input.cb')){g.checked=true}
+  else g.value=v;
+});
+if(ST.name)$('#who').value=ST.name;
+showTab(ST.tab||'w',false);
+
+/* autosave */
+function collectState(){$$('[data-label]').forEach(g=>{ST.v[g.dataset.label]=val(g)});ST.name=$('#who').value;save()}
+let tm=null;function later(){clearTimeout(tm);tm=setTimeout(collectState,200)}
+['click','input','change','drop'].forEach(t=>document.addEventListener(t,later,true));
+addEventListener('pagehide',collectState);
+document.addEventListener('visibilitychange',collectState);
+
+/* send to teacher */
+function payload(){
+  const answers={},scores=[];
+  $$('.exbox').forEach(ex=>{
+    $$('.item:not(.talk)',ex).forEach(it=>{
+      const a=$$('[data-label]',it).map(val).join(' | ').replace(/^(\s*\|\s*)*$/,'');
+      answers[ex.dataset.ex+'.'+it.dataset.n]={a:a,r:it.classList.contains('ok')?'ok':it.classList.contains('no')?'no':''};
+    });
+    const sc=$('.score',ex);if(sc&&sc.textContent)scores.push(ex.dataset.ex+' '+sc.textContent);
+  });
+  return {k:SEND_KEY,sid:Date.now().toString(36)+Math.random().toString(36).slice(2,6),student:$('#who').value.trim(),lesson:document.title,scores:scores.join('; '),answers:answers};
+}
+async function flush(){
+  if(!SEND_URL||!ST.pending.length)return true;
+  while(ST.pending.length){
+    try{
+      await fetch(SEND_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(ST.pending[0]),keepalive:true});
+      ST.pending.shift();save();
+    }catch(e){return false}
+  }
+  return true;
+}
+function plain(p){
+  const l=['From: '+(p.student||'(no name)'),p.lesson];
+  Object.keys(p.answers).forEach(k=>l.push(k+': '+(p.answers[k].a||'____')));
+  if(p.scores)l.push('Scores: '+p.scores);
+  return l.join('\n');
+}
+const msg=$('#sendmsg');
+function copyText(t){
+  if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(t);
+  const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy')}catch(e){}ta.remove();return Promise.resolve();
+}
+$('#copy').addEventListener('click',async()=>{
+  collectState();
+  const t=plain(payload());const out=$('#out');
+  let ok=false;
+  try{await copyText(t);ok=true}catch(e){}
+  out.value=t;out.hidden=false;
+  msg.textContent=ok?'Скопировано. Вставь в чат с учителем и отправь. Если не вставляется, скопируй текст ниже вручную.':'Не получилось скопировать сам. Выдели текст ниже, скопируй и отправь учителю.';
+});
+addEventListener('online',()=>{flush()});
+flush();
+
+
+if(!storeOK){const n=$('#nostore');if(n)n.hidden=false}
+
+
+</script>
+</body></html>

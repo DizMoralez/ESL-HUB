@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Review: Words and Grammar</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;800&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#111;font:17px/1.55 'Atkinson Hyperlegible',system-ui,sans-serif}
+h1,h2{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.2;margin:0 0 10px}h2{font-size:1.2rem;color:#c8102e}
+#top{position:sticky;top:0;background:#111;z-index:5}#pull{width:100%;border:0;background:#c8102e;color:#fff;font:700 14px inherit;padding:7px;touch-action:none}
+nav{display:flex;gap:4px;overflow-x:auto;padding:8px;max-width:760px;margin:0 auto}nav button{flex:none;border:2px solid #fff;background:none;color:#fff;border-radius:99px;padding:6px 13px;font:700 15px inherit}nav button.on{background:#0b7a3b;border-color:#0b7a3b}
+main{max-width:760px;margin:0 auto;padding:18px 14px 60px}section{display:none}section.on{display:block}
+.card{border:2px solid #111;border-radius:12px;padding:16px;margin:0 0 16px}.rule{border:3px solid #0b7a3b;border-radius:10px;padding:12px 14px;margin:12px 0}.warn{border-color:#c8102e}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #111;padding:6px 8px;text-align:left}th{background:#111;color:#fff}.scroll{overflow-x:auto}li{margin:0 0 12px}
+textarea{width:100%;min-height:52px;border:2px solid #777;border-radius:8px;padding:8px;font:inherit;margin-top:4px}
+.btn{border:0;background:#111;color:#fff;border-radius:8px;padding:10px 18px;font:700 16px inherit}
+.opt{border:2px solid #111;background:#fff;color:#111;border-radius:7px;padding:2px 10px;margin:2px;font:inherit}.opt.sel{background:#111;color:#fff}
+.chip{border:2px solid #0b7a3b;background:#fff;color:#111;border-radius:99px;padding:5px 13px;margin:3px;font:700 15px inherit}.chip.sel{background:#0b7a3b;color:#fff}
+.slot{display:inline-block;min-width:130px;border:2px dashed #555;border-radius:7px;padding:0 8px;text-align:center}
+.ok{background:#0b7a3b!important;border-color:#0b7a3b!important;color:#fff!important}.no{background:#c8102e!important;border-color:#c8102e!important;color:#fff!important}.score{font-weight:700;margin-left:10px}
+#curtain{position:fixed;inset:0 0 auto 0;max-height:85vh;overflow:auto;background:#fff;border-bottom:6px solid #c8102e;padding:16px;z-index:10;transform:translateY(-110%);transition:transform .25s}#curtain.open{transform:none}#curtain>div{max-width:760px;margin:0 auto}
+</style></head><body>
+<div id="curtain"><div><button class="btn" id="close">Close ▲</button><div id="peek"></div></div></div>
+<div id="top"><button id="pull">▼ Pull down: words and rules</button><nav id="nav"></nav></div><main>
+<section data-tab="Welcome"><h1>Review: Words and Grammar</h1><div class="card"><h2>Today</h2><ul><li><b>Words</b> from the last lesson</li><li><b>Grammar:</b> pronouns, as / than, was / were / did</li></ul></div>
+<div class="rule warn"><b>Open this page in Safari or Chrome</b>, not in the Telegram browser.</div><div class="rule"><b>At the end, copy your answers</b> and <b>send them to your teacher</b>.</div></section>
+<section data-tab="Vocabulary"><div class="card" id="words"><h2>Wordlist</h2><table><tr><td><b>hit</b></td><td>ударить</td></tr><tr><td><b>take a walk</b></td><td>пройтись</td></tr><tr><td><b>maybe</b></td><td>может быть</td></tr><tr><td><b>scarf</b></td><td>шарф</td></tr><tr><td><b>headscarf</b></td><td>головной платок</td></tr><tr><td><b>oversleep (overslept)</b></td><td>проспать</td></tr><tr><td><b>postpone</b></td><td>отложить</td></tr><tr><td><b>schedule</b></td><td>расписание</td></tr><tr><td><b>reschedule</b></td><td>перенести</td></tr><tr><td><b>exhausted</b></td><td>измотанный</td></tr><tr><td><b>breath</b></td><td>дыхание, вдох</td></tr><tr><td><b>feedback</b></td><td>обратная связь</td></tr><tr><td><b>review</b></td><td>отзыв</td></tr><tr><td><b>responsibility</b></td><td>ответственность</td></tr><tr><td><b>annoying</b></td><td>бесячий</td></tr><tr><td><b>leave</b></td><td>уволиться, уйти</td></tr></table></div>
+<div class="card" data-name="Vocabulary Ex 1"><h2>Vocabulary Ex 1. Explain the words in English.</h2><ol><li><b>schedule</b><textarea></textarea></li><li><b>maybe</b><textarea></textarea></li><li><b>responsibility</b><textarea></textarea></li><li><b>feedback</b><textarea></textarea></li><li><b>review</b><textarea></textarea></li><li><b>annoying</b><textarea></textarea></li><li><b>exhausted</b><textarea></textarea></li><li><b>postpone</b><textarea></textarea></li><li><b>reschedule</b><textarea></textarea></li><li><b>headscarf</b><textarea></textarea></li></ol></div>
+<div class="card"><h2>Vocabulary Ex 2. Complete the sentences.</h2><p>Drag a word to a gap, or tap the word and then tap the gap.</p><div id="bank"></div><ol id="gaps"></ol><button class="btn" data-check="gap">Check</button><span class="score" id="s-gap"></span></div>
+<div class="card"><h2>Vocabulary Ex 3. Choose the right word.</h2><ol id="v3"></ol><button class="btn" data-check="v3">Check</button><span class="score" id="s-v3"></span></div></section>
+<section data-tab="Grammar"><div class="card" id="rules"><h2>Reminder. Grammar</h2>
+<div class="rule scroll"><table><tr><th>I</th><th>me</th><th>my</th><th>mine</th></tr><tr><td>you</td><td>you</td><td>your</td><td>yours</td></tr><tr><td>he</td><td>him</td><td>his</td><td>his</td></tr><tr><td>she</td><td>her</td><td>her</td><td>hers</td></tr><tr><td>we</td><td>us</td><td>our</td><td>ours</td></tr><tr><td>they</td><td>them</td><td>their</td><td>theirs</td></tr></table></div>
+<div class="rule"><b>-er / more … than</b>: Tea is cheaper <b>than</b> coffee.<br><b>not as … as</b>: Tea isn't <b>as</b> strong <b>as</b> coffee.</div>
+<div class="rule"><b>was / were</b> + adjective or place: I <b>was</b> tired.<br><b>did</b> + verb: <b>Did</b> you sleep?</div></div>
+<div class="card"><h2>Grammar Ex 1. Choose the right word.</h2><ol id="g1"></ol><button class="btn" data-check="g1">Check</button><span class="score" id="s-g1"></span></div></section>
+<section data-tab="Cool-down"><div class="card" data-name="Cool-down"><h2>Cool-down. Write about your way to work.</h2><ol><li>Use <b>than</b>.<textarea></textarea></li><li>Use <b>not as … as</b>.<textarea></textarea></li><li>Use <b>if</b>.<textarea></textarea></li></ol></div>
+<button class="btn" id="copy">Copy my answers</button><span class="score" id="copied"></span><textarea id="out" hidden readonly rows="12"></textarea></section></main>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const KEY='review-2026-12-03';let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const secs=$$('section');function show(i){secs.forEach((s,j)=>s.classList.toggle('on',i===j));$$('#nav button').forEach((b,j)=>b.classList.toggle('on',i===j));S.tab=i;save();scrollTo(0,0)}
+secs.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.dataset.tab;b.onclick=()=>show(i);$('#nav').appendChild(b)});
+$$('textarea:not(#out)').forEach((t,i)=>{t.value=S['t'+i]||'';t.oninput=()=>{S['t'+i]=t.value;save()}});
+const CH={v3:["It's pouring. Let's {postpone|oversleep} the picnic.", "I wrote a one-star {review|feedback} online.", "My manager gave me some useful {feedback|breath}.", "Let me check my {schedule|scarf} first.", "Locking the door at night is my {responsibility|review}.", "I don't know where he is. {Maybe|Annoying} he's at home.", "Set two alarms, or you will {oversleep|overslept}.", "I ran upstairs, and now I'm out of {breath|review}.", "She wants to {leave|hit} her job in the spring.", "Careful! Don't {hit|schedule} that parked car."],g1:["Aliya called, but I didn't hear {her|she}.", "This desk isn't mine. It's {theirs|their}.", "My coffee isn't as strong {as|than} yours.", "The bus is slower {than|as} the metro.", "{Were|Did} you at home last night?", "I {didn't|wasn't} see your message.", "{Was|Did} your boss angry?", "We love {our|ours} new office.", "Can you help {me|I}?", "They {weren't|didn't} at the party."]};S.ord=S.ord||{};
+for(const id in CH)CH[id].forEach((line,n)=>{const li=document.createElement('li');li.innerHTML=line.replace(/\{([^}]+)\}/,(m,o)=>{const w=o.split('|'),k=id+n;S.ord[k]=S.ord[k]||mix(w);return '<span class="grp" data-k="'+k+'" data-a="'+w[0]+'">'+S.ord[k].map(x=>'<button class="opt">'+x+'</button>').join(' ')+'</span>'});$('#'+id).appendChild(li)});
+$$('.grp').forEach(g=>[...g.children].forEach(b=>{if(S[g.dataset.k]===b.textContent)b.classList.add('sel');b.onclick=()=>{[...g.children].forEach(x=>x.classList.remove('sel','ok','no'));b.classList.add('sel');S[g.dataset.k]=b.textContent;save()}}));
+const GAP=[["A truck ", " our gate last night.", "hit"], ["After dinner, we ", " in the park.", "took a walk"], ["She covered her hair with a ", ".", "headscarf"], ["He wrapped a long ", " around his neck.", "scarf"], ["I ", " and missed breakfast.", "overslept"], ["I can't come at three. Can we ", " for five?", "reschedule"], ["We cleaned all day, and now we're ", ".", "exhausted"], ["Take a deep ", " and tell me what happened.", "breath"], ["He hates his job, so he wants to ", ".", "leave"], ["That car alarm is so ", "!", "annoying"]];S.bank=S.bank||mix(GAP.map(g=>g[2]));S.gap=S.gap||{};let picked=null;
+function place(i,w){for(const k in S.gap)if(S.gap[k]===w)delete S.gap[k];S.gap[i]=w;picked=null;save();draw()}
+function draw(){const used=Object.values(S.gap),bank=$('#bank');bank.innerHTML='';S.bank.filter(w=>!used.includes(w)).forEach(w=>{const c=document.createElement('button');c.className='chip'+(picked===w?' sel':'');c.textContent=w;c.draggable=true;c.onclick=()=>{picked=picked===w?null:w;draw()};c.ondragstart=e=>e.dataTransfer.setData('text',w);bank.appendChild(c)});
+const ol=$('#gaps');ol.innerHTML='';GAP.forEach((g,i)=>{const li=document.createElement('li'),s=document.createElement('span');s.className='slot';s.textContent=S.gap[i]||' ';s.onclick=()=>{if(picked)place(i,picked);else if(S.gap[i]){delete S.gap[i];save();draw()}};s.ondragover=e=>e.preventDefault();s.ondrop=e=>{e.preventDefault();const w=e.dataTransfer.getData('text');if(S.bank.includes(w))place(i,w)};li.append(g[0],s,g[1]);ol.appendChild(li)})}
+draw();save();
+$$('[data-check]').forEach(btn=>btn.onclick=()=>{const id=btn.dataset.check;let n=0,t=0;const mark=(el,ok)=>{el.classList.remove('ok','no');el.classList.add(ok?'ok':'no');if(ok)n++};
+if(id==='gap')$$('.slot').forEach((s,i)=>{t++;mark(s,S.gap[i]===GAP[i][2])});else $$('#'+id+' .grp').forEach(g=>{t++;const s=g.querySelector('.sel');if(s)mark(s,s.textContent===g.dataset.a)});$('#s-'+id).textContent=n+' / '+t});
+['words','rules'].forEach(id=>{const c=$('#'+id).cloneNode(true);c.removeAttribute('id');$('#peek').appendChild(c)});
+const cur=$('#curtain');let y=null;$('#pull').onclick=()=>cur.classList.add('open');$('#close').onclick=()=>cur.classList.remove('open');
+$('#pull').ontouchstart=e=>y=e.touches[0].clientY;$('#pull').ontouchmove=e=>{if(y!==null&&e.touches[0].clientY-y>25)cur.classList.add('open')};
+$('#copy').onclick=()=>{let o='Review: Words and Grammar\n';const add=(n,a)=>o+='\n'+n+'\n'+a.map((v,i)=>(i+1)+'. '+(v||'____')).join('\n')+'\n';
+const area=n=>add(n,[...document.querySelectorAll('[data-name="'+n+'"] textarea')].map(a=>a.value));
+area('Vocabulary Ex 1');add('Vocabulary Ex 2',GAP.map((g,i)=>S.gap[i]));add('Vocabulary Ex 3',CH.v3.map((x,i)=>S['v3'+i]));add('Grammar Ex 1',CH.g1.map((x,i)=>S['g1'+i]));area('Cool-down');
+const out=$('#out'),fail=()=>{out.hidden=false;out.value=o;out.select();$('#copied').textContent='Select the text below and copy it.'};
+if(navigator.clipboard)navigator.clipboard.writeText(o).then(()=>$('#copied').textContent='Copied!',fail);else fail()};
+show(S.tab||0);
+</script></body></html>

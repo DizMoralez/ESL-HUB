@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Lesson: How Much Water Do You Need?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--cream:#FBF6EC;--white:#fff;--brown:#7A5230;--brown-d:#5B3B20;--line:#E6DAC6;--soft:#F3EADA;--ink:#2E2418;--water:#6FB3CC;--water-l:#E3F1F6}
+*{box-sizing:border-box}
+body{margin:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));background:var(--cream);color:var(--ink);font-family:'Atkinson Hyperlegible',system-ui,sans-serif;font-size:18px;line-height:1.5}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;color:var(--brown-d);margin:0 0 .4em}
+header{padding:24px 0 8px;max-width:860px;margin:0 auto}
+header h1{font-size:1.6rem}
+header p{margin:0;color:#6b5a46}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--cream);z-index:5;border-bottom:1px solid var(--line)}
+.tabs{max-width:860px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:10px 0}
+.tab{border:1px solid var(--line);background:var(--white);color:var(--brown-d);border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
+.tab small{font-weight:400;color:#8a7760;margin-left:4px}
+.tab.on{background:var(--brown);color:#fff;border-color:var(--brown)}
+.tab.on small{color:#f0e2cf}
+main{max-width:860px;margin:0 auto;padding:16px 0 60px}
+section{display:none}section.on{display:block}
+.card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:0 0 16px}
+.card h3{font-size:1.1rem}
+.card .ins{margin:0 0 12px;color:#4b3d2d}
+.card.rem{background:var(--soft)}
+.card h4{font-family:'Bricolage Grotesque',system-ui,sans-serif;color:var(--brown-d);margin:14px 0 4px;font-size:1rem}
+ul{margin:.3em 0 .3em 1.2em;padding:0}
+li{margin:.25em 0}
+.wrap{overflow-x:auto;margin:8px 0}
+table{border-collapse:collapse;width:100%;background:var(--white);border-radius:10px;overflow:hidden}
+th,td{padding:7px 9px;border:1px solid var(--line);text-align:left;vertical-align:top;font-size:.95rem}
+th{background:var(--brown);color:#fff;font-family:'Bricolage Grotesque',system-ui,sans-serif}
+td.k{font-weight:700;color:var(--brown-d);background:#fbf7ee}
+.words td:first-child{width:38%;font-weight:700;color:var(--brown-d);text-align:center}
+.words td:first-child .pr{display:block;font-weight:400;color:#6b5a46;font-size:.85rem}
+.words td:first-child .pr b{color:var(--brown-d)}
+.ok{color:#2f6b3a;font-weight:700}
+.no{color:#a33b2b;font-weight:700}
+.box{border-left:5px solid var(--brown);background:var(--white);border-radius:8px;padding:8px 12px;margin:10px 0}
+.item{display:flex;gap:10px;align-items:baseline;margin:12px 0}
+.num{font-weight:700;color:var(--brown);min-width:1.6em}
+.line,.item{min-width:0}
+.line{flex:1}
+input[type=text],textarea{font:inherit;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;background:#fffdf9;color:var(--ink)}
+input[type=text]:focus,textarea:focus{outline:2px solid var(--brown);border-color:var(--brown)}
+.gap{width:9.5em;text-align:center;margin:0 3px;padding:3px 6px}
+.full{width:100%}
+textarea{width:100%;min-height:58px;resize:vertical}
+.bank{display:flex;flex-wrap:wrap;gap:8px;background:var(--soft);border:1px dashed var(--brown);border-radius:12px;padding:10px;margin:0 0 12px;min-height:50px}
+.chip{background:var(--brown);color:#fff;border-radius:10px;padding:5px 12px;font-weight:700;cursor:grab;user-select:none;border:2px solid var(--brown);white-space:normal}
+.chip.sel{outline:3px solid #C9A47A;background:var(--brown-d)}
+.slot{display:inline-block;min-width:7em;min-height:2em;border-bottom:2.5px solid var(--brown);margin:0 4px;text-align:center;vertical-align:bottom;background:#fffdf9;border-radius:6px 6px 0 0;padding:0 4px}
+.slot.wide{display:block;margin:6px 0 0;min-height:2.6em;text-align:left;padding:4px 6px}
+.slot.over{background:var(--soft)}
+.slot .chip{padding:1px 10px;cursor:pointer}
+.opts{display:inline-flex;gap:6px;flex-wrap:wrap;margin:4px 4px 0 0;vertical-align:middle}
+.opt{border:1.5px solid var(--brown);background:#fffdf9;color:var(--brown-d);border-radius:10px;padding:4px 12px;font:inherit;font-weight:700;cursor:pointer}
+.opt.on{background:var(--brown);color:#fff}
+.opts.stack{display:flex;flex-direction:column;align-items:stretch;counter-reset:o;margin:6px 0 0}
+.opts.stack .opt{text-align:left;padding:8px 12px;font-weight:400}
+.opts.stack .opt::before{counter-increment:o;content:counter(o,lower-alpha) ") ";font-weight:700}
+.q{font-weight:700;color:var(--brown-d);margin-bottom:2px}
+.bad{font-weight:700;color:var(--brown-d);margin-bottom:6px}
+.cue{font-weight:700;color:var(--brown-d);display:block;margin-bottom:4px}
+.btn{background:var(--brown);color:#fff;border:0;border-radius:12px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer}
+.btn:hover{background:var(--brown-d)}
+.hint{margin-top:8px;font-size:.9rem;color:#7a6850}
+.note{font-size:.9rem;color:#7a6850}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--cream)}
+.frame{border:2.5px solid var(--brown);border-radius:14px;background:#fffdf9;padding:10px 14px 12px;margin:14px 0}
+.frame-t{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;color:var(--brown-d);text-transform:uppercase;letter-spacing:.06em;font-size:.8rem;margin:0 0 6px}
+.frame ul{margin-bottom:0}
+.frame p{margin:.3em 0}
+.formula{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;color:var(--brown-d);background:var(--soft);border-radius:10px;padding:6px 12px;margin:6px 0}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.mbtn{display:block;width:100%;text-align:left;border:1.5px solid var(--brown);background:#fffdf9;color:var(--brown-d);border-radius:10px;padding:8px 10px;font:inherit;margin:0 0 8px;cursor:pointer}
+.mbtn.sel{outline:3px solid #C9A47A;background:var(--soft)}
+.mbtn.done{background:var(--brown);color:#fff}
+.mbtn .bd{font-weight:700;margin-right:6px}
+/* pictures */
+.hero{display:block;width:100%;height:auto;border-radius:14px;margin:0 0 14px}
+.scene{display:block;width:100%;max-width:520px;height:auto;margin:0 auto 12px}
+.ico{display:block;width:54px;height:54px;margin:0 auto 4px}
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 12px}
+.fig{background:var(--water-l);border-radius:14px;padding:8px;text-align:center}
+.fig svg{display:block;width:100%;height:auto}
+.fig b{display:block;font-family:'Bricolage Grotesque',system-ui,sans-serif;color:var(--brown-d);font-size:.95rem}
+.fig span{font-size:.85rem;color:#4b3d2d}
+.persona{display:flex;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;margin:10px 0;background:#fffdf9}
+.persona svg{flex:0 0 74px;width:74px;height:74px;border-radius:12px;background:var(--water-l)}
+.persona h4{margin:0 0 2px}
+.persona p{margin:0}
+.persona .tx{min-width:0}
+.cool-pic{display:flex;gap:14px;align-items:center}
+.cool-pic svg{flex:0 0 64px;width:64px;height:64px}
+</style>
+</head>
+<body>
+
+<!-- picture library: small illustrations, drawn in the lesson palette -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<symbol id="ic-dehydration" viewBox="0 0 64 64">
+  <rect x="5" y="40" width="54" height="17" rx="4" fill="#EBD8B0" stroke="#5B3B20" stroke-width="2.5"/>
+  <path d="M14 40l6 8-4 5M31 40l-4 8 6 4M47 40l5 7-3 6" fill="none" stroke="#5B3B20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M33 40C33 30 31 24 25 19" fill="none" stroke="#5B3B20" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M25 19C19 17 15 21 14 27C20 27 24 24 25 19Z" fill="#B7A872" stroke="#5B3B20" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M32 31C39 25 45 27 47 33C41 34 36 34 32 31Z" fill="#B7A872" stroke="#5B3B20" stroke-width="2" stroke-linejoin="round"/>
+</symbol>
+<symbol id="ic-regulate" viewBox="0 0 64 64">
+  <rect x="25" y="6" width="12" height="38" rx="6" fill="#fff" stroke="#5B3B20" stroke-width="2.5"/>
+  <circle cx="31" cy="49" r="10" fill="#6FB3CC" stroke="#5B3B20" stroke-width="2.5"/>
+  <rect x="29" y="20" width="4" height="26" rx="2" fill="#6FB3CC"/>
+  <path d="M41 14h6M41 22h4M41 30h6M41 38h4" stroke="#5B3B20" stroke-width="2" stroke-linecap="round"/>
+  <path d="M52 20l4-5 4 5M52 36l4 5 4-5" fill="none" stroke="#7FA66B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol>
+<symbol id="ic-retain" viewBox="0 0 64 64">
+  <path d="M17 16h30v34a7 7 0 0 1-7 7H24a7 7 0 0 1-7-7z" fill="#EAF5F9"/>
+  <path d="M18 30h28v20a6 6 0 0 1-6 6H24a6 6 0 0 1-6-6z" fill="#6FB3CC"/>
+  <path d="M18 30q3.5-3.500 7 0t7 0 7 0 7 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+  <path d="M17 16h30v34a7 7 0 0 1-7 7H24a7 7 0 0 1-7-7z" fill="none" stroke="#5B3B20" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="14" y="7" width="36" height="9" rx="3" fill="#C9A47A" stroke="#5B3B20" stroke-width="2.5"/>
+</symbol>
+<symbol id="ic-compensate" viewBox="0 0 64 64">
+  <path d="M32 13v39M20 54h24" stroke="#5B3B20" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="32" cy="11" r="3.500" fill="#C9A47A" stroke="#5B3B20" stroke-width="2"/>
+  <path d="M9 20h46" stroke="#5B3B20" stroke-width="3" stroke-linecap="round"/>
+  <path d="M9 20L3 38M9 20l6 18M55 20l-6 18M55 20l6 18" stroke="#5B3B20" stroke-width="1.800" stroke-linecap="round"/>
+  <path d="M2 38h14q-1 7-7 7t-7-7z" fill="#EBD8B0" stroke="#5B3B20" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M48 38h14q-1 7-7 7t-7-7z" fill="#EBD8B0" stroke="#5B3B20" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M9 28q3 4 0 7q-3-3 0-7z" fill="#6FB3CC" stroke="#5B3B20" stroke-width="1.500"/>
+  <path d="M55 28q3 4 0 7q-3-3 0-7z" fill="#6FB3CC" stroke="#5B3B20" stroke-width="1.500"/>
+</symbol>
+<symbol id="ic-impairment" viewBox="0 0 64 64">
+  <path d="M8 62q0-15 24-15t24 15z" fill="#CFE1EA" stroke="#5B3B20" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="32" cy="27" r="17" fill="#F0C9A4" stroke="#5B3B20" stroke-width="2.5"/>
+  <path d="M21 21q4.500-6 9 0t9 0M21 30q4.500-6 9 0t9 0" fill="none" stroke="#5B3B20" stroke-width="2.200" stroke-linecap="round" stroke-dasharray="3 3.500"/>
+  <circle cx="53" cy="10" r="2.500" fill="#6FB3CC"/><circle cx="58" cy="17" r="1.800" fill="#6FB3CC"/>
+</symbol>
+<symbol id="ic-diluted" viewBox="0 0 64 64">
+  <path d="M32 2q5 7 0 10q-5-3 0-10z" fill="#6FB3CC" stroke="#5B3B20" stroke-width="1.800" stroke-linejoin="round"/>
+  <path d="M18 18h28l-3.500 36a5 5 0 0 1-5 5h-11a5 5 0 0 1-5-5z" fill="#fff"/>
+  <path d="M19.600 36h24.800l-1.900 18a5 5 0 0 1-5 5h-11a5 5 0 0 1-5-5z" fill="#C98593"/>
+  <path d="M18.700 25h26.600l-.9 11H19.600z" fill="#E8B6BE"/>
+  <path d="M18 18h28l-3.500 36a5 5 0 0 1-5 5h-11a5 5 0 0 1-5-5z" fill="none" stroke="#5B3B20" stroke-width="2.500" stroke-linejoin="round"/>
+</symbol>
+<symbol id="ic-swell" viewBox="0 0 64 64">
+  <circle cx="32" cy="32" r="17" fill="#CDE7F0" stroke="#5B3B20" stroke-width="2.500"/>
+  <circle cx="32" cy="32" r="10.500" fill="none" stroke="#5B3B20" stroke-width="1.800" stroke-dasharray="3 3"/>
+  <circle cx="32" cy="32" r="4.500" fill="#6FB3CC" stroke="#5B3B20" stroke-width="2"/>
+  <g fill="none" stroke="#7FA66B" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M16 16L7 7M7 13V7h6"/><path d="M48 16l9-9M51 7h6v6"/><path d="M16 48l-9 9M7 51v6h6"/><path d="M48 48l9 9M51 57h6v-6"/>
+  </g>
+</symbol>
+<symbol id="ic-intake" viewBox="0 0 64 64">
+  <path d="M5 14h24l-3 38a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z" fill="#fff"/>
+  <path d="M6.700 30h20.600l-1.300 22a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z" fill="#6FB3CC"/>
+  <path d="M5 14h24l-3 38a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z" fill="none" stroke="#5B3B20" stroke-width="2.500" stroke-linejoin="round"/>
+  <path d="M33 38h10M39 32l6 6-6 6" fill="none" stroke="#7FA66B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M44 62q0-14 10-14t10 14z" fill="#CFE1EA" stroke="#5B3B20" stroke-width="2.200" stroke-linejoin="round" transform="translate(-4 0)"/>
+  <circle cx="50" cy="33" r="7.500" fill="#F0C9A4" stroke="#5B3B20" stroke-width="2.200"/>
+</symbol>
+<symbol id="ic-replenish" viewBox="0 0 64 64">
+  <path d="M32 3q4 6 0 9q-4-3 0-9z" fill="#6FB3CC" stroke="#5B3B20" stroke-width="1.800" stroke-linejoin="round"/>
+  <path d="M14 16h28l-3.500 38a5 5 0 0 1-5 5h-11a5 5 0 0 1-5-5z" fill="#fff"/>
+  <path d="M16 38h24l-2 16a5 5 0 0 1-5 5h-10a5 5 0 0 1-5-5z" fill="#6FB3CC"/>
+  <path d="M14 16h28l-3.500 38a5 5 0 0 1-5 5h-11a5 5 0 0 1-5-5z" fill="none" stroke="#5B3B20" stroke-width="2.500" stroke-linejoin="round"/>
+  <path d="M16 24h24" stroke="#5B3B20" stroke-width="1.800" stroke-dasharray="3 3"/>
+  <path d="M53 50V26M47 33l6-7 6 7" fill="none" stroke="#7FA66B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol>
+<symbol id="ic-consensus" viewBox="0 0 64 64">
+  <path d="M2 62q0-13 12-13t12 13zM38 62q0-13 12-13t12 13z" fill="#C98593" stroke="#5B3B20" stroke-width="2.200" stroke-linejoin="round"/>
+  <path d="M14 62q0-14 18-14t18 14z" fill="#6FB3CC" stroke="#5B3B20" stroke-width="2.200" stroke-linejoin="round"/>
+  <circle cx="14" cy="38" r="6.500" fill="#F0C9A4" stroke="#5B3B20" stroke-width="2.200"/>
+  <circle cx="50" cy="38" r="6.500" fill="#EBC9A8" stroke="#5B3B20" stroke-width="2.200"/>
+  <circle cx="32" cy="34" r="7.500" fill="#F0C9A4" stroke="#5B3B20" stroke-width="2.200"/>
+  <circle cx="32" cy="11" r="9" fill="#7FA66B" stroke="#5B3B20" stroke-width="2.200"/>
+  <path d="M27.500 11l3.500 3.500 6-7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol>
+</defs>
+</svg>
+
+<header>
+  <h1>Lesson: How Much Water Do You Need?</h1>
+  <p>General English · B1-B2 · 55 minutes</p>
+</header>
+<nav><div class="tabs" id="tabs"></div></nav>
+<main>
+
+<section id="welcome">
+  <div class="card">
+    <svg class="hero" viewBox="0 0 600 150" role="img" aria-label="A water drop, a glass of water and a bottle">
+      <rect width="600" height="150" rx="18" fill="#E3F1F6"/>
+      <path d="M0 112q37-16 75 0t75 0 75 0 75 0 75 0 75 0 75 0 75 0V150H0z" fill="#9CCDDE"/>
+      <path d="M0 124q37-16 75 0t75 0 75 0 75 0 75 0 75 0 75 0 75 0V150H0z" fill="#6FB3CC"/>
+      <path d="M95 18C95 18 58 62 58 88a37 37 0 0 0 74 0C132 62 95 18 95 18z" fill="#6FB3CC" stroke="#5B3B20" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M78 84q0 14 12 20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+      <path d="M255 28h92l-10 92a10 10 0 0 1-10 9h-52a10 10 0 0 1-10-9z" fill="#fff"/>
+      <path d="M259 58h84l-6 62a10 10 0 0 1-10 9h-52a10 10 0 0 1-10-9z" fill="#6FB3CC"/>
+      <path d="M255 28h92l-10 92a10 10 0 0 1-10 9h-52a10 10 0 0 1-10-9z" fill="none" stroke="#5B3B20" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="285" cy="95" r="5" fill="#fff" opacity=".8"/><circle cx="310" cy="80" r="4" fill="#fff" opacity=".8"/><circle cx="318" cy="105" r="6" fill="#fff" opacity=".8"/>
+      <circle cx="350" cy="30" r="18" fill="#F2E08A" stroke="#5B3B20" stroke-width="3.500"/>
+      <path d="M350 14v32M334 30h32M338.500 18.500l23 23M361.500 18.500l-23 23" stroke="#5B3B20" stroke-width="1.800"/>
+      <rect x="490" y="10" width="34" height="16" rx="4" fill="#C9A47A" stroke="#5B3B20" stroke-width="3.500"/>
+      <path d="M494 26h26v10q22 8 22 32v48a10 10 0 0 1-10 10h-50a10 10 0 0 1-10-10V68q0-24 22-32z" fill="#fff"/>
+      <path d="M470 78h74v38a10 10 0 0 1-10 10h-54a10 10 0 0 1-10-10z" fill="#6FB3CC"/>
+      <path d="M494 26h26v10q22 8 22 32v48a10 10 0 0 1-10 10h-50a10 10 0 0 1-10-10V68q0-24 22-32z" fill="none" stroke="#5B3B20" stroke-width="4" stroke-linejoin="round"/>
+      <rect x="474" y="84" width="66" height="22" fill="#fff" opacity=".85"/>
+      <circle cx="195" cy="40" r="5" fill="#6FB3CC" stroke="#5B3B20" stroke-width="2"/><circle cx="420" cy="60" r="7" fill="#6FB3CC" stroke="#5B3B20" stroke-width="2"/><circle cx="575" cy="40" r="5" fill="#6FB3CC" stroke="#5B3B20" stroke-width="2"/>
+    </svg>
+    <h2>Welcome</h2>
+    <p>Today's lesson is about:</p>
+    <ul>
+      <li><b>Video:</b> a short TED-Ed video about water and your body</li>
+      <li><b>Vocabulary:</b> 10 important words about health and water</li>
+      <li><b>Grammar:</b> zero and first conditional</li>
+      <li><b>Speaking:</b> give advice to three people who don't drink enough</li>
+    </ul>
+    <p class="note">Warm-up 5 min · Vocabulary 10 min · Video 12 min · Grammar 15 min · Speaking 8 min · Cool-down 5 min</p>
+    <div class="box"><b>Open this page in a real browser: Safari or Chrome.</b> Do not open it in the built-in browser of Telegram. There your answers can disappear.</div>
+    <div class="box">Your answers are saved automatically on this device. You can switch to other tabs and other apps.</div>
+    <div class="box"><b>At the end, press "Copy my answers" and send them to your teacher.</b> Without this, your teacher cannot see your work.</div>
+    <p class="note" id="nostore" hidden>Saving is not available in this browser. Do not close the page, and copy your answers at the end.</p>
+  </div>
+</section>
+
+<section id="warm">
+  <div class="card">
+    <h3>Warm-up Ex 1. Guess before the video</h3>
+    <svg class="scene" viewBox="0 0 400 118" role="img" aria-label="A glass of water, a mug of coffee, a bottle and slices of cucumber on a table">
+      <rect x="10" y="100" width="380" height="8" rx="4" fill="#C9A47A"/>
+      <path d="M40 40h50l-5 58a6 6 0 0 1-6 5H51a6 6 0 0 1-6-5z" fill="#fff" stroke="#5B3B20" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M43 62h44l-3 36a6 6 0 0 1-6 5H52a6 6 0 0 1-6-5z" fill="#6FB3CC"/>
+      <path d="M40 40h50l-5 58a6 6 0 0 1-6 5H51a6 6 0 0 1-6-5z" fill="none" stroke="#5B3B20" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="130" y="52" width="58" height="50" rx="9" fill="#fff" stroke="#5B3B20" stroke-width="3"/>
+      <path d="M188 64q20 0 20 16t-20 16" fill="none" stroke="#5B3B20" stroke-width="3"/>
+      <rect x="134" y="58" width="50" height="14" rx="4" fill="#7A5230"/>
+      <path d="M146 44q-6-8 0-14t0-12M162 44q-6-8 0-14t0-12M178 44q-6-8 0-14t0-12" fill="none" stroke="#9A8A78" stroke-width="3" stroke-linecap="round"/>
+      <rect x="248" y="18" width="22" height="12" rx="3" fill="#C9A47A" stroke="#5B3B20" stroke-width="3"/>
+      <path d="M251 30h16v8q16 6 16 24v34a8 8 0 0 1-8 8h-32a8 8 0 0 1-8-8V62q0-18 16-24z" fill="#fff" stroke="#5B3B20" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M238 70h42v28a6 6 0 0 1-6 5h-30a6 6 0 0 1-6-5z" fill="#6FB3CC"/>
+      <path d="M251 30h16v8q16 6 16 24v34a8 8 0 0 1-8 8h-32a8 8 0 0 1-8-8V62q0-18 16-24z" fill="none" stroke="#5B3B20" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="334" cy="86" r="14" fill="#CFE5B5" stroke="#5B3B20" stroke-width="3"/><circle cx="334" cy="86" r="7" fill="#EAF3D8"/>
+      <circle cx="364" cy="88" r="12" fill="#CFE5B5" stroke="#5B3B20" stroke-width="3"/><circle cx="364" cy="88" r="6" fill="#EAF3D8"/>
+      <circle cx="350" cy="60" r="12" fill="#CFE5B5" stroke="#5B3B20" stroke-width="3"/><circle cx="350" cy="60" r="6" fill="#EAF3D8"/>
+    </svg>
+    <p class="ins">Choose the answer you think is right. You will check your guesses after the video.</p>
+    <div id="wu1"></div>
+  </div>
+</section>
+
+<section id="vocab">
+  <div class="card rem">
+    <h3>Wordlist</h3>
+    <div class="wrap">
+    <table class="words">
+      <tr><th>Word</th><th>Meaning and example</th></tr>
+      <tr><td><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><use href="#ic-dehydration"/></svg>dehydration</td><td><b>обезвоживание</b><br>Dehydration can make you tired and give you a headache.</td></tr>
+      <tr><td><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><use href="#ic-regulate"/></svg>regulate</td><td><b>регулировать</b><br>Sweating helps your body regulate its temperature.</td></tr>
+      <tr><td><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><use href="#ic-retain"/></svg>retain</td><td><b>удерживать, сохранять</b><br>When you are dehydrated, your kidneys retain more water.</td></tr>
+      <tr><td><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><use href="#ic-compensate"/></svg>compensate for</td><td><b>компенсировать</b><br>In hot weather you must drink more to compensate for the water you lose.</td></tr>
+      <tr><td><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><use href="#ic-impairment"/></svg>impairment</td><td><b>нарушение, ухудшение работы</b><br>Even mild dehydration can cause cognitive impairment.</td></tr>
+      <tr><td><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><use href="#ic-diluted"/></svg>diluted</td><td><b>разбавленный</b><br>Diluted juice has less sugar than pure juice.</td></tr>
+      <tr><td><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><use href="#ic-swell"/></svg>swell</td><td><b>набухать, отекать</b><br>When the body has too much water, its cells swell.</td></tr>
+      <tr><td><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><use href="#ic-intake"/></svg>intake</td><td><b>потребление</b><br>Doctors recommend a daily water intake of about two litres.</td></tr>
+      <tr><td><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><use href="#ic-replenish"/></svg>replenish</td><td><b>восполнять</b><br>After a run, you should replenish the fluids you have lost.</td></tr>
+      <tr><td><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><use href="#ic-consensus"/></svg>consensus</td><td><b>общее мнение, консенсус</b><br>There is a consensus among doctors that water is the healthiest drink.</td></tr>
+    </table>
+    </div>
+    <div class="frame"><div class="frame-t">Word partners</div>
+      <ul>
+        <li><b>compensate for</b> + noun: compensate for the lost water</li>
+        <li><b>replenish</b> + noun: replenish fluids, replenish energy</li>
+        <li><b>impairment</b> is a noun. The adjective is <b>impaired</b>: cognitive impairment, impaired memory.</li>
+        <li><b>diluted</b> comes from the verb <b>dilute</b>: dilute the juice with water.</li>
+        <li><b>consensus</b>: watch the spelling. It is not "concensus".</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Vocabulary Ex 1. Match the word and the explanation</h3>
+    <p class="ins">Tap a word, then tap its explanation. Tap a connected pair to disconnect it.</p>
+    <div class="match"><div id="mL"></div><div id="mR"></div></div>
+  </div>
+
+  <div class="card">
+    <h3>Vocabulary Ex 2. Complete the sentences</h3>
+    <p class="ins">Drag the right word to each gap. On a phone, tap a word, then tap the gap. Tap a word in a gap to put it back.</p>
+    <div class="bank" id="bank2"></div>
+    <div id="v2"></div>
+  </div>
+
+  <div class="card">
+    <h3>Vocabulary Ex 3. Choose the right word</h3>
+    <p class="ins">Choose the word that completes the sentence.</p>
+    <div id="v3"></div>
+  </div>
+</section>
+
+<section id="video">
+  <div class="card">
+    <h3>Video</h3>
+    <p class="ins"><b>What would happen if you didn't drink water?</b> by Mia Nacamulli, TED-Ed · 4 min 37 sec</p>
+    <div style="position:relative;width:100%;padding-top:56.25%;border-radius:14px;overflow:hidden;background:#2E2418;margin:8px 0 10px"><iframe src="https://www.youtube.com/embed/9iMGFqMmUFs" title="What would happen if you didn't drink water? TED-Ed" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>
+    <p class="note">If the video does not load, <a href="https://www.ted.com/talks/mia_nacamulli_what_would_happen_if_you_didn_t_drink_water" target="_blank" rel="noopener" style="color:var(--brown-d)">open it on TED</a>.</p>
+  </div>
+
+  <div class="card">
+    <h3>Video Ex 1. Watch for the main ideas</h3>
+    <p class="ins">Watch the video once. Then choose the best answer.</p>
+    <div id="vd1"></div>
+  </div>
+
+  <div class="card">
+    <h3>Video Ex 2. Watch for the details</h3>
+    <p class="ins">Watch the video again. Choose True, False or Not stated.</p>
+    <div id="vd2"></div>
+    <div class="box">Now go back to Warm-up Ex 1 and check your guesses.</div>
+  </div>
+</section>
+
+<section id="grammar">
+  <div class="card rem">
+    <h3>Grammar. Zero and first conditional</h3>
+    <div class="figs">
+      <div class="fig">
+        <svg viewBox="0 0 160 112" role="img" aria-label="Sun melting an ice cube">
+          <circle cx="36" cy="34" r="15" fill="#F2D36B" stroke="#5B3B20" stroke-width="3"/>
+          <path d="M36 8v8M36 52v8M10 34h8M54 34h8M17 15l6 6M49 47l6 6M55 15l-6 6M23 47l-6 6" stroke="#5B3B20" stroke-width="3" stroke-linecap="round"/>
+          <ellipse cx="108" cy="99" rx="40" ry="8" fill="#6FB3CC"/>
+          <path d="M80 56q0-10 10-10h26q10 0 10 10v28q0 10-10 10H90q-10 0-10-10z" fill="#CDE7F0" stroke="#5B3B20" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M88 56v12M88 74v4" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+          <path d="M126 70q4 7 0 10q-4-3 0-10z" fill="#6FB3CC" stroke="#5B3B20" stroke-width="2"/>
+        </svg>
+        <b>Zero</b><span>always true</span>
+      </div>
+      <div class="fig">
+        <svg viewBox="0 0 160 112" role="img" aria-label="A calendar page for tomorrow with a hot sun and a water bottle">
+          <rect x="22" y="14" width="116" height="88" rx="12" fill="#fff" stroke="#5B3B20" stroke-width="3"/>
+          <path d="M22 26q0-12 12-12h92q12 0 12 12v10H22z" fill="#7A5230" stroke="#5B3B20" stroke-width="3" stroke-linejoin="round"/>
+          <text x="80" y="33" text-anchor="middle" font-family="Bricolage Grotesque, system-ui, sans-serif" font-weight="700" font-size="13" fill="#fff">TOMORROW</text>
+          <circle cx="56" cy="70" r="14" fill="#F2D36B" stroke="#5B3B20" stroke-width="3"/>
+          <path d="M56 47v6M56 87v6M33 70h6M73 70h6M40 54l4 4M72 86l4 4M72 54l-4 4M40 86l4 4" stroke="#5B3B20" stroke-width="2.500" stroke-linecap="round"/>
+          <rect x="100" y="52" width="10" height="7" rx="2" fill="#C9A47A" stroke="#5B3B20" stroke-width="2"/>
+          <path d="M102 59h6v4q8 3 8 12v14a4 4 0 0 1-4 4H98a4 4 0 0 1-4-4V75q0-9 8-12z" fill="#6FB3CC" stroke="#5B3B20" stroke-width="2.500" stroke-linejoin="round"/>
+        </svg>
+        <b>First</b><span>a real possibility in the future</span>
+      </div>
+    </div>
+
+    <div class="frame"><div class="frame-t">Zero conditional: facts that are always true</div>
+      <div class="formula">If + present simple, present simple</div>
+      <ul>
+        <li>If the brain lacks water, it shrinks.</li>
+        <li>If you lose more water than you drink, you become dehydrated.</li>
+      </ul>
+      <p>You can use <b>when</b> instead of <b>if</b>. The meaning is the same.</p>
+    </div>
+
+    <div class="frame"><div class="frame-t">First conditional: a real possibility in the future</div>
+      <div class="formula">If + present simple, will + infinitive</div>
+      <ul>
+        <li>If you drink too much water too fast, you will risk water intoxication.</li>
+        <li>If it is hot tomorrow, I will drink more water.</li>
+      </ul>
+      <p>You can also use <b>might</b> or <b>can</b> in the result: <i>If you don't drink enough, you might get a headache.</i></p>
+    </div>
+
+    <div class="frame"><div class="frame-t">The most common mistake</div>
+      <p>Never use <b>will</b> in the <b>if</b>-part.</p>
+      <p><span class="no">✗</span> If you will drink more water, you will feel better.</p>
+      <p><span class="ok">✓</span> If you drink more water, you will feel better.</p>
+    </div>
+
+    <div class="frame"><div class="frame-t">The order of the two parts</div>
+      <p>You can change the order. Use a comma when the <b>if</b>-part comes first.</p>
+      <p>If you drink more water, you will feel better.</p>
+      <p>You will feel better if you drink more water.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Grammar Ex 1. Zero or first?</h3>
+    <p class="ins">Is the sentence a zero conditional or a first conditional?</p>
+    <div id="g1"></div>
+  </div>
+
+  <div class="card">
+    <h3>Grammar Ex 2. Put the verbs in the correct form</h3>
+    <p class="ins">Write the verbs in brackets in the correct form.</p>
+    <div id="g2"></div>
+  </div>
+
+  <div class="card">
+    <h3>Grammar Ex 3. Match the two parts</h3>
+    <p class="ins">Drag the right ending to each beginning. On a phone, tap an ending, then tap the gap. Tap an ending in a gap to put it back.</p>
+    <div class="bank" id="bank3"></div>
+    <div id="g3"></div>
+  </div>
+
+  <div class="card">
+    <h3>Grammar Ex 4. Find the mistake</h3>
+    <p class="ins">Each sentence has one mistake. Write the correct sentence.</p>
+    <div id="g4"></div>
+  </div>
+</section>
+
+<section id="speak">
+  <div class="card">
+    <h3>Speaking Ex 1. Advice cards</h3>
+    <p class="ins">Choose one card. You have 2 minutes to prepare. Write three sentences: one zero conditional and two first conditionals. Then read your sentences to your teacher.</p>
+
+    <div class="persona">
+      <svg viewBox="0 0 100 100" role="img" aria-label="Marco, a runner with a blue headband">
+        <path d="M14 100q0-38 36-38t36 38z" fill="#6FB3CC" stroke="#5B3B20" stroke-width="3" stroke-linejoin="round"/>
+        <rect x="38" y="74" width="24" height="20" rx="3" fill="#fff" stroke="#5B3B20" stroke-width="2.500"/>
+        <text x="50" y="90" text-anchor="middle" font-family="Bricolage Grotesque, system-ui, sans-serif" font-weight="700" font-size="16" fill="#5B3B20">7</text>
+        <circle cx="50" cy="40" r="19" fill="#F0C9A4" stroke="#5B3B20" stroke-width="3"/>
+        <path d="M31 36q0-22 19-22t19 22q-6-8-19-8t-19 8z" fill="#3B2A1E" stroke="#5B3B20" stroke-width="2.500" stroke-linejoin="round"/>
+        <rect x="31" y="30" width="38" height="7" rx="2" fill="#fff" stroke="#5B3B20" stroke-width="2.500"/>
+        <circle cx="43" cy="44" r="2.200" fill="#5B3B20"/><circle cx="57" cy="44" r="2.200" fill="#5B3B20"/>
+        <path d="M43 52q7 6 14 0" fill="none" stroke="#5B3B20" stroke-width="2.500" stroke-linecap="round"/>
+        <path d="M78 30q3 5 0 8q-3-3 0-8zM84 46q3 5 0 8q-3-3 0-8zM18 40q3 5 0 8q-3-3 0-8z" fill="#6FB3CC" stroke="#5B3B20" stroke-width="1.500"/>
+      </svg>
+      <div class="tx"><h4>Card A: Marco</h4><p>Marco runs marathons and sweats like crazy. He thinks drinking during a race is for weaklings. Last month he felt dizzy at kilometer 30.</p></div>
+    </div>
+    <div class="persona">
+      <svg viewBox="0 0 100 100" role="img" aria-label="Anna, an office worker with a mug of coffee">
+        <path d="M14 100q0-38 36-38t36 38z" fill="#C98593" stroke="#5B3B20" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="50" cy="13" r="8" fill="#7A4B2A" stroke="#5B3B20" stroke-width="2.500"/>
+        <circle cx="50" cy="40" r="19" fill="#F0C9A4" stroke="#5B3B20" stroke-width="3"/>
+        <path d="M31 38q0-24 19-24t19 24q-4-10-19-10t-19 10z" fill="#7A4B2A" stroke="#5B3B20" stroke-width="2.500" stroke-linejoin="round"/>
+        <circle cx="43" cy="44" r="2.200" fill="#5B3B20"/><circle cx="57" cy="44" r="2.200" fill="#5B3B20"/>
+        <path d="M44 53q6-3 12 0" fill="none" stroke="#5B3B20" stroke-width="2.500" stroke-linecap="round"/>
+        <path d="M20 26l5 4-5 3 5 4" fill="none" stroke="#A33B2B" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="64" y="72" width="22" height="20" rx="4" fill="#fff" stroke="#5B3B20" stroke-width="2.500"/>
+        <path d="M86 77q8 0 8 6t-8 6" fill="none" stroke="#5B3B20" stroke-width="2.500"/>
+        <rect x="67" y="76" width="16" height="6" rx="2" fill="#7A5230"/>
+        <path d="M70 66q-3-4 0-7M78 66q-3-4 0-7" fill="none" stroke="#9A8A78" stroke-width="2.500" stroke-linecap="round"/>
+      </svg>
+      <div class="tx"><h4>Card B: Anna</h4><p>Anna works in an office. She says coffee is a food group: four cups a day, almost no water. In the afternoon her head hurts.</p></div>
+    </div>
+    <div class="persona">
+      <svg viewBox="0 0 100 100" role="img" aria-label="Grandma Nina with glasses and a purple shawl">
+        <path d="M12 100q0-38 38-38t38 38z" fill="#A07BA0" stroke="#5B3B20" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M30 88q20 8 40 0M26 78q24 10 48 0" fill="none" stroke="#fff" stroke-width="2" opacity=".6"/>
+        <circle cx="50" cy="13" r="8" fill="#CFCAC2" stroke="#5B3B20" stroke-width="2.500"/>
+        <circle cx="50" cy="40" r="19" fill="#EBC9A8" stroke="#5B3B20" stroke-width="3"/>
+        <path d="M31 38q0-24 19-24t19 24q-5-10-19-10t-19 10z" fill="#CFCAC2" stroke="#5B3B20" stroke-width="2.500" stroke-linejoin="round"/>
+        <circle cx="42" cy="44" r="6.500" fill="#fff" fill-opacity=".5" stroke="#5B3B20" stroke-width="2.200"/><circle cx="58" cy="44" r="6.500" fill="#fff" fill-opacity=".5" stroke="#5B3B20" stroke-width="2.200"/>
+        <path d="M48.500 44h3" stroke="#5B3B20" stroke-width="2.200"/>
+        <path d="M43 55q7 5 14 0" fill="none" stroke="#5B3B20" stroke-width="2.500" stroke-linecap="round"/>
+        <path d="M6 66h16l-2 22a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3z" fill="#fff" stroke="#5B3B20" stroke-width="2.200" stroke-linejoin="round"/>
+        <path d="M7 76h14l-1 12a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3z" fill="#6FB3CC"/>
+      </svg>
+      <div class="tx"><h4>Card C: Grandma Nina</h4><p>Nina is 78. She often forgets to drink and says nobody can tell her what to do. Her skin is dry, and she feels tired in the morning.</p></div>
+    </div>
+
+    <div class="frame"><div class="frame-t">Sentence frames</div>
+      <p>Zero conditional: If a person ___, the body ___.</p>
+      <p>First conditional: If he or she ___, he or she will ___.</p>
+    </div>
+
+    <p class="q">My card:</p>
+    <div class="opts" id="spcard" data-label="Speaking Ex 1. My card" data-value=""><button type="button" class="opt">Card A</button><button type="button" class="opt">Card B</button><button type="button" class="opt">Card C</button></div>
+    <p class="q" style="margin-top:12px">Sentence 1. Zero conditional</p>
+    <textarea data-label="Speaking Ex 1. Sentence 1 (zero conditional)"></textarea>
+    <p class="q" style="margin-top:12px">Sentence 2. First conditional</p>
+    <textarea data-label="Speaking Ex 1. Sentence 2 (first conditional)"></textarea>
+    <p class="q" style="margin-top:12px">Sentence 3. First conditional</p>
+    <textarea data-label="Speaking Ex 1. Sentence 3 (first conditional)"></textarea>
+  </div>
+
+  <div class="card">
+    <h3>Speaking Ex 2. Advice for you</h3>
+    <p class="ins">Think about your own day. Write two first conditional sentences about your water intake. Then read them to your teacher.</p>
+    <div class="frame"><div class="frame-t">Sentence frame</div><p>If I ___, I will ___.</p></div>
+    <textarea data-label="Speaking Ex 2. Sentence 1"></textarea>
+    <textarea data-label="Speaking Ex 2. Sentence 2" style="margin-top:8px"></textarea>
+  </div>
+</section>
+
+<section id="cool">
+  <div class="card">
+    <h3>Cool-down Ex 1. Quick check</h3>
+    <p class="ins">Choose the correct answer.</p>
+    <div id="cd1"></div>
+  </div>
+
+  <div class="card">
+    <div class="cool-pic">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ic-replenish"/></svg>
+      <div>
+        <h3>Homework preview</h3>
+        <p style="margin:0">Your homework will review the video, the 10 new words and the zero and first conditionals. It will also include the grammar and the words from this week's other lessons.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Send your answers</h3>
+    <p class="ins"><b>This step is required.</b> Press the button, paste your answers into the chat with your teacher and send them. Without this, your teacher cannot see your work.</p>
+    <button class="btn" id="copy">Copy my answers</button>
+    <button class="btn" id="reset" style="background:transparent;color:var(--brown);border:1.5px solid var(--brown);margin-left:8px">Start over</button>
+    <p class="hint" id="copied"></p>
+    <textarea id="out" style="display:none;min-height:220px" readonly></textarea>
+  </div>
+</section>
+
+</main>
+
+<script>
+/* ---- autosave: localStorage, no account needed ---- */
+const STORE_KEY='esl-autosave:'+document.title;
+let storeOK=true,noSave=false,curTab='welcome';
+function readStore(){try{return JSON.parse(localStorage.getItem(STORE_KEY))||{}}catch(e){storeOK=false;return {}}}
+const ST=readStore();ST.f=ST.f||{};ST.d=ST.d||{};
+function writeStore(){if(noSave)return;try{localStorage.setItem(STORE_KEY,JSON.stringify(ST))}catch(e){storeOK=false}}
+const TABS=[["welcome","Welcome",""],["warm","Warm-up","5 min"],["vocab","Vocabulary","10 min"],["video","Video","12 min"],["grammar","Grammar","15 min"],["speak","Speaking","8 min"],["cool","Cool-down","5 min"]];
+const tabsEl=document.getElementById('tabs');
+TABS.forEach(([id,name,min],i)=>{
+  const b=document.createElement('button');b.className='tab'+(i==0?' on':'');
+  b.innerHTML=name+(min?'<small>'+min+'</small>':'');
+  b.onclick=()=>{document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));b.classList.add('on');
+    document.querySelectorAll('section').forEach(s=>s.classList.remove('on'));document.getElementById(id).classList.add('on');curTab=id;window.scrollTo(0,0)};
+  tabsEl.appendChild(b);
+});
+document.getElementById('welcome').classList.add('on');
+
+function item(n,html){const d=document.createElement('div');d.className='item';d.innerHTML='<span class="num">'+n+'.</span><div class="line">'+html+'</div>';return d}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const q=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+
+/* Choice buttons. stack = full-width answers (a, b, c). The right answer is not stored on the page. */
+function makeChoices(boxId,prefix,rows,stack,fixed){
+  const box=document.getElementById(boxId);
+  rows.forEach((r,i)=>{
+    const opts=fixed||r[1];
+    const btns=opts.map(t=>'<button type="button" class="opt">'+t+'</button>').join('');
+    box.appendChild(item(i+1,'<div class="q">'+r[0]+'</div><div class="opts'+(stack?' stack':'')+'" data-label="'+q(prefix+'.'+(i+1)+' '+r[0])+'" data-value="">'+btns+'</div>'));
+  });
+}
+
+/* Drag and drop: sentences AND word bank shuffled, no chip next to its own sentence. The order is kept in autosave. */
+let selected=null;
+function makeDnD(prefix,bankId,boxId,rows,wide){
+  let items,chips,tries=0;
+  const sv=ST.d[prefix];
+  if(sv&&sv.items&&sv.chips&&sv.items.length===rows.length&&sv.chips.length===rows.length&&sv.items.every(i=>rows[i])&&sv.chips.every(c=>rows.some(r=>r[1]===c))){
+    items=sv.items.map(i=>rows[i]);chips=sv.chips;
+  }else{
+    do{items=shuffle(rows);chips=shuffle(rows.map(r=>r[1]));tries++}
+    while(tries<500&&chips.some((c,i)=>c===items[i][1]));
+    ST.d[prefix]={items:items.map(r=>rows.indexOf(r)),chips:chips};writeStore();
+  }
+  const bank=document.getElementById(bankId);
+  function mkChip(t){
+    const c=document.createElement('span');c.className='chip';c.textContent=t;c.draggable=true;
+    c.addEventListener('dragstart',()=>{window._drag=c});
+    c.addEventListener('click',ev=>{ev.stopPropagation();
+      if(c.parentElement.classList.contains('slot')){bank.appendChild(c);c.classList.remove('sel');selected=null;return}
+      if(selected&&selected!==c)selected.classList.remove('sel');
+      if(selected===c){c.classList.remove('sel');selected=null;return}
+      selected=c;c.classList.add('sel')});
+    c._bank=bank;return c}
+  chips.forEach(t=>bank.appendChild(mkChip(t)));
+  bank.addEventListener('dragover',e=>e.preventDefault());
+  bank.addEventListener('drop',e=>{e.preventDefault();if(window._drag&&window._drag._bank===bank)bank.appendChild(window._drag)});
+  function place(slot,chip){
+    if(chip._bank!==bank)return;
+    const old=slot.querySelector('.chip');if(old)bank.appendChild(old);
+    slot.appendChild(chip);chip.classList.remove('sel');selected=null}
+  const box=document.getElementById(boxId);
+  items.forEach((r,i)=>{
+    const label=prefix+'.'+(i+1)+' '+r[0]+'___'+r[2];
+    box.appendChild(item(i+1,r[0]+'<span class="slot'+(wide?' wide':'')+'" data-label="'+q(label)+'"></span>'+r[2]));
+  });
+  box.querySelectorAll('.slot').forEach(s=>{
+    s._restore=v=>{const c=[...bank.querySelectorAll('.chip')].find(x=>x.textContent===v);if(c)place(s,c)};
+    s.addEventListener('dragover',e=>{e.preventDefault();s.classList.add('over')});
+    s.addEventListener('dragleave',()=>s.classList.remove('over'));
+    s.addEventListener('drop',e=>{e.preventDefault();s.classList.remove('over');if(window._drag)place(s,window._drag)});
+    s.addEventListener('click',()=>{if(selected)place(s,selected)});
+  });
+}
+
+/* Warm-up Ex 1 */
+makeChoices('wu1','Warm-up Ex 1',[
+  ["What percentage of an average adult's body is water?",["about 55-60%","about 25-30%","about 85-90%"]],
+  ["How much water does an adult lose every day?",["about 0.5 litres","about 6-7 litres","about 2-3 litres"]],
+  ["Is it possible to drink too much water?",["No, never","Yes, and it can be dangerous","Yes, but only babies can"]]
+],true);
+
+/* Vocabulary Ex 1: connect the parts (both columns shuffled; the order is kept in autosave) */
+const defs=[["dehydration","a condition where your body does not have enough water"],["regulate","to control something so that it stays at the right level"],["retain","to keep something and not lose it"],["compensate for","to make up for something that has been lost"],["impairment","a problem that makes something work less well"],["diluted","made weaker by adding water"],["swell","to become bigger and rounder, often because of liquid"],["intake","the amount of food or drink that you take into your body"],["replenish","to fill something up again"],["consensus","an opinion that most experts agree on"]];
+(function(){
+  const n=defs.length;let L,R,tries=0;
+  const sv=ST.d['Vocabulary Ex 1'];
+  if(sv&&sv.L&&sv.R&&sv.L.length===n&&sv.R.length===n){L=sv.L;R=sv.R}
+  else{const idx=[...Array(n).keys()];
+    do{L=shuffle(idx);R=shuffle(idx);tries++}while(tries<500&&R.some((r,i)=>r===L[i]));
+    ST.d['Vocabulary Ex 1']={L:L,R:R};writeStore()}
+  const mL=document.getElementById('mL'),mR=document.getElementById('mR');
+  const pair={},rev={},wB={},dB={};let selW=null,selD=null;
+  function paint(){
+    L.forEach(wi=>{const b=wB[wi];b.classList.toggle('sel',selW===wi);b.classList.toggle('done',pair[wi]!==undefined);b.querySelector('.bd').textContent=pair[wi]!==undefined?'✓':''});
+    R.forEach(di=>{const b=dB[di];b.classList.toggle('sel',selD===di);b.classList.toggle('done',rev[di]!==undefined);b.querySelector('.bd').textContent=rev[di]!==undefined?(L.indexOf(rev[di])+1)+'.':''});
+  }
+  function unpair(wi){const di=pair[wi];if(di===undefined)return;delete pair[wi];delete rev[di]}
+  function connect(wi,di){unpair(wi);if(rev[di]!==undefined)unpair(rev[di]);pair[wi]=di;rev[di]=wi;selW=null;selD=null}
+  L.forEach((wi,pos)=>{
+    const b=document.createElement('button');b.type='button';b.className='mbtn';
+    b.innerHTML='<span class="bd"></span>'+(pos+1)+'. <b>'+defs[wi][0]+'</b>';
+    b.dataset.label='Vocabulary Ex 1.'+defs[wi][0];
+    b._get=()=>pair[wi]!==undefined?defs[pair[wi]][1]:'';
+    b._restore=v=>{const di=defs.findIndex(d=>d[1]===v);if(di>-1){connect(wi,di);paint()}};
+    b.onclick=()=>{if(pair[wi]!==undefined){unpair(wi)}else{selW=(selW===wi?null:wi);if(selW!==null&&selD!==null)connect(selW,selD)}paint()};
+    wB[wi]=b;mL.appendChild(b);
+  });
+  R.forEach(di=>{
+    const b=document.createElement('button');b.type='button';b.className='mbtn';
+    b.innerHTML='<span class="bd"></span>'+defs[di][1];
+    b.onclick=()=>{if(rev[di]!==undefined){unpair(rev[di])}else{selD=(selD===di?null:di);if(selW!==null&&selD!==null)connect(selW,selD)}paint()};
+    dB[di]=b;mR.appendChild(b);
+  });
+})();
+
+/* Vocabulary Ex 2 */
+makeDnD('Vocabulary Ex 2','bank2','v2',[
+  ["After the marathon, the runners stopped to ","replenish"," their energy and fluids."],
+  ["Sweating is one way that the body helps to ","regulate"," its temperature."],
+  ["Headaches and tiredness are common signs of ","dehydration","."],
+  ["The kidneys ","retain"," more water when the body is short of it."],
+  ["Experts have reached a ","consensus"," that most adults need two to three litres of fluid a day."],
+  ["If the juice is too sweet, you can add water to make it ","diluted","."],
+  ["A lack of sleep can lead to memory ","impairment","."],
+  ["Your feet can ","swell"," after a long flight."],
+  ["Athletes must drink more in summer to ","compensate"," for the water they lose."],
+  ["The recommended daily water ","intake"," is different for men and for women."]
+],false);
+
+/* Vocabulary Ex 3 */
+makeChoices('v3','Vocabulary Ex 3',[
+  ["Drinking too little for a long time can lead to serious ____.",["dehydration","consensus","intake"]],
+  ["Scientists do not agree on this. There is no ____ yet.",["intake","impairment","consensus"]],
+  ["The doctor told me to reduce my salt ____.",["swell","intake","consensus"]],
+  ["Strong coffee is ____ when you add hot water or milk.",["retained","regulated","diluted"]],
+  ["He has a hearing ____ and uses a hearing aid.",["impairment","dehydration","intake"]]
+],true);
+
+/* Video Ex 1 */
+makeChoices('vd1','Video Ex 1',[
+  ["What is the video mainly about?",["why water matters for the body and how much we need","how to clean dirty water","the history of drinking water"]],
+  ["What happens when the brain detects low water levels?",["The kidneys release more water to keep the blood balanced.","A hormone tells the kidneys to keep more water, so the urine becomes darker.","The brain stops sending signals and the cells swell."]],
+  ["Who often suffers from over-hydration?",["babies","old people","athletes"]],
+  ["What does the video say about drinking eight glasses a day?",["It is an old idea. The amount now depends on weight and environment.","It is the exact amount for everyone.","It is too much for all adults."]]
+],true);
+
+/* Video Ex 2 */
+makeChoices('vd2','Video Ex 2',[
+  ["A newborn baby is about 75% water."],
+  ["Human bones contain no water."],
+  ["An adult loses two to three litres of water every day."],
+  ["Coffee and tea do not count towards your water intake."],
+  ["Water inside food makes up about half of our daily water intake."],
+  ["Most people drink less water than they should."]
+],false,["True","False","Not stated"]);
+
+/* Grammar Ex 1 */
+makeChoices('g1','Grammar Ex 1',[
+  ["If the brain lacks water, it shrinks."],
+  ["If you drink eight glasses of water today, you will feel better tomorrow."],
+  ["If it is very hot tomorrow, I will drink more water."],
+  ["If you lose more water than you drink, you become dehydrated."],
+  ["If the kidneys retain water, the urine gets darker."],
+  ["If you eat more fruit and vegetables, you will get extra fluid."],
+  ["If a person drinks too much water too fast, the cells swell."],
+  ["If athletes drink too much during a race, they will risk over-hydration."]
+],false,["Zero","First"]);
+
+/* Grammar Ex 2: typed */
+[
+  ["If water ","(be)"," very cold, it ","(turn)"," into ice."],
+  ["If you ","(run)"," in the heat tomorrow, you ","(need)"," a lot of water."],
+  ["If a person ","(not drink)"," enough, the brain ","(work)"," harder."],
+  ["I ","(buy)"," a water bottle if I ","(go)"," to the gym later."],
+  ["If the town ","(not repair)"," the pipes next week, people ","(have)"," no clean water."],
+  ["Your body ","(lose)"," more water if it ","(be)"," hot."]
+].forEach((e,i)=>{
+  const inp=k=>'<input type="text" class="gap" data-label="'+q('Grammar Ex 2.'+(i+1)+' gap '+k+' '+(k==1?e[1]:e[3]))+'" autocomplete="off" autocapitalize="off" spellcheck="false">';
+  document.getElementById('g2').appendChild(item(i+1,e[0]+inp(1)+' '+e[1]+e[2]+inp(2)+' '+e[3]+e[4]));
+});
+
+/* Grammar Ex 3: matching, drag and drop */
+makeDnD('Grammar Ex 3','bank3','g3',[
+  ["If the weather is hot, ","your body needs more water.",""],
+  ["If you forget your water bottle tomorrow, ","you will buy a drink at the station.",""],
+  ["If the blood is low in water, ","the brain sends a signal to the kidneys.",""],
+  ["If you drink a glass of water before a meal, ","you will probably eat less.",""],
+  ["If athletes drink too much, ","their cells swell.",""],
+  ["If the doctor says I should drink more, ","I will listen to her.",""]
+],true);
+
+/* Grammar Ex 4: typed */
+["If you will drink more water, you will feel better.","If I will go to the gym tomorrow, I will take a bottle of water.","If you drink too little, you becomes dehydrated.","If it will be hot tomorrow, we will need more water.","If athletes drink too much, they risks over-hydration."].forEach((t,i)=>{
+  document.getElementById('g4').appendChild(item(i+1,'<div class="bad">'+t+'</div><input type="text" class="full" data-label="'+q('Grammar Ex 4.'+(i+1)+' '+t)+'" autocomplete="off" spellcheck="false">'));
+});
+
+/* Cool-down Ex 1 */
+makeChoices('cd1','Cool-down Ex 1',[
+  ["If you ____ enough water, you feel tired.",["don't drink","won't drink","didn't drink"]],
+  ["If it ____ hot tomorrow, I will take extra water.",["will be","would be","is"]],
+  ["Dehydration can cause cognitive ____, for example problems with memory.",["intake","impairment","consensus"]],
+  ["The body has to ____ its temperature in hot weather.",["regulate","swell","dilute"]],
+  ["After a long run, you need to ____ the fluids you have lost.",["retain","replenish","regulate"]]
+],true);
+
+/* wire up all choice buttons */
+document.querySelectorAll('.opts').forEach(g=>{
+  g.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    g.querySelectorAll('.opt').forEach(x=>x.classList.remove('on'));b.classList.add('on');g.dataset.value=b.textContent});
+});
+
+/* ---- autosave: collect, restore ---- */
+function valueOf(el){
+  if(el._get)return el._get();
+  if(el.classList.contains('slot')){const c=el.querySelector('.chip');return c?c.textContent:''}
+  if(el.classList.contains('opts'))return el.dataset.value||'';
+  if(el.type==='checkbox')return el.checked?'1':'';
+  return el.value||'';
+}
+function collect(){
+  if(noSave)return;
+  document.querySelectorAll('[data-label]').forEach(el=>{ST.f[el.dataset.label]=valueOf(el)});
+  ST.tab=curTab;writeStore();
+}
+let saveTimer=null;
+function later(){clearTimeout(saveTimer);saveTimer=setTimeout(collect,150)}
+['input','change','click','drop','dragend'].forEach(t=>document.addEventListener(t,later,true));
+document.addEventListener('visibilitychange',collect);
+window.addEventListener('pagehide',collect);
+(function restore(){
+  document.querySelectorAll('[data-label]').forEach(el=>{
+    const v=ST.f[el.dataset.label];if(!v)return;
+    if(el._restore){el._restore(v)}
+    else if(el.classList.contains('opts')){el.dataset.value=v;el.querySelectorAll('.opt').forEach(b=>b.classList.toggle('on',b.textContent===v))}
+    else if(el.type==='checkbox'){el.checked=true}
+    else{el.value=v}
+  });
+  if(ST.tab){const i=TABS.findIndex(t=>t[0]===ST.tab);if(i>-1)document.querySelectorAll('.tab')[i].click()}
+  writeStore();
+  if(!storeOK)document.getElementById('nostore').hidden=false;
+})();
+let resetTimer=null;
+document.getElementById('reset').onclick=function(){
+  if(!resetTimer){this.textContent='Press again to erase all answers';resetTimer=setTimeout(()=>{this.textContent='Start over';resetTimer=null},4000);return}
+  noSave=true;try{localStorage.removeItem(STORE_KEY)}catch(e){}
+  location.reload();
+};
+
+/* Copy answers (uses the same reader as autosave, so connected pairs are included) */
+document.getElementById('copy').onclick=()=>{
+  const lines=[];
+  document.querySelectorAll('[data-label]').forEach(el=>{
+    const v=(valueOf(el)||'').trim();
+    lines.push(el.dataset.label+': '+(v||'____'));
+  });
+  const text=document.title+'\n'+lines.join('\n');
+  const out=document.getElementById('out');out.value=text;out.style.display='block';
+  const msg=document.getElementById('copied');
+  if(navigator.clipboard){navigator.clipboard.writeText(text).then(()=>msg.textContent='Copied. Paste it into the chat with your teacher.',()=>{out.select();msg.textContent='Select the text below and copy it yourself.'})}
+  else{out.select();msg.textContent='Select the text below and copy it yourself.'}
+};
+</script>
+</body>
+</html>
