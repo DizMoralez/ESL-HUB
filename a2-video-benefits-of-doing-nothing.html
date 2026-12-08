@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Benefits of Doing Nothing</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;800&display=swap">
+<style>
+:root{--r:#c8102e;--g:#0b7a3b;--k:#111}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--k);font:17px/1.55 'Atkinson Hyperlegible',system-ui,sans-serif}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.2;margin:0 0 10px}
+b,strong{font-weight:700}
+#top{position:sticky;top:0;z-index:5;background:var(--k)}
+#pull{display:block;width:100%;border:0;background:var(--r);color:#fff;font:700 14px 'Atkinson Hyperlegible',sans-serif;padding:7px;cursor:pointer;touch-action:none}
+nav{display:flex;gap:4px;overflow-x:auto;padding:8px;max-width:760px;margin:0 auto}
+nav button{flex:0 0 auto;border:2px solid #fff;background:transparent;color:#fff;border-radius:99px;padding:6px 13px;font:700 15px 'Atkinson Hyperlegible',sans-serif;cursor:pointer}
+nav button.on{background:var(--g);border-color:var(--g)}
+main{max-width:760px;margin:0 auto;padding:18px 14px 60px}
+section{display:none}section.on{display:block}
+.card{border:2px solid var(--k);border-radius:12px;padding:16px;margin:0 0 16px}
+.card h2{font-size:1.2rem;color:var(--r)}
+h1{font-size:2rem}
+.rule{border:3px solid var(--g);border-radius:10px;padding:12px 14px;margin:12px 0}
+.warn{border-color:var(--r)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+td,th{border:1px solid var(--k);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--k);color:#fff}
+li{margin:0 0 12px}
+textarea{width:100%;min-height:52px;border:2px solid #777;border-radius:8px;padding:8px;font:inherit;margin-top:5px}
+textarea:focus{border-color:var(--g);outline:none}
+.btn{border:0;background:var(--k);color:#fff;border-radius:8px;padding:10px 18px;font:700 16px 'Atkinson Hyperlegible',sans-serif;cursor:pointer}
+.opt{border:2px solid var(--k);background:#fff;color:var(--k);border-radius:7px;padding:2px 10px;margin:2px;font:inherit;cursor:pointer}
+.opt.sel{background:var(--k);color:#fff}
+.chip{border:2px solid var(--g);background:#fff;color:var(--k);border-radius:99px;padding:5px 13px;margin:3px;font:700 15px 'Atkinson Hyperlegible',sans-serif;cursor:grab}
+.chip.sel{background:var(--g);color:#fff}
+.slot{display:inline-block;min-width:130px;border:2px dashed #555;border-radius:7px;padding:0 8px;text-align:center;cursor:pointer;vertical-align:baseline}
+.ok{background:var(--g)!important;border-color:var(--g)!important;color:#fff!important}
+.no{background:var(--r)!important;border-color:var(--r)!important;color:#fff!important}
+.score{font-weight:700;margin-left:10px}
+.tw{color:var(--r);font-weight:700}
+.video{position:relative;padding-top:56.25%;border-radius:10px;overflow:hidden;background:#000;margin:8px 0}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.story p{margin:0 0 12px}
+#curtain{position:fixed;inset:0 0 auto 0;max-height:85vh;overflow:auto;background:#fff;border-bottom:6px solid var(--r);box-shadow:0 12px 30px #0006;padding:16px;z-index:10;transform:translateY(-110%);transition:transform .25s}
+#curtain.open{transform:none}
+#curtain>div{max-width:760px;margin:0 auto}
+</style>
+</head>
+<body>
+<div id="curtain"><div><button class="btn" id="close">Close ▲</button><div id="peek"></div></div></div>
+<div id="top"><button id="pull">▼ Pull down: words, rules, text</button><nav id="nav"></nav></div>
+<main>
+
+<section data-tab="Welcome">
+<h1>The Benefits of Doing Nothing</h1>
+<div class="card"><h2>Today</h2><ul>
+<li><b>Words</b> about rest, work and boredom</li>
+<li><b>Video:</b> why animals do nothing</li>
+<li><b>Grammar:</b> Present Perfect Simple and Present Perfect Continuous</li>
+<li><b>Reading:</b> a week of doing nothing</li>
+<li><b>Speaking:</b> rest, phones and switching off</li></ul></div>
+<div class="rule warn"><b>Open this page in Safari or Chrome</b>, not in the Telegram browser.</div>
+<div class="rule"><b>At the end, copy your answers</b> on the Cool-down tab and <b>send them to your teacher</b>.</div>
+</section>
+
+<section data-tab="Warm-up">
+<div class="card" data-name="Warm-up Ex 1"><h2>Warm-up Ex 1. Answer the questions.</h2><ol>
+<li>When did you last do <b>nothing</b> for a whole day?<textarea></textarea></li>
+<li>Is doing nothing <b>lazy</b> or <b>smart</b>? Why?<textarea></textarea></li></ol></div>
+<div class="card" data-name="Warm-up Ex 2"><h2>Warm-up Ex 2. Guess.</h2><p>What is the <b>slowest</b> animal on Earth? You will find the answer in the video.</p><ol id="w2"></ol></div>
+</section>
+
+<section data-tab="Vocabulary">
+<div class="card" id="words"><h2>Wordlist</h2><div class="scroll"><table>
+<tr><td><b>kick back</b></td><td>расслабиться, отдыхать</td></tr>
+<tr><td><b>as busy as a bee</b></td><td>очень занятой</td></tr>
+<tr><td><b>on the move</b></td><td>в движении</td></tr>
+<tr><td><b>shelter</b></td><td>укрытие, убежище</td></tr>
+<tr><td><b>evolve</b></td><td>эволюционировать, развиваться</td></tr>
+<tr><td><b>lounge about</b></td><td>бездельничать, валяться</td></tr>
+<tr><td><b>motionless</b></td><td>неподвижный</td></tr>
+<tr><td><b>industrious</b></td><td>трудолюбивый</td></tr>
+<tr><td><b>inactive</b></td><td>неактивный, бездействующий</td></tr>
+<tr><td><b>step in</b></td><td>вмешаться, прийти на помощь</td></tr>
+<tr><td><b>overrated</b></td><td>переоценённый</td></tr>
+<tr><td><b>boredom</b></td><td>скука</td></tr>
+<tr><td><b>curiosity</b></td><td>любопытство</td></tr>
+<tr><td><b>switch off</b></td><td>отключиться, перестать думать о делах</td></tr>
+<tr><td><b>get rid of</b></td><td>избавиться от</td></tr>
+</table></div></div>
+<div class="card" data-name="Vocabulary Ex 1"><h2>Vocabulary Ex 1. Explain the words in English.</h2><ol>
+<li><b>kick back</b><textarea></textarea></li><li><b>shelter</b><textarea></textarea></li><li><b>motionless</b><textarea></textarea></li>
+<li><b>industrious</b><textarea></textarea></li><li><b>overrated</b><textarea></textarea></li><li><b>switch off</b><textarea></textarea></li></ol></div>
+<div class="card" data-name="Vocabulary Ex 2"><h2>Vocabulary Ex 2. Complete the sentences.</h2><p>Drag a word to a gap, or tap the word and then tap the gap.</p><div id="bank"></div><ol id="gaps"></ol><button class="btn" data-check="gaps">Check</button><span class="score" id="s-gaps"></span></div>
+<div class="card" data-name="Vocabulary Ex 3"><h2>Vocabulary Ex 3. Choose the right word.</h2><ol id="v3"></ol><button class="btn" data-check="v3">Check</button><span class="score" id="s-v3"></span></div>
+</section>
+
+<section data-tab="Video">
+<div class="card"><h2>The Benefits of Doing Nothing</h2>
+<div class="video"><iframe src="https://www.youtube.com/embed/Y681hXWwhQY" title="The benefits of doing nothing" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div>
+<p>The video does not play? <a href="https://www.youtube.com/watch?v=Y681hXWwhQY" target="_blank" rel="noopener">Open it on YouTube</a>.</p></div>
+<div class="card" data-name="Video Ex 1"><h2>Video Ex 1. Before you watch.</h2><ol>
+<li>Do animals work hard <b>all day</b>? What do you think?<textarea></textarea></li>
+<li>Why do people feel <b>boredom</b>? Is it always bad?<textarea></textarea></li></ol></div>
+<div class="card" data-name="Video Ex 2"><h2>Video Ex 2. Watch. True or false?</h2><ol id="vt"></ol><button class="btn" data-check="vt">Check</button><span class="score" id="s-vt"></span></div>
+<div class="card" data-name="Video Ex 3"><h2>Video Ex 3. Watch again. Choose the right answer.</h2><ol id="vd"></ol><button class="btn" data-check="vd">Check</button><span class="score" id="s-vd"></span></div>
+<div class="card" data-name="Video Ex 4"><h2>Video Ex 4. Who says it?</h2><p><b>Beth</b> and <b>Neil</b> are the hosts. <b>Dan</b> studies ants. <b>Sandi</b> is a psychologist.</p><ol id="vw"></ol><button class="btn" data-check="vw">Check</button><span class="score" id="s-vw"></span></div>
+<div class="card" data-name="Video Ex 5"><h2>Video Ex 5. After you watch. Answer the questions.</h2><ol>
+<li>Why are so many ants <b>inactive</b>? Give two reasons.<textarea></textarea></li>
+<li>Why does Sandi think <b>boredom</b> is useful?<textarea></textarea></li>
+<li>Why is it hard to <b>switch off</b> today?<textarea></textarea></li></ol></div>
+</section>
+
+<section data-tab="Grammar">
+<div class="card" id="rules"><h2>Grammar. Present Perfect Simple and Continuous</h2>
+<p>From the video: <b>"I've spent all day in meetings."</b> and <b>"What have you been doing today?"</b> Both are Present Perfect. They <b>connect the past and now</b>, but they look at it differently.</p>
+<div class="scroll"><table>
+<tr><th></th><th>Present Perfect Simple</th><th>Present Perfect Continuous</th></tr>
+<tr><td><b>Form</b></td><td>have / has + <b>V3</b></td><td>have / has + <b>been</b> + <b>V-ing</b></td></tr>
+<tr><td><b>Focus</b></td><td>the <b>result</b>: what is finished, how many</td><td>the <b>activity</b>: what you were busy with, how long</td></tr>
+<tr><td><b>Positive</b></td><td>I<b>'ve written</b> three emails.</td><td>I<b>'ve been writing</b> emails all morning.</td></tr>
+<tr><td><b>Negative</b></td><td>She <b>hasn't finished</b> her report.</td><td>She <b>hasn't been sleeping</b> well.</td></tr>
+<tr><td><b>Question</b></td><td><b>How many</b> books <b>have</b> you <b>read</b>?</td><td><b>How long have</b> you <b>been waiting</b>?</td></tr>
+<tr><td><b>Words</b></td><td>already, yet, just, ever, never, how many, three times</td><td>all day, all morning, for two hours, since 9, lately, how long</td></tr>
+</table></div>
+<div class="rule"><b>Result you can count → Simple.</b> I<b>'ve cleaned</b> two rooms.<br><b>Activity, maybe not finished → Continuous.</b> I<b>'ve been cleaning</b> all day, and I'm tired.</div>
+<div class="rule"><b>You can see the effect now → Continuous.</b> Your eyes are red. <b>Have</b> you <b>been crying</b>? · You're dirty! What <b>have</b> you <b>been doing</b>?</div>
+<div class="rule warn"><b>State verbs: only Simple.</b> know, like, love, hate, want, believe, understand, have (= own).<br>I<b>'ve known</b> her for years. Not: <s>I've been knowing</s>.</div>
+<div class="rule"><b>Short forms:</b> I have → I<b>'ve</b> · she has → she<b>'s</b> · have not → <b>haven't</b> · has not → <b>hasn't</b></div>
+</div>
+<div class="card" data-name="Grammar Ex 1"><h2>Grammar Ex 1. Choose the correct form.</h2><ol id="g1"></ol><button class="btn" data-check="g1">Check</button><span class="score" id="s-g1"></span></div>
+<div class="card" data-name="Grammar Ex 2"><h2>Grammar Ex 2. Put the verb in the correct form.</h2><p>Write only the verb.</p><ol id="g2">
+<li>I ____ (scroll) on my phone for an hour, and I'm still bored.<textarea data-a="have been scrolling"></textarea></li>
+<li>She ____ (read) four books this month.<textarea data-a="has read|'s read"></textarea></li>
+<li>They ____ (argue) all morning, and now nobody is talking.<textarea data-a="have been arguing"></textarea></li>
+<li>I ____ (never / try) yoga.<textarea data-a="have never tried"></textarea></li>
+<li>My brother ____ (lounge about) at home since he quit his job.<textarea data-a="has been lounging about|'s been lounging about"></textarea></li>
+<li>We ____ (not / finish) the project yet.<textarea data-a="have not finished|haven't finished"></textarea></li>
+</ol><button class="btn" data-check="g2">Check</button><span class="score" id="s-g2"></span></div>
+<div class="card" data-name="Grammar Ex 3"><h2>Grammar Ex 3. Correct the mistakes.</h2><p>Write the whole sentence.</p><ol id="g3">
+<li>I have been knowing my best friend for twenty years.<textarea data-a="i have known my best friend for twenty years"></textarea></li>
+<li>How many emails have you been writing today?<textarea data-a="how many emails have you written today"></textarea></li>
+<li>She works here since 2020.<textarea data-a="she has been working here since 2020|she has worked here since 2020|she's been working here since 2020|she's worked here since 2020"></textarea></li>
+<li>I have repaired my bike all morning, so I'm dirty.<textarea data-a="i have been repairing my bike all morning so i'm dirty|i have been repairing my bike all morning so i am dirty"></textarea></li>
+<li>I've been finish my homework. Now I can kick back.<textarea data-a="i have finished my homework now i can kick back"></textarea></li>
+</ol><button class="btn" data-check="g3">Check</button><span class="score" id="s-g3"></span></div>
+</section>
+
+<section data-tab="Reading">
+<div class="card story" id="text"><h2>Reading. A Week of Doing Nothing</h2>
+<p>I'm a manager, and for years I have been as busy as a bee. I have answered thousands of emails, and I have been running from meeting to meeting since 2019. Last month I watched a video about lazy animals, and it changed my week.</p>
+<p>Did you know that lions lounge about for up to twenty hours a day? And ants, the most industrious insects, are not always on the move. About half of them are motionless at any time. Some of them are waiting to step in if something goes wrong. The others are just resting. So I asked myself: why can't I?</p>
+<p>For the last seven days, I have been doing an experiment. Every evening at eight o'clock, I switch off my phone. I haven't opened my work chat once. I have been sitting on my balcony, looking at the city and kicking back. At first, the boredom was terrible. Then something strange happened. I have had three new ideas for my team, and I have finally fixed an old problem at work. My curiosity has come back.</p>
+<p>My colleagues have noticed the change. "You look different," one of them said. "What have you been doing?" "Nothing," I answered. "Being busy all the time is overrated."</p>
+<p>I have decided to get rid of my evening emails forever. We can't live like sloths, but we can learn from them.</p></div>
+<div class="card" data-name="Reading Ex 1"><h2>Reading Ex 1. Answer the questions.</h2><ol>
+<li>How long has the writer been doing the experiment?<textarea></textarea></li>
+<li>What has the writer been doing every evening?<textarea></textarea></li>
+<li>What good things have happened because of the boredom?<textarea></textarea></li></ol></div>
+<div class="card" data-name="Reading Ex 2"><h2>Reading Ex 2. Find the grammar in the text.</h2><ol>
+<li>Write <b>three</b> Present Perfect <b>Continuous</b> forms.<textarea></textarea></li>
+<li>Write <b>three</b> Present Perfect <b>Simple</b> forms.<textarea></textarea></li>
+<li>Choose one Continuous form. Why is it Continuous, not Simple?<textarea></textarea></li></ol></div>
+<div class="card" data-name="Reading Ex 3"><h2>Reading Ex 3. Find the word or phrase in the text.</h2><ol id="r3">
+<li>very hard-working<textarea data-a="industrious"></textarea></li>
+<li>not moving at all<textarea data-a="motionless"></textarea></li>
+<li>help when there is a problem<textarea data-a="step in"></textarea></li>
+<li>turn off<textarea data-a="switch off"></textarea></li>
+<li>not as good as people say<textarea data-a="overrated"></textarea></li>
+<li>stop having something you don't want<textarea data-a="get rid of"></textarea></li>
+</ol><button class="btn" data-check="r3">Check</button><span class="score" id="s-r3"></span></div>
+</section>
+
+<section data-tab="Speaking">
+<div class="rule">What <b>have you been doing</b> lately? · I<b>'ve been working</b> a lot. · I<b>'ve finished</b>… · <b>How long have you been</b>…?</div>
+<div class="card"><h2>Speaking Ex 1. Talk about your life.</h2><ol>
+<li>What have you been doing lately? What have you finished this week?</li>
+<li>How long have you been working at your job? Has it changed you?</li>
+<li>How do you switch off after work? Is it easy or hard for you?</li>
+<li>How much time do you spend scrolling every day? Have you been scrolling more lately?</li>
+<li>When were you bored last time? What did you do?</li>
+<li>Has boredom ever given you a good idea?</li>
+<li>Do you know someone who is always as busy as a bee? Are they happy?</li>
+<li>Is being productive all the time overrated? Why or why not?</li>
+<li>Have you ever felt guilty when you were lounging about?</li>
+<li>Would you be happy if you had a whole week with nothing to do?</li></ol></div>
+<div class="card"><h2>Speaking Ex 2. Choose and explain.</h2><ol>
+<li>A week with <b>no phone</b>, or a week with <b>no free time</b>?</li>
+<li><b>Kick back</b> at home, or travel and be <b>on the move</b>?</li>
+<li>A boss who wants you <b>industrious</b> every minute, or a boss who doesn't care what you do?</li>
+<li>Are you more like an <b>ant</b> or a <b>sloth</b>?</li></ol></div>
+<div class="card"><h2>Speaking Ex 3. Act out the situations.</h2><ol id="sit"></ol></div>
+</section>
+
+<section data-tab="Cool-down">
+<div class="card" data-name="Cool-down"><h2>Cool-down</h2><ol>
+<li>Write one sentence about what you <b>have been doing</b> lately, and one about what you <b>have done</b> today.<textarea></textarea></li>
+<li>Choose <b>three new words</b> you will use this week.<textarea></textarea></li></ol></div>
+<div class="rule"><b>Copy your answers</b> and <b>send them to your teacher</b>.</div>
+<button class="btn" id="copy">Copy my answers</button><span class="score" id="copied"></span><textarea id="out" hidden readonly rows="12"></textarea>
+</section>
+</main>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const KEY='a2-video-doing-nothing';let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const secs=$$('section');
+function show(i){secs.forEach((s,j)=>s.classList.toggle('on',i===j));$$('#nav button').forEach((b,j)=>b.classList.toggle('on',i===j));S.tab=i;save();scrollTo(0,0)}
+secs.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.dataset.tab;b.onclick=()=>show(i);$('#nav').appendChild(b)});
+$$('textarea:not(#out)').forEach((t,i)=>{t.value=S['t'+i]||'';t.oninput=()=>{S['t'+i]=t.value;t.classList.remove('ok','no');save()}});
+const CH={
+w2:["{giant tortoise|three-toed sloth|koala}"],
+v3:["Birds {stepped in|*evolved|switched off} from dinosaurs millions of years ago.","On Sundays I {evolve|get rid of|*lounge about} in my pajamas and don't feel guilty.","My gym card has been {industrious|*inactive|overrated} since summer. Oops.","Children ask a thousand questions because of their {*curiosity|boredom|shelter}.","Before I move, I want to {kick back|*get rid of|step in} my old clothes."],
+vt:["Neil has been relaxing all day. {True|*False}","Beth says she is as busy as a bee. {*True|False}","Lions can sleep up to twenty hours a day. {*True|False}","All the ants in a nest work all the time. {True|*False}","Some inactive ants are ready to help if there is a disaster. {*True|False}","Sandi thinks boredom is always bad. {True|*False}","Neil guesses the slowest animal correctly. {*True|False}","Today it is easy to switch off. {True|*False}"],
+vd:["Before the programme, Neil was {*in meetings, shopping and at the school|at home on the sofa|at the zoo}.","In an ant nest, about {a quarter|*half|all} of the ants are inactive.","Sandi thinks boredom can lead to {laziness|*new inventions|bad sleep}.","Today people are always {*scrolling and swiping|sleeping|reading books}.","The top speed of a three-toed sloth is about 30 centimetres per {second|*minute|hour}.","Sloths are so slow that {*algae|flowers|mushrooms} grow on their coats."],
+vw:["I'm exhausted! {Beth|*Neil|Dan|Sandi}","I've been sitting around and doing nothing. {*Beth|Neil|Dan|Sandi}","About half of the ants are inactive at any time. {Beth|Neil|*Dan|Sandi}","Without boredom, people wouldn't have invented bread or fire. {Beth|Neil|Dan|*Sandi}","I think it's the three-toed sloth. {Beth|*Neil|Dan|Sandi}"],
+g1:["I'm so tired. {I've cleaned|*I've been cleaning} the house all day.","Look! {I've been painting|*I've painted} three pictures this week.","Your eyes are red. {*Have you been crying|Have you cried}?","{She's been knowing|*She's known} him since school.","How many cups of coffee {have you been having|*have you had} today?","My neighbor {has played|*has been playing} the drums since 7 a.m. I'm going crazy!","{I've been finishing|*I've finished} my report. Now I can switch off.","Sorry I'm late! {*Have you been waiting|Have you waited} long?"]};
+for(const id in CH){let g=0;CH[id].forEach(line=>{const li=document.createElement('li');li.innerHTML=line.replace(/\{([^}]+)\}/g,(m,o)=>{const k=id+'-'+g++;return '<span class="grp" data-k="'+k+'">'+o.split('|').map(w=>'<button class="opt" data-ok="'+(w[0]=='*'?1:0)+'">'+w.replace('*','')+'</button>').join(' ')+'</span>'});$('#'+id).appendChild(li)})}
+$$('.grp').forEach(g=>{const bs=[...g.children];bs.forEach((b,i)=>{if(S[g.dataset.k]===i)b.classList.add('sel');b.onclick=()=>{bs.forEach(x=>x.classList.remove('sel','ok','no'));b.classList.add('sel');S[g.dataset.k]=i;save()}})});
+const GAP=[["After a long week, I just want to "," on the sofa with a pizza.","kick back"],["My sister has three jobs and two kids. She's always ",".","as busy as a bee"],["Tourists in Paris are always ",": museums, cafés, shops, more museums.","on the move"],["When the storm started, we found "," in an old church.","shelter"],["The cat sat "," for an hour and watched the bird.","motionless"],["My new colleague is very ",": she comes early and never complains.","industrious"],["When my friends start a fight, I usually "," and stop it.","step in"],["Expensive restaurants are often ",": the food is not that good.","overrated"],["On long flights, I read books to fight ",".","boredom"],["I can't "," after work. I keep thinking about my emails.","switch off"]];
+if(!S.order){S.order=shuffle(GAP.map(g=>g[2]));save()}const BANK=S.order;
+S.gap=S.gap||{};let picked=null;
+function place(i,w){for(const k in S.gap)if(S.gap[k]===w)delete S.gap[k];if(i!==null)S.gap[i]=w;picked=null;save();draw()}
+function draw(){const used=Object.values(S.gap),bank=$('#bank');bank.innerHTML='';BANK.filter(w=>!used.includes(w)).forEach(w=>{const c=document.createElement('button');c.className='chip'+(picked===w?' sel':'');c.textContent=w;c.draggable=true;c.onclick=()=>{picked=picked===w?null:w;draw()};c.ondragstart=e=>e.dataTransfer.setData('text',w);bank.appendChild(c)});
+const ol=$('#gaps');ol.innerHTML='';GAP.forEach((g,i)=>{const li=document.createElement('li'),s=document.createElement('span');s.className='slot';s.textContent=S.gap[i]||' ';s.onclick=()=>{if(picked)place(i,picked);else if(S.gap[i]){delete S.gap[i];save();draw()}};s.ondragover=e=>e.preventDefault();s.ondrop=e=>{e.preventDefault();const w=e.dataTransfer.getData('text');if(BANK.includes(w))place(i,w)};li.append(g[0],s,g[1]);ol.appendChild(li)})}
+draw();
+const norm=v=>v.toLowerCase().replace(/[’`]/g,"'").replace(/'ve\b/g,' have').replace(/[.,!?;:"]/g,' ').replace(/\s+/g,' ').trim();
+$$('[data-check]').forEach(btn=>btn.onclick=()=>{const id=btn.dataset.check;let n=0,t=0;const mark=(el,ok)=>{el.classList.remove('ok','no');el.classList.add(ok?'ok':'no');t++;if(ok)n++};
+if(id=='gaps')$$('.slot').forEach((s,i)=>mark(s,S.gap[i]===GAP[i][2]));
+else if($('#'+id+' .grp'))$$('#'+id+' .grp').forEach(g=>{const s=g.querySelector('.sel');if(s)mark(s,s.dataset.ok=='1');else t++});
+else $$('#'+id+' textarea').forEach(a=>mark(a,a.dataset.a.split('|').map(norm).includes(norm(a.value))));
+$('#s-'+id).textContent=n+' / '+t});
+const SIT=[["Workaholic friend","Your friend has been working twelve hours a day for a month. Persuade your friend to take a day off.","Your friend has a big deadline on Monday."],["Lazy weekend","You have been lounging about all weekend. Your mom calls and asks what you have done.","She wants you to help her move tomorrow."],["Empty day","Your boss asks what you have been doing all day. You haven't finished anything.","Your boss has been watching you through the window."],["Phone-free evening","You want a phone-free evening with your partner. Explain your plan and the rules.","Your partner has been waiting for an important call."],["Burnout","A colleague looks exhausted. Ask what has been happening and give advice.","Your colleague says rest is overrated."],["Holiday","You have just come back from a week of doing nothing. Tell a friend what you have been doing and what you have learned.","Your friend thinks you were lazy."]];
+SIT.forEach(x=>{const li=document.createElement('li');li.innerHTML='<b>'+x[0]+'.</b> '+x[1]+'<br><span class="tw">Twist:</span> '+x[2];$('#sit').appendChild(li)});
+['words','rules','text'].forEach(id=>{const c=$('#'+id).cloneNode(true);c.removeAttribute('id');$('#peek').appendChild(c)});
+const cur=$('#curtain');let y=null;
+$('#pull').onclick=()=>cur.classList.add('open');$('#close').onclick=()=>cur.classList.remove('open');
+$('#pull').ontouchstart=e=>y=e.touches[0].clientY;$('#pull').ontouchmove=e=>{if(y!==null&&e.touches[0].clientY-y>25)cur.classList.add('open')};
+$('#copy').onclick=()=>{let o='The Benefits of Doing Nothing\n';
+$$('[data-name]').forEach(c=>{o+='\n'+c.dataset.name+'\n';
+if(c.querySelector('#gaps'))o+=GAP.map((g,i)=>(i+1)+'. '+(S.gap[i]||'____')).join('\n');
+else if(c.querySelector('.grp'))o+=[...c.querySelectorAll('ol>li')].map((li,i)=>(i+1)+'. '+[...li.querySelectorAll('.grp')].map(g=>{const s=g.querySelector('.sel');return s?s.textContent:'____'}).join(' / ')).join('\n');
+else o+=[...c.querySelectorAll('textarea')].map((a,i)=>(i+1)+'. '+(a.value||'____')).join('\n');
+o+='\n'});
+const out=$('#out'),fail=()=>{out.hidden=false;out.value=o;out.select();$('#copied').textContent='Select the text below and copy it.'};
+if(navigator.clipboard)navigator.clipboard.writeText(o).then(()=>$('#copied').textContent='Copied!',fail);else fail()};
+show(S.tab||0);
+</script>
+</body>
+</html>
