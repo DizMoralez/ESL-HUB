@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Review: If, Comparisons, Present Perfect</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;800&display=swap">
+<style>
+:root{--r:#c8102e;--g:#0b7a3b;--k:#111}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--k);font:17px/1.55 'Atkinson Hyperlegible',system-ui,sans-serif}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.2;margin:0 0 10px}
+#top{position:sticky;top:0;z-index:5;background:var(--k)}
+#pull{display:block;width:100%;border:0;background:var(--r);color:#fff;font:700 14px 'Atkinson Hyperlegible',sans-serif;padding:7px;cursor:pointer;touch-action:none}
+nav{display:flex;gap:4px;overflow-x:auto;padding:8px;max-width:760px;margin:0 auto}
+nav button{flex:0 0 auto;border:2px solid #fff;background:transparent;color:#fff;border-radius:99px;padding:6px 13px;font:700 15px 'Atkinson Hyperlegible',sans-serif;cursor:pointer}
+nav button.on{background:var(--g);border-color:var(--g)}
+main{max-width:760px;margin:0 auto;padding:18px 14px 60px}
+section{display:none}section.on{display:block}
+.card{border:2px solid var(--k);border-radius:12px;padding:16px;margin:0 0 16px}
+.card h2{font-size:1.2rem;color:var(--r)}
+h1{font-size:2rem}
+.rule{border:3px solid var(--g);border-radius:10px;padding:12px 14px;margin:12px 0}
+.warn{border-color:var(--r)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+td,th{border:1px solid var(--k);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--k);color:#fff}
+li{margin:0 0 12px}
+textarea{width:100%;min-height:52px;border:2px solid #777;border-radius:8px;padding:8px;font:inherit;margin-top:5px}
+textarea:focus{border-color:var(--g);outline:none}
+.btn{border:0;background:var(--k);color:#fff;border-radius:8px;padding:10px 18px;font:700 16px 'Atkinson Hyperlegible',sans-serif;cursor:pointer}
+.opt{border:2px solid var(--k);background:#fff;color:var(--k);border-radius:7px;padding:2px 10px;margin:2px;font:inherit;cursor:pointer}
+.opt.sel{background:var(--k);color:#fff}
+.chip{border:2px solid var(--g);background:#fff;color:var(--k);border-radius:99px;padding:5px 13px;margin:3px;font:700 15px 'Atkinson Hyperlegible',sans-serif;cursor:grab}
+.chip.sel{background:var(--g);color:#fff}
+.slot{display:inline-block;min-width:130px;border:2px dashed #555;border-radius:7px;padding:0 8px;text-align:center;cursor:pointer}
+.ok{background:var(--g)!important;border-color:var(--g)!important;color:#fff!important}
+.no{background:var(--r)!important;border-color:var(--r)!important;color:#fff!important}
+.score{font-weight:700;margin-left:10px}
+#curtain{position:fixed;inset:0 0 auto 0;max-height:85vh;overflow:auto;background:#fff;border-bottom:6px solid var(--r);box-shadow:0 12px 30px #0006;padding:16px;z-index:10;transform:translateY(-110%);transition:transform .25s}
+#curtain.open{transform:none}
+#curtain>div{max-width:760px;margin:0 auto}
+</style>
+</head>
+<body>
+<div id="curtain"><div><button class="btn" id="close">Close ▲</button><div id="peek"></div></div></div>
+<div id="top"><button id="pull">▼ Pull down: words, rules, text</button><nav id="nav"></nav></div>
+<main>
+
+<section data-tab="Welcome">
+<h1>Review Day</h1>
+<div class="card"><h2>This is a review lesson</h2><ul>
+<li><b>Words</b> about work, family and decisions</li>
+<li><b>Grammar:</b> Zero, First and Second Conditional</li>
+<li><b>Grammar:</b> comparisons and pronouns</li>
+<li><b>Grammar:</b> Present Perfect Simple and Continuous</li>
+<li><b>Reading</b> and <b>speaking</b></li></ul></div>
+<div class="rule warn"><b>Open this page in Safari or Chrome</b>, not in the Telegram browser.</div>
+<div class="rule"><b>At the end, copy your answers</b> on the Cool-down tab and <b>send them to your teacher</b>.</div>
+</section>
+
+<section data-tab="Warm-up">
+<div class="card" data-name="Warm-up Ex 1"><h2>Warm-up Ex 1. Answer the questions.</h2><p><b>"Boredom is the mother of invention."</b></p><ol>
+<li>Do you agree? Why or why not?<textarea></textarea></li>
+<li>What do you do when you are bored?<textarea></textarea></li></ol></div>
+</section>
+
+<section data-tab="Vocabulary">
+<div class="card" id="words"><h2>Wordlist</h2><div class="scroll"><table>
+<tr><td><b>argue</b></td><td>спорить</td></tr>
+<tr><td><b>get angry</b></td><td>разозлиться</td></tr>
+<tr><td><b>quit</b></td><td>бросить, уволиться</td></tr>
+<tr><td><b>resign</b></td><td>уйти в отставку, уволиться официально</td></tr>
+<tr><td><b>make a decision</b></td><td>принять решение</td></tr>
+<tr><td><b>depend on</b></td><td>зависеть от</td></tr>
+<tr><td><b>sign</b></td><td>подписать</td></tr>
+<tr><td><b>rarely</b></td><td>редко</td></tr>
+<tr><td><b>invite</b></td><td>приглашать</td></tr>
+<tr><td><b>relative</b></td><td>родственник</td></tr>
+<tr><td><b>benefit</b></td><td>польза</td></tr>
+<tr><td><b>quarter</b></td><td>четверть</td></tr>
+<tr><td><b>nest</b></td><td>гнездо</td></tr>
+<tr><td><b>boredom</b></td><td>скука</td></tr>
+<tr><td><b>invention</b></td><td>изобретение</td></tr>
+</table></div></div>
+<div class="card" data-name="Vocabulary Ex 1"><h2>Vocabulary Ex 1. Explain the words in English.</h2><ol>
+<li><b>resign</b><textarea></textarea></li><li><b>boredom</b><textarea></textarea></li><li><b>relative</b><textarea></textarea></li>
+<li><b>nest</b><textarea></textarea></li><li><b>invention</b><textarea></textarea></li><li><b>quarter</b><textarea></textarea></li></ol></div>
+<div class="card" data-name="Vocabulary Ex 2"><h2>Vocabulary Ex 2. Complete the sentences.</h2><p>Drag a word to a gap, or tap the word and then tap the gap.</p><div id="bank"></div><ol id="gaps"></ol><button class="btn" data-check="gaps">Check</button><span class="score" id="s-gaps"></span></div>
+<div class="card" data-name="Vocabulary Ex 3"><h2>Vocabulary Ex 3. Choose the right word.</h2><ol id="v3"></ol><button class="btn" data-check="v3">Check</button><span class="score" id="s-v3"></span></div>
+</section>
+
+<section data-tab="Grammar">
+<div id="rules">
+<div class="card"><h2>Grammar. Conditionals</h2><div class="scroll"><table>
+<tr><th></th><th>If part</th><th>Result</th><th>Example</th></tr>
+<tr><td><b>Zero</b> (always true)</td><td>Present Simple</td><td>Present Simple</td><td>If you freeze water, it <b>turns</b> into ice.</td></tr>
+<tr><td><b>First</b> (real future)</td><td>Present Simple</td><td><b>will</b> + verb</td><td>If I <b>finish</b> early, I <b>will call</b> you.</td></tr>
+<tr><td><b>Second</b> (imagine)</td><td>Past Simple</td><td><b>would</b> + verb</td><td>If I <b>had</b> wings, I <b>would fly</b> to work.</td></tr>
+</table></div>
+<div class="rule warn"><b>will / would + be</b>: I <b>will be</b> late. Everyone <b>would be</b> happy.<br><b>Negative:</b> if it <b>doesn't</b> rain · if she <b>isn't</b> busy.<br><b>He / she / it + s</b>: if it <b>snows</b>.</div></div>
+<div class="card"><h2>Grammar. Comparisons and pronouns</h2>
+<div class="rule">tall → <b>taller than</b> → <b>the tallest</b><br>bad → <b>worse than</b> → <b>the worst</b><br><b>as … as</b>: I don't sing <b>as</b> well <b>as</b> my sister.</div>
+<div class="scroll"><table>
+<tr><th>Who does it</th><td>I</td><td>you</td><td>he</td><td>she</td><td>we</td><td>they</td></tr>
+<tr><th>Who gets it</th><td>me</td><td>you</td><td>him</td><td>her</td><td>us</td><td>them</td></tr>
+<tr><th>Whose + noun</th><td>my</td><td>your</td><td>his</td><td>her</td><td>our</td><td>their</td></tr>
+<tr><th>No noun</th><td>mine</td><td>yours</td><td>his</td><td>hers</td><td>ours</td><td>theirs</td></tr>
+</table></div></div>
+<div class="card"><h2>Grammar. Present Perfect</h2>
+<div class="rule"><b>Simple:</b> have / has + V3. <b>Result, how many.</b> I<b>'ve baked</b> two cakes.<br><b>Continuous:</b> have / has been + V-ing. <b>Activity, how long.</b> I<b>'ve been baking</b> all day.<br><b>know, like, love, want</b>: only Simple.</div></div>
+</div>
+<div class="card" data-name="Grammar Ex 1"><h2>Grammar Ex 1. Put the verb in the correct form.</h2><p>Write only the verb.</p><ol id="g1">
+<li>If the café is closed, we ____ (be) sad.<textarea data-a="will be|'ll be"></textarea></li>
+<li>If I had a dog, I ____ (be) happier.<textarea data-a="would be|'d be"></textarea></li>
+<li>If the bus ____ (not / come), I'll take a taxi.<textarea data-a="doesn't come|does not come"></textarea></li>
+<li>If he ____ (not / be) busy, he'll call.<textarea data-a="isn't|is not"></textarea></li>
+<li>If she ____ (finish) early, she'll text me.<textarea data-a="finishes"></textarea></li>
+</ol><button class="btn" data-check="g1">Check</button><span class="score" id="s-g1"></span></div>
+<div class="card" data-name="Grammar Ex 2"><h2>Grammar Ex 2. Correct the mistakes.</h2><p>Write the whole sentence.</p><ol id="g2">
+<li>If I will be free, I will call you.<textarea data-a="if i am free i will call you|if i'm free i will call you|if i am free i'll call you|if i'm free i'll call you"></textarea></li>
+<li>I don't cook as well than my mom.<textarea data-a="i don't cook as well as my mom|i don't cook as well as my mom does|i do not cook as well as my mom"></textarea></li>
+<li>He is the most tall person in my family.<textarea data-a="he is the tallest person in my family|he's the tallest person in my family"></textarea></li>
+<li>I gave she my number.<textarea data-a="i gave her my number|i gave my number to her"></textarea></li>
+<li>I have been knowing her for five years.<textarea data-a="i have known her for five years"></textarea></li>
+</ol><button class="btn" data-check="g2">Check</button><span class="score" id="s-g2"></span></div>
+<div class="card" data-name="Grammar Ex 3"><h2>Grammar Ex 3. Choose the correct form.</h2><ol id="g3"></ol><button class="btn" data-check="g3">Check</button><span class="score" id="s-g3"></span></div>
+</section>
+
+<section data-tab="Reading">
+<div class="card" id="text"><h2>Reading. The Phone Box</h2>
+<p>My grandmother has a rule: if you come to dinner, you put your phone in a box. Last Sunday she invited all our relatives, about twenty people. At first I was dying of boredom.</p>
+<p>But then something happened. My uncle, who is usually quieter than a fish, told stories all evening. My little cousins started to make a paper nest, and they have been making birds for it since Sunday. My dad and my aunt didn't argue once. That is rarer than snow in July!</p>
+<p>I have made a decision: if I have a party, I will use the box too. If I were braver, I would put my boss's phone in it.</p></div>
+<div class="card" data-name="Reading Ex 1"><h2>Reading Ex 1. Answer the questions.</h2><ol>
+<li>What happens if you come to the grandmother's dinner?<textarea></textarea></li>
+<li>What did the uncle do? Is he usually like that?<textarea></textarea></li>
+<li>What decision has the writer made?<textarea></textarea></li></ol></div>
+</section>
+
+<section data-tab="Speaking">
+<div class="card"><h2>Speaking Ex 1. Talk about your life.</h2><ol>
+<li>What have you been doing a lot lately?</li>
+<li>How many films have you watched this month?</li>
+<li>If you had a free day with no phone, what would you do?</li>
+<li>Who in your family is calmer than you?</li>
+<li>If your plans for Saturday change, what will you do?</li>
+<li>Which decision is harder than it looks?</li></ol></div>
+<div class="card"><h2>Speaking Ex 2. Act out the situations.</h2><ol>
+<li><b>The box:</b> persuade your friend to put the phone in the box. Your friend is waiting for an important message.</li>
+<li><b>The job:</b> your friend wants to quit tomorrow. Give advice with <b>If I were you…</b></li>
+<li><b>The dinner:</b> two relatives are arguing at the table. Stop them.</li></ol></div>
+</section>
+
+<section data-tab="Cool-down">
+<div class="card" data-name="Cool-down"><h2>Cool-down</h2><ol>
+<li>Write one sentence with <b>will be</b> and one with <b>would be</b>.<textarea></textarea></li>
+<li>Choose <b>three words</b> you will use this week.<textarea></textarea></li></ol></div>
+<div class="rule"><b>Copy your answers</b> and <b>send them to your teacher</b>.</div>
+<button class="btn" id="copy">Copy my answers</button><span class="score" id="copied"></span><textarea id="out" hidden readonly rows="12"></textarea>
+</section>
+</main>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const KEY='review-2026-12-10';let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const secs=$$('section');
+function show(i){secs.forEach((s,j)=>s.classList.toggle('on',i===j));$$('#nav button').forEach((b,j)=>b.classList.toggle('on',i===j));S.tab=i;save();scrollTo(0,0)}
+secs.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.dataset.tab;b.onclick=()=>show(i);$('#nav').appendChild(b)});
+$$('textarea:not(#out)').forEach((t,i)=>{t.value=S['t'+i]||'';t.oninput=()=>{S['t'+i]=t.value;t.classList.remove('ok','no');save()}});
+const CH={
+v3:["Fifteen minutes is a {half|*quarter|nest} of an hour.","The birds are building a {relative|benefit|*nest} on our roof.","The telephone was a great {*invention|boredom|decision}.","After the scandal, the director had to {sign|invite|*resign}.","When there is nothing to do, I feel {benefit|*boredom|quarter}."],
+g3:["My bag is {as heavy than|*as heavy as|more heavy as} yours.","January is {more cold|the coldest|*colder} than November.","It was {*the worst|the most bad|the worse} day of my week.","This car belongs to us. It's {our|*ours|us}.","He is nice, but I don't understand {he|his|*him}.","I've {been knowing|*known} this song since school.","She {has cooked|*has been cooking} all morning, and she is still in the kitchen.","I've {*watched|been watching} three films this week."]};
+for(const id in CH){let g=0;CH[id].forEach(line=>{const li=document.createElement('li');li.innerHTML=line.replace(/\{([^}]+)\}/g,(m,o)=>{const k=id+'-'+g++;return '<span class="grp" data-k="'+k+'">'+o.split('|').map(w=>'<button class="opt" data-ok="'+(w[0]=='*'?1:0)+'">'+w.replace('*','')+'</button>').join(' ')+'</span>'});$('#'+id).appendChild(li)})}
+$$('.grp').forEach(g=>{const bs=[...g.children];bs.forEach((b,i)=>{if(S[g.dataset.k]===i)b.classList.add('sel');b.onclick=()=>{bs.forEach(x=>x.classList.remove('sel','ok','no'));b.classList.add('sel');S[g.dataset.k]=i;save()}})});
+const GAP=[["Read the contract before you "," it.","sign"],["I "," cook. My kitchen thinks I moved away.","rarely"],["If the Wi-Fi stops again, I will ",".","get angry"],["My brothers "," about the TV remote every night.","argue"],["I want to "," my job and open a bakery.","quit"],["Coffee or tea? Come on, ","!","make a decision"],["Our plans for Saturday "," the weather.","depend on"],["We want to "," all our friends to the party.","invite"],["At weddings I meet "," I have never seen before.","relatives"],["One "," of walking to work is that you sleep better.","benefit"]];
+if(!S.order){S.order=shuffle(GAP.map(g=>g[2]));save()}const BANK=S.order;
+S.gap=S.gap||{};let picked=null;
+function place(i,w){for(const k in S.gap)if(S.gap[k]===w)delete S.gap[k];S.gap[i]=w;picked=null;save();draw()}
+function draw(){const used=Object.values(S.gap),bank=$('#bank');bank.innerHTML='';BANK.filter(w=>!used.includes(w)).forEach(w=>{const c=document.createElement('button');c.className='chip'+(picked===w?' sel':'');c.textContent=w;c.draggable=true;c.onclick=()=>{picked=picked===w?null:w;draw()};c.ondragstart=e=>e.dataTransfer.setData('text',w);bank.appendChild(c)});
+const ol=$('#gaps');ol.innerHTML='';GAP.forEach((g,i)=>{const li=document.createElement('li'),s=document.createElement('span');s.className='slot';s.textContent=S.gap[i]||' ';s.onclick=()=>{if(picked)place(i,picked);else if(S.gap[i]){delete S.gap[i];save();draw()}};s.ondragover=e=>e.preventDefault();s.ondrop=e=>{e.preventDefault();const w=e.dataTransfer.getData('text');if(BANK.includes(w))place(i,w)};li.append(g[0],s,g[1]);ol.appendChild(li)})}
+draw();
+const norm=v=>v.toLowerCase().replace(/[’`]/g,"'").replace(/'ve\b/g,' have').replace(/[.,!?;:"]/g,' ').replace(/\s+/g,' ').trim();
+$$('[data-check]').forEach(btn=>btn.onclick=()=>{const id=btn.dataset.check;let n=0,t=0;const mark=(el,ok)=>{el.classList.remove('ok','no');el.classList.add(ok?'ok':'no');t++;if(ok)n++};
+if(id=='gaps')$$('.slot').forEach((s,i)=>mark(s,S.gap[i]===GAP[i][2]));
+else if($('#'+id+' .grp'))$$('#'+id+' .grp').forEach(g=>{const s=g.querySelector('.sel');if(s)mark(s,s.dataset.ok=='1');else t++});
+else $$('#'+id+' textarea').forEach(a=>mark(a,a.dataset.a.split('|').map(norm).includes(norm(a.value))));
+$('#s-'+id).textContent=n+' / '+t});
+['words','rules','text'].forEach(id=>{const c=$('#'+id).cloneNode(true);c.removeAttribute('id');$('#peek').appendChild(c)});
+const cur=$('#curtain');let y=null;
+$('#pull').onclick=()=>cur.classList.add('open');$('#close').onclick=()=>cur.classList.remove('open');
+$('#pull').ontouchstart=e=>y=e.touches[0].clientY;$('#pull').ontouchmove=e=>{if(y!==null&&e.touches[0].clientY-y>25)cur.classList.add('open')};
+$('#copy').onclick=()=>{let o='Review lesson\n';
+$$('[data-name]').forEach(c=>{o+='\n'+c.dataset.name+'\n';
+if(c.querySelector('#gaps'))o+=GAP.map((g,i)=>(i+1)+'. '+(S.gap[i]||'____')).join('\n');
+else if(c.querySelector('.grp'))o+=[...c.querySelectorAll('ol>li')].map((li,i)=>(i+1)+'. '+[...li.querySelectorAll('.grp')].map(g=>{const s=g.querySelector('.sel');return s?s.textContent:'____'}).join(' / ')).join('\n');
+else o+=[...c.querySelectorAll('textarea')].map((a,i)=>(i+1)+'. '+(a.value||'____')).join('\n');
+o+='\n'});
+const out=$('#out'),fail=()=>{out.hidden=false;out.value=o;out.select();$('#copied').textContent='Select the text below and copy it.'};
+if(navigator.clipboard)navigator.clipboard.writeText(o).then(()=>$('#copied').textContent='Copied!',fail);else fail()};
+show(S.tab||0);
+</script>
+</body>
+</html>
