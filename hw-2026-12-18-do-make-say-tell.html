@@ -147,13 +147,12 @@ function evalEx(id){
  if(KEYS[id])return $$('#'+id+' input').map((el,i)=>({el,ans:el.value.trim(),ok:KEYS[id][i][2].map(norm).includes(norm(el.value))}));
  if(id==='v2')return $$('#v2 .drop').map((el,i)=>({el:S.v2[i]?el:null,ans:S.v2[i]||'',ok:S.v2[i]===V2[i][2]}));
  return $$('#v1 .grp').map((g,i)=>{const s=$('.sel',g);return{el:s,ans:s?s.textContent:'',ok:!!s&&s.textContent===V1[v1[i]],tail:' '+v1[i]}})}
-const showScore=(id,n,t)=>{const f=S.first[id];$('#s-'+id).textContent=(n===null?'':n+' / '+t+'  ·  ')+'first try '+f.n+' / '+f.t};
+const showScore=(id,n,t)=>{$('#s-'+id).textContent=n+' / '+t};
 $$('[data-check]').forEach(btn=>btn.onclick=()=>{const id=btn.dataset.check,r=evalEx(id);
  if(!r.some(x=>x.ans)){$('#s-'+id).textContent='Write your answers first.';return}
  let n=0;r.forEach(x=>{if(x.ok)n++;if(x.el){x.el.classList.remove('ok','no');x.el.classList.add(x.ok?'ok':'no')}});
  if(!S.first[id]){S.first[id]={n,t:r.length,a:r.map(x=>({a:x.ans,ok:x.ok}))};save()}
  showScore(id,n,r.length)});
-Object.keys(S.first).forEach(id=>showScore(id,null,0));
 
 const secs=$$('section');function show(i){secs.forEach((s,j)=>s.classList.toggle('on',i===j));$$('#nav button').forEach((b,j)=>b.classList.toggle('on',i===j));S.tab=i;save();scrollTo(0,0)}
 secs.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.dataset.tab;b.onclick=()=>show(i);$('#nav').appendChild(b)});
