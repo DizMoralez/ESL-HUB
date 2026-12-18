@@ -60,12 +60,15 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 <tr><td><b>?</b></td><td>Do they make …?</td><td><b>Does</b> he make …?</td></tr>
 <tr><td><b>сейчас</b></td><td>they are making</td><td>she <b>is</b> making</td></tr>
 <tr><td><b>вчера</b></td><td colspan="2">did, made, said, told — одинаково для всех</td></tr>
+<tr><td><b>уже / ever</b></td><td>they <b>have</b> made / done</td><td>she <b>has</b> made / done</td></tr>
+<tr><td><b>уже −</b></td><td>they <b>haven't</b> said</td><td>she <b>hasn't</b> said</td></tr>
 </table></div>
+<div class="rule"><b>Present Perfect = have / has + 3-я форма.</b> Для he / she / it — <b>has</b>, не have.<br>do → <b>done</b>, make → <b>made</b>, say → <b>said</b>, tell → <b>told</b>.<br>She <b>has made</b> a cake. <s>She have made a cake.</s> / <s>She has make a cake.</s></div>
 <div class="rule"><b>После does / doesn't / did / didn't / can</b> глагол <b>без изменений</b>:<br>He doesn't <b>make</b> coffee. <s>He doesn't makes coffee.</s><br>I can <b>tell</b> her. <s>I can told her.</s></div>
 <div class="rule"><b>Do бывает дважды:</b> She <b>doesn't do</b> yoga. <b>Does</b> she <b>do</b> yoga?<br>Первый do — помощник, второй do — сам глагол.</div></div>
 <div class="card" data-name="Grammar Ex 1" data-id="g1"><h2>Grammar Ex 1. Do or make?</h2><p>Write <b>do</b> or <b>make</b> in the right form. If there is a word in brackets, use it too.</p><ol id="g1"></ol><button class="btn" data-check="g1">Check</button><span class="score" id="s-g1"></span></div>
 <div class="card" data-name="Grammar Ex 2" data-id="g2"><h2>Grammar Ex 2. Say or tell?</h2><p>Write <b>say</b> or <b>tell</b> in the right form. If there is a word in brackets, use it too.</p><ol id="g2"></ol><button class="btn" data-check="g2">Check</button><span class="score" id="s-g2"></span></div>
-<div class="card" data-name="Grammar Ex 3" data-id="g3"><h2>Grammar Ex 3. One or many?</h2><p>Write the <b>whole sentence</b> again with the <b>new beginning</b>. Keep the same tense.</p><ol id="g3"></ol><button class="btn" data-check="g3">Check</button><span class="score" id="s-g3"></span></div></section>
+<div class="card" data-name="Grammar Ex 3" data-id="g3"><h2>Grammar Ex 3. One or many?</h2><p>Write the <b>whole sentence</b> again with the <b>new beginning</b>. Keep the same tense (Present Simple or Present Perfect).</p><ol id="g3"></ol><button class="btn" data-check="g3">Check</button><span class="score" id="s-g3"></span></div></section>
 
 <section data-tab="Writing">
 <div class="card" data-name="Writing Ex 1" data-id="wr"><h2>Writing Ex 1. A white lie: good or bad?</h2>
@@ -123,14 +126,16 @@ const G2=[["Yesterday my boss "," me to come early.",["told"]],
 ["Last week he "," that he wanted to quit.",["said"]],
 ["My dad can't "," the difference between my two cats.",["tell"]]];
 [['g1',G1],['g2',G2]].forEach(([id,A])=>A.forEach((r,i)=>addLi(id,r[0]+'<input class="gap" '+attrs+' data-s="'+id+':'+i+'">'+r[1])));
-const G3=[["They do karate on Mondays.","She",["she does karate on mondays"]],
-["My sister makes coffee every morning.","My sisters",["my sisters make coffee every morning"]],
+const G3=[["My sister makes coffee every morning.","My sisters",["my sisters make coffee every morning"]],
 ["I don't do housework on Sundays.","My husband",["my husband doesn't do housework on sundays","my husband does not do housework on sundays"]],
 ["Do your friends tell good jokes?","Does your friend",["does your friend tell good jokes"]],
-["He always says something funny.","We",["we always say something funny"]],
 ["She doesn't tell the truth.","They",["they don't tell the truth","they do not tell the truth"]],
-["The boys are making a sandwich.","The boy",["the boy is making a sandwich","the boy's making a sandwich"]],
-["Good teachers make mistakes too.","A good teacher",["a good teacher makes mistakes too"]]];
+["We have made a big mistake.","The manager",["the manager has made a big mistake"]],
+["My parents have told me everything.","My mom",["my mom has told me everything"]],
+["He hasn't said anything about it.","They",["they haven't said anything about it","they have not said anything about it"]],
+["Have your friends done the dishes?","Has your brother",["has your brother done the dishes"]],
+["She has made a delicious cake.","They",["they have made a delicious cake","they've made a delicious cake"]],
+["The little boy has told a lie.","The little boys",["the little boys have told a lie"]]];
 G3.forEach((r,i)=>addLi('g3',r[0]+'<br><b>→ '+r[1]+' …</b><input '+attrs+' data-s="g3:'+i+'">'));
 const KEYS={g1:G1,g2:G2,g3:G3};
 
