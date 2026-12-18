@@ -1,0 +1,169 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Homework: do, make, say, tell</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;800&display=swap">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#111;font:17px/1.55 'Atkinson Hyperlegible',system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#111;z-index:20}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.2;margin:0 0 10px}h1{font-size:1.7rem}h2{font-size:1.2rem;color:#c8102e}h3{font-size:1.1rem;margin-top:20px;color:#0b7a3b}
+#top{position:sticky;top:env(safe-area-inset-top,0px);background:#111;z-index:5}#pull{width:100%;border:0;background:#0b7a3b;color:#fff;font:700 15px/1.2 'Atkinson Hyperlegible',system-ui,sans-serif;padding:11px;touch-action:none}
+nav{display:flex;gap:4px;overflow-x:auto;padding:8px 12px;max-width:760px;margin:0 auto}nav button{flex:none;border:2px solid #fff;background:none;color:#fff;border-radius:99px;padding:6px 13px;font:700 15px/1.2 'Atkinson Hyperlegible',system-ui,sans-serif}nav button.on{background:#fff;color:#111}
+main{max-width:760px;margin:0 auto;padding:18px 14px 60px}section{display:none}section.on{display:block}
+.card{border:2px solid #111;border-radius:12px;padding:16px;margin:0 0 16px;min-width:0}.rule{border:3px solid #0b7a3b;border-radius:10px;padding:12px 14px;margin:12px 0}.warn{border-color:#c8102e}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #111;padding:6px 8px;text-align:left;vertical-align:top}th{background:#111;color:#fff}.wl{table-layout:fixed}.scroll{overflow-x:auto}li{margin:0 0 14px}s{color:#c8102e}
+textarea,input[type=text]{width:100%;border:2px solid #777;border-radius:8px;padding:8px;font:inherit;margin-top:4px;background:#fff;color:#111}textarea{min-height:260px}
+input.gap{display:inline-block;width:12em;max-width:75%;padding:2px 8px;margin:2px 4px;text-align:center}
+.btn{border:0;background:#111;color:#fff;border-radius:8px;padding:10px 18px;font:700 16px/1.2 'Atkinson Hyperlegible',system-ui,sans-serif}
+.opt,.chip{border:2px solid #111;background:#fff;color:#111;border-radius:7px;padding:5px 12px;margin:2px;font:inherit;cursor:pointer}.opt.sel,.chip.sel{background:#111;color:#fff}
+.grp{display:block;margin-top:4px}
+#bank{border:3px solid #0b7a3b;border-radius:10px;padding:8px;margin:0 0 14px;position:sticky;top:96px;background:#fff;z-index:2}.chip.used{display:none}
+.drop{display:inline-block;min-width:6.5em;min-height:34px;border:2px dashed #111;border-radius:7px;background:#fff;color:#111;font:inherit;padding:2px 10px;margin:2px;vertical-align:middle}.drop.full{border-style:solid;font-weight:700}
+.ok{background:#0b7a3b!important;border-color:#0b7a3b!important;color:#fff!important}.no{background:#c8102e!important;border-color:#c8102e!important;color:#fff!important}.score{font-weight:700;margin-left:10px}
+.note{font-size:.95rem;color:#444}
+#curtain{position:fixed;inset:0 0 auto 0;max-height:85vh;overflow:auto;background:#fff;border-bottom:6px solid #0b7a3b;padding:16px;padding-top:calc(16px + env(safe-area-inset-top,0px));z-index:30;transform:translateY(-110%);visibility:hidden;transition:transform .25s,visibility .25s}#curtain.open{transform:none;visibility:visible}#curtain>div{max-width:760px;margin:0 auto}
+#curtain h2{color:#0b7a3b}#curtain .warn{border-color:#0b7a3b}#curtain s{color:#555}#curtain th{background:#0b7a3b}#curtain .card{border-color:#0b7a3b;margin-top:14px}#close{background:#0b7a3b;position:sticky;top:0}
+@media (prefers-reduced-motion:reduce){#curtain{transition:none}}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #0b7a3b;outline-offset:2px}
+</style></head><body>
+<div id="curtain"><div><button class="btn" id="close">Close ▲</button><div id="peek"></div></div></div>
+<div id="top"><button id="pull">▼ Pull down: rules and words</button><nav id="nav"></nav></div><main>
+
+<section data-tab="Welcome"><h1>Homework: do, make, say, tell</h1>
+<div class="card"><h2>In this homework</h2><ul>
+<li><b>Vocabulary:</b> phrases with <b>do, make, say, tell</b> and words from the last lessons</li>
+<li><b>Grammar:</b> the right verb in the right form: he <b>does</b>, they <b>do</b></li>
+<li><b>Writing:</b> a short essay about a white lie</li></ul></div>
+<div class="rule warn"><b>Open this page in Safari or Chrome</b>, not in the Telegram browser.</div>
+<div class="rule"><b>Your answers are saved</b> in this browser. You can change tabs and come back.</div>
+<div class="rule"><b>Tap the green bar at the top</b> to see the rules and words again.</div>
+<div class="rule"><b>Tap Check when you finish an exercise.</b> Your teacher sees your first try. Mistakes are OK: they show what to practice.</div>
+<div class="rule warn"><b>At the end, tap “Copy my answers”</b> and <b>send them to your teacher</b>.</div></section>
+
+<section data-tab="Vocabulary">
+<div class="card" id="words"><h2>Reminder. Wordlist</h2><h3>DO</h3><div class="scroll"><table class="wl"><tr><th colspan="2">Study and work</th></tr><tr><td><b>do homework</b></td><td>делать домашнее задание</td></tr><tr><td><b>do work</b></td><td>делать работу</td></tr><tr><td><b>do business</b></td><td>вести бизнес</td></tr><tr><td><b>do an assignment</b></td><td>выполнять задание</td></tr><tr><td><b>do a course</b></td><td>проходить курс</td></tr><tr><th colspan="2">Good or bad things</th></tr><tr><td><b>do well</b></td><td>справляться хорошо</td></tr><tr><td><b>do badly</b></td><td>справляться плохо</td></tr><tr><td><b>do something / nothing</b></td><td>делать что-то / ничего не делать</td></tr><tr><td><b>do your best</b></td><td>стараться изо всех сил</td></tr><tr><td><b>do too much</b></td><td>делать слишком много</td></tr><tr><th colspan="2">Sports, hobbies, self-care</th></tr><tr><td><b>do some exercise</b></td><td>делать упражнения</td></tr><tr><td><b>do yoga</b></td><td>заниматься йогой</td></tr><tr><td><b>do pilates</b></td><td>заниматься пилатесом</td></tr><tr><td><b>do karate</b></td><td>заниматься карате</td></tr><tr><td><b>do your hair</b></td><td>делать укладку</td></tr><tr><td><b>do your nails</b></td><td>делать ногти</td></tr><tr><th colspan="2">Housework</th></tr><tr><td><b>do the dishes</b></td><td>мыть посуду</td></tr><tr><td><b>do the laundry</b></td><td>стирать</td></tr><tr><td><b>do the shopping</b></td><td>делать покупки</td></tr><tr><td><b>do the ironing</b></td><td>гладить бельё</td></tr><tr><td><b>do housework</b></td><td>делать работу по дому</td></tr></table></div><h3>MAKE</h3><div class="scroll"><table class="wl"><tr><th colspan="2">Food and drink</th></tr><tr><td><b>make lunch / dinner</b></td><td>готовить обед / ужин</td></tr><tr><td><b>make a cake</b></td><td>испечь торт</td></tr><tr><td><b>make coffee</b></td><td>варить кофе</td></tr><tr><td><b>make a sandwich</b></td><td>сделать бутерброд</td></tr><tr><td><b>make a snack</b></td><td>приготовить перекус</td></tr><tr><th colspan="2">Plans and decisions</th></tr><tr><td><b>make an appointment</b></td><td>записаться на приём</td></tr><tr><td><b>make plans</b></td><td>строить планы</td></tr><tr><td><b>make a list</b></td><td>составить список</td></tr><tr><td><b>make a choice</b></td><td>сделать выбор</td></tr><tr><td><b>make a decision</b></td><td>принять решение</td></tr><tr><td><b>make a mistake</b></td><td>сделать ошибку</td></tr><tr><th colspan="2">Speaking, sounds, people</th></tr><tr><td><b>make a promise</b></td><td>дать обещание</td></tr><tr><td><b>make a phone call</b></td><td>сделать звонок</td></tr><tr><td><b>make a joke</b></td><td>пошутить</td></tr><tr><td><b>make a suggestion</b></td><td>предложить что-то</td></tr><tr><td><b>make an excuse</b></td><td>придумать отговорку</td></tr><tr><td><b>make a noise</b></td><td>шуметь</td></tr><tr><td><b>make friends</b></td><td>подружиться</td></tr><tr><th colspan="2">Money</th></tr><tr><td><b>make a lot of money</b></td><td>зарабатывать много денег</td></tr><tr><td><b>make $10 an hour</b></td><td>зарабатывать 10 долларов в час</td></tr><tr><td><b>make a living</b></td><td>зарабатывать на жизнь</td></tr><tr><th colspan="2">Home</th></tr><tr><td><b>make the bed</b></td><td>заправлять постель</td></tr></table></div><h3>TELL</h3><div class="scroll"><table class="wl"><tr><td><b>tell someone something</b></td><td>сказать кому-то что-то</td></tr><tr><td><b>tell someone to do something</b></td><td>сказать кому-то сделать что-то</td></tr><tr><td><b>tell a story</b></td><td>рассказать историю</td></tr><tr><td><b>tell the time</b></td><td>сказать, который час</td></tr><tr><td><b>tell a lie</b></td><td>соврать</td></tr><tr><td><b>tell the truth</b></td><td>сказать правду</td></tr><tr><td><b>tell a secret</b></td><td>рассказать секрет</td></tr><tr><td><b>tell a joke</b></td><td>рассказать анекдот</td></tr><tr><td><b>tell the difference</b></td><td>видеть разницу</td></tr></table></div><h3>SAY</h3><div class="scroll"><table class="wl"><tr><td><b>say something</b></td><td>сказать что-то</td></tr><tr><td><b>say something to someone</b></td><td>сказать что-то кому-то</td></tr><tr><td><b>say that …</b></td><td>сказать, что …</td></tr><tr><td><b>say to me that …</b></td><td>сказать мне, что …</td></tr></table></div><h3>More from the lessons</h3><div class="scroll"><table class="wl"><tr><th colspan="2">Phrases</th></tr><tr><td><b>take a break</b></td><td>взять перерыв</td></tr><tr><td><b>go for a run</b></td><td>ходить на пробежку</td></tr><tr><td><b>one at a time</b></td><td>по очереди</td></tr><tr><td><b>angry with me</b></td><td>злой на меня</td></tr><tr><td><b>look like</b></td><td>выглядеть как</td></tr><tr><td><b>be like</b></td><td>быть как</td></tr><tr><td><b>What do you do?</b></td><td>Кем ты работаешь?</td></tr><tr><th colspan="2">Words</th></tr><tr><td><b>appointment</b></td><td>приём (у врача)</td></tr><tr><td><b>suggestion</b></td><td>предложение</td></tr><tr><td><b>armchair</b></td><td>кресло</td></tr><tr><td><b>turn</b></td><td>черёд, очередь</td></tr><tr><td><b>grow</b></td><td>расти</td></tr><tr><td><b>growth</b></td><td>рост</td></tr><tr><td><b>fishing</b></td><td>рыбалка</td></tr><tr><td><b>various</b></td><td>различный</td></tr></table></div>
+<div class="rule"><b>make a joke</b> — пошутить.<br><b>tell a joke</b> — рассказать анекдот.</div></div>
+<div class="card" data-name="Vocabulary Ex 1" data-id="v1"><h2>Vocabulary Ex 1. Do, make, say or tell?</h2><p>Choose the right verb.</p><ol id="v1"></ol><button class="btn" data-check="v1">Check</button><span class="score" id="s-v1"></span></div>
+<div class="card" data-name="Vocabulary Ex 2" data-id="v2"><h2>Vocabulary Ex 2. Complete the sentences.</h2><p>Drag a word to the gap, or tap the word and then tap the gap. Tap a full gap to take the word back.</p><div id="bank"></div><ol id="v2"></ol><button class="btn" data-check="v2">Check</button><span class="score" id="s-v2"></span></div>
+</section>
+
+<section data-tab="Grammar">
+<div class="card" id="rules"><h2>Reminder. Grammar</h2>
+<h3>Do или make?</h3>
+<div class="rule"><b>DO</b> — действие, занятие, работа: <b>do</b> yoga, <b>do</b> the dishes.<br><b>MAKE</b> — создаём что-то новое, и есть результат: <b>make</b> a cake, <b>make</b> a list.<br>Многие фразы нужно просто запомнить.</div>
+<h3>Say или tell?</h3>
+<div class="rule"><b>TELL + кому:</b> She <b>told me</b> the news. <s>She said me the news.</s><br><b>SAY + что:</b> She <b>said</b> that it was cold. <s>She told that it was cold.</s><br><b>SAY + что + to + кому:</b> She <b>said</b> something <b>to me</b>.</div>
+<h3>He does, they do</h3>
+<div class="rule warn"><b>Главное правило.</b> В Present Simple после <b>he / she / it</b> у глагола есть <b>-s</b>.<br>My sister = <b>she</b>. My boss = <b>he / she</b>. The company = <b>it</b>.</div>
+<div class="scroll"><table>
+<tr><th></th><th>I / you / we / they</th><th>he / she / it</th></tr>
+<tr><td><b>+</b></td><td>do, make, say, tell</td><td><b>does, makes, says, tells</b></td></tr>
+<tr><td><b>−</b></td><td>don't make</td><td><b>doesn't</b> make</td></tr>
+<tr><td><b>?</b></td><td>Do they make …?</td><td><b>Does</b> he make …?</td></tr>
+<tr><td><b>сейчас</b></td><td>they are making</td><td>she <b>is</b> making</td></tr>
+<tr><td><b>вчера</b></td><td colspan="2">did, made, said, told — одинаково для всех</td></tr>
+</table></div>
+<div class="rule"><b>После does / doesn't / did / didn't / can</b> глагол <b>без изменений</b>:<br>He doesn't <b>make</b> coffee. <s>He doesn't makes coffee.</s><br>I can <b>tell</b> her. <s>I can told her.</s></div>
+<div class="rule"><b>Do бывает дважды:</b> She <b>doesn't do</b> yoga. <b>Does</b> she <b>do</b> yoga?<br>Первый do — помощник, второй do — сам глагол.</div></div>
+<div class="card" data-name="Grammar Ex 1" data-id="g1"><h2>Grammar Ex 1. Do or make?</h2><p>Write <b>do</b> or <b>make</b> in the right form. If there is a word in brackets, use it too.</p><ol id="g1"></ol><button class="btn" data-check="g1">Check</button><span class="score" id="s-g1"></span></div>
+<div class="card" data-name="Grammar Ex 2" data-id="g2"><h2>Grammar Ex 2. Say or tell?</h2><p>Write <b>say</b> or <b>tell</b> in the right form. If there is a word in brackets, use it too.</p><ol id="g2"></ol><button class="btn" data-check="g2">Check</button><span class="score" id="s-g2"></span></div>
+<div class="card" data-name="Grammar Ex 3" data-id="g3"><h2>Grammar Ex 3. One or many?</h2><p>Write the <b>whole sentence</b> again with the <b>new beginning</b>. Keep the same tense.</p><ol id="g3"></ol><button class="btn" data-check="g3">Check</button><span class="score" id="s-g3"></span></div></section>
+
+<section data-tab="Writing">
+<div class="card" data-name="Writing Ex 1" data-id="wr"><h2>Writing Ex 1. A white lie: good or bad?</h2>
+<div class="rule"><b>A white lie</b> is a small lie. You tell it because you don't want to hurt someone.<br>Your friend makes a terrible cake. You say, “It's delicious!”</div>
+<p>Is a white lie <b>good</b> or <b>bad</b>? Choose <b>one</b> side and write a short essay. Write <b>8 sentences or more</b>.</p>
+<ol><li><b>Your opinion.</b> Is it good or bad?</li><li><b>Two reasons.</b> Why do you think so?</li><li><b>A story.</b> Write about a person who told a white lie. What did this person say? What happened?</li><li><b>The end.</b> Say your opinion again in other words.</li></ol>
+<div class="rule"><b>Useful phrases:</b> In my opinion, … · First, … · Also, … · For example, … · That's why …<br><b>Use at least 4:</b> tell a lie, tell the truth, tell someone, say that, make a mistake, make friends, make an excuse, make a promise, do your best</div>
+<textarea id="wr" aria-label="Your essay"></textarea><p class="note"><b id="cnt"></b> Check every <b>he / she / it</b>: does the verb have <b>-s</b>?</p></div></section>
+
+<section data-tab="Send">
+<div class="card"><h2>Send your answers</h2><p><b>This step is required.</b> Tap the button, paste your answers into the chat with your teacher and send them.</p>
+<button class="btn" id="copy">Copy my answers</button><span class="score" id="copied"></span><textarea id="out" hidden readonly rows="14"></textarea></div></section></main>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const KEY='hw-do-make-say-tell-2026-12-18';let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+S.ord=S.ord||{};S.first=S.first||{};S.v2=S.v2||{};
+const order=(k,w)=>{S.ord[k]=S.ord[k]||mix(w);save();return S.ord[k]};
+const addLi=(id,html)=>{const li=document.createElement('li');li.innerHTML=html;$('#'+id).appendChild(li);return li};
+const norm=s=>(s||'').toLowerCase().replace(/[‘’ʼ`´]/g,"'").replace(/[,.?!"“”…;:]/g,' ').replace(/\s+/g,' ').trim();
+const attrs='type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"';
+
+const V1={"a suggestion":"make","your best":"do","the truth":"tell","an excuse":"make","a course":"do","a secret":"tell","that you are happy":"say","a promise":"make","the shopping":"do","the time":"tell","a living":"make","badly on a test":"do","to me that it is late":"say","the ironing":"do","him that you are tired":"tell","an appointment":"make"};
+const v1=order('v1',Object.keys(V1));
+v1.forEach(p=>addLi('v1','<b>____ '+p+'</b><span class="grp" data-k="v1:'+p+'">'+['do','make','say','tell'].map(x=>'<button class="opt">'+x+'</button>').join('')+'</span>'));
+
+const V2=[["My tooth hurts. I need to make an "," with the dentist.","appointment"],["You look tired. Take a "," and drink some tea.","break"],["My uncle drives a taxi. That's how he makes a ",".","living"],["My grandfather sleeps in his old "," in front of the TV.","armchair"],["I cooked yesterday. Today it's your ",".","turn"],["She is late again, and she always makes an ",": the bus, the snow, the cat!","excuse"],["He puts on his sneakers and goes for a "," in the park.","run"],["Can I make a ","? Let's order pizza.","suggestion"],["He made his wife a ",": “I will never lie to you again.”","promise"],["These two bags look the same. I can't tell the ",".","difference"]];
+V2.forEach((r,i)=>addLi('v2',r[0]+'<button class="drop" data-i="'+i+'" aria-label="gap"></button>'+r[1]));
+let pick=null;
+order('bank',V2.map(r=>r[2])).forEach(w=>{const b=document.createElement('button');b.className='chip';b.textContent=w;b.draggable=true;
+ b.onclick=()=>{pick=pick===w?null:w;draw()};b.ondragstart=e=>e.dataTransfer.setData('text/plain',w);$('#bank').appendChild(b)});
+const put=(i,w)=>{if(!V2.some(r=>r[2]===w))return;for(const k in S.v2)if(S.v2[k]===w)delete S.v2[k];S.v2[i]=w;pick=null;save();draw();$$('.drop')[i].classList.remove('ok','no')};
+function draw(){const used=Object.values(S.v2);$$('.chip').forEach(c=>{c.classList.toggle('used',used.includes(c.textContent));c.classList.toggle('sel',c.textContent===pick)});
+ $$('.drop').forEach((d,i)=>{const w=S.v2[i]||'';if(d.textContent!==w)d.classList.remove('ok','no');d.textContent=w;d.classList.toggle('full',!!w)})}
+$$('.drop').forEach((d,i)=>{d.onclick=()=>{if(pick)put(i,pick);else if(S.v2[i]){delete S.v2[i];save();draw()}};d.ondragover=e=>e.preventDefault();d.ondrop=e=>{e.preventDefault();put(i,e.dataTransfer.getData('text/plain'))}});draw();
+
+const G1=[["My sister "," the laundry every Sunday.",["does"]],
+["My neighbors "," a lot of noise every night.",["make"]],
+["He "," (not) the bed in the morning. His room is a mess.",["doesn't make","does not make"]],
+[""," (your mom) the ironing on weekends?",["does your mom do"]],
+["My coworkers "," (not) any housework. They pay a cleaner.",["don't do","do not do"]],
+["She "," an appointment with the doctor yesterday.",["made"]],
+["Quiet, please! The kids "," their homework now.",["are doing","'re doing"]],
+["This company "," a lot of money every year.",["makes"]],
+["Where is Anna? She "," her nails right now.",["is doing","'s doing"]],
+[""," (they) friends at the party last night?",["did they make"]]];
+const G2=[["Yesterday my boss "," me to come early.",["told"]],
+["He never "," lies. Everyone trusts him.",["tells"]],
+["What "," (she) to you last night? You look angry.",["did she say"]],
+["My grandmother often "," us funny stories.",["tells"]],
+["Our clients never "," “thank you”. They only complain.",["say"]],
+[""," (your son) you his secrets?",["does your son tell"]],
+["Last week he "," that he wanted to quit.",["said"]],
+["My dad can't "," the difference between my two cats.",["tell"]]];
+[['g1',G1],['g2',G2]].forEach(([id,A])=>A.forEach((r,i)=>addLi(id,r[0]+'<input class="gap" '+attrs+' data-s="'+id+':'+i+'">'+r[1])));
+const G3=[["They do karate on Mondays.","She",["she does karate on mondays"]],
+["My sister makes coffee every morning.","My sisters",["my sisters make coffee every morning"]],
+["I don't do housework on Sundays.","My husband",["my husband doesn't do housework on sundays","my husband does not do housework on sundays"]],
+["Do your friends tell good jokes?","Does your friend",["does your friend tell good jokes"]],
+["He always says something funny.","We",["we always say something funny"]],
+["She doesn't tell the truth.","They",["they don't tell the truth","they do not tell the truth"]],
+["The boys are making a sandwich.","The boy",["the boy is making a sandwich","the boy's making a sandwich"]],
+["Good teachers make mistakes too.","A good teacher",["a good teacher makes mistakes too"]]];
+G3.forEach((r,i)=>addLi('g3',r[0]+'<br><b>→ '+r[1]+' …</b><input '+attrs+' data-s="g3:'+i+'">'));
+const KEYS={g1:G1,g2:G2,g3:G3};
+
+$$('.grp').forEach(g=>$$('.opt',g).forEach(b=>{const k=g.dataset.k;if(S[k]===b.textContent)b.classList.add('sel');b.onclick=()=>{$$('.opt',g).forEach(x=>x.classList.remove('sel','ok','no'));b.classList.add('sel');S[k]=b.textContent;save()}}));
+$$('input[data-s]').forEach(t=>{const k=t.dataset.s;t.value=S[k]||'';t.oninput=()=>{t.classList.remove('ok','no');S[k]=t.value;save()}});
+const wr=$('#wr'),count=()=>{const n=wr.value.split(/[.!?…]+|\n+/).filter(x=>/[a-zа-я]/i.test(x)).length;$('#cnt').textContent='Sentences: '+n+' / 8.'};
+wr.value=S.wr||'';wr.oninput=()=>{S.wr=wr.value;save();count()};count();
+
+function evalEx(id){
+ if(KEYS[id])return $$('#'+id+' input').map((el,i)=>({el,ans:el.value.trim(),ok:KEYS[id][i][2].map(norm).includes(norm(el.value))}));
+ if(id==='v2')return $$('#v2 .drop').map((el,i)=>({el:S.v2[i]?el:null,ans:S.v2[i]||'',ok:S.v2[i]===V2[i][2]}));
+ return $$('#v1 .grp').map((g,i)=>{const s=$('.sel',g);return{el:s,ans:s?s.textContent:'',ok:!!s&&s.textContent===V1[v1[i]],tail:' '+v1[i]}})}
+const showScore=(id,n,t)=>{const f=S.first[id];$('#s-'+id).textContent=(n===null?'':n+' / '+t+'  ·  ')+'first try '+f.n+' / '+f.t};
+$$('[data-check]').forEach(btn=>btn.onclick=()=>{const id=btn.dataset.check,r=evalEx(id);
+ if(!r.some(x=>x.ans)){$('#s-'+id).textContent='Write your answers first.';return}
+ let n=0;r.forEach(x=>{if(x.ok)n++;if(x.el){x.el.classList.remove('ok','no');x.el.classList.add(x.ok?'ok':'no')}});
+ if(!S.first[id]){S.first[id]={n,t:r.length,a:r.map(x=>({a:x.ans,ok:x.ok}))};save()}
+ showScore(id,n,r.length)});
+Object.keys(S.first).forEach(id=>showScore(id,null,0));
+
+const secs=$$('section');function show(i){secs.forEach((s,j)=>s.classList.toggle('on',i===j));$$('#nav button').forEach((b,j)=>b.classList.toggle('on',i===j));S.tab=i;save();scrollTo(0,0)}
+secs.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.dataset.tab;b.onclick=()=>show(i);$('#nav').appendChild(b)});
+['rules','words'].forEach(id=>{const c=$('#'+id).cloneNode(true);c.removeAttribute('id');$('#peek').appendChild(c)});
+const cur=$('#curtain');let y=null;$('#pull').onclick=()=>cur.classList.add('open');$('#close').onclick=()=>cur.classList.remove('open');
+$('#pull').ontouchstart=e=>y=e.touches[0].clientY;$('#pull').ontouchmove=e=>{if(y!==null&&e.touches[0].clientY-y>25)cur.classList.add('open')};
+$('#copy').onclick=()=>{let o='Homework: do, make, say, tell\nFirst try first. An arrow shows the final answer.\n';
+ $$('.card[data-name]').forEach(c=>{const id=c.dataset.id;o+='\n'+c.dataset.name+'\n';
+  if(id==='wr'){o+=(wr.value.trim()||'____')+'\n';return}
+  const cu=evalEx(id),f=S.first[id];
+  if(!f){o+='Not checked. Answers:\n';cu.forEach((x,i)=>o+=(i+1)+'. '+(x.ans||'____')+(x.tail||'')+'\n');return}
+  o+='First try: '+f.n+' / '+f.t+'\n';
+  f.a.forEach((x,i)=>{const a=x.a||'____',fin=cu[i].ans||'____';o+=(i+1)+'. '+a+(cu[i].tail||'')+(x.ok?' ✓':' ✗')+(fin!==a?' → '+fin:'')+'\n'})});
+ const out=$('#out'),fail=()=>{out.hidden=false;out.value=o;out.select();$('#copied').textContent='Select the text below and copy it.'};
+ if(navigator.clipboard)navigator.clipboard.writeText(o).then(()=>$('#copied').textContent='Copied! Now send it to your teacher.',fail);else fail()};
+show(S.tab||0);
+</script></body></html>
