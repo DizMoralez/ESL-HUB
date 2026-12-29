@@ -1,0 +1,168 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Homework: Past Simple or Present Perfect?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;800&display=swap">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#111;font:17px/1.55 'Atkinson Hyperlegible',system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#111;z-index:20}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.2;margin:0 0 10px}h1{font-size:1.7rem}h2{font-size:1.2rem;color:#c8102e}h3{font-size:1.1rem;margin-top:20px;color:#0b7a3b}
+#top{position:sticky;top:env(safe-area-inset-top,0px);background:#111;z-index:5}#pull{width:100%;border:0;background:#0b7a3b;color:#fff;font:700 15px/1.2 'Atkinson Hyperlegible',system-ui,sans-serif;padding:11px;touch-action:none}
+nav{display:flex;gap:4px;overflow-x:auto;padding:8px 12px;max-width:760px;margin:0 auto}nav button{flex:none;border:2px solid #fff;background:none;color:#fff;border-radius:99px;padding:6px 13px;font:700 15px/1.2 'Atkinson Hyperlegible',system-ui,sans-serif}nav button.on{background:#fff;color:#111}
+main{max-width:760px;margin:0 auto;padding:18px 14px 60px}section{display:none}section.on{display:block}
+.card{border:2px solid #111;border-radius:12px;padding:16px;margin:0 0 16px;min-width:0}.rule{border:3px solid #0b7a3b;border-radius:10px;padding:12px 14px;margin:12px 0}.warn{border-color:#c8102e}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #111;padding:6px 8px;text-align:left;vertical-align:top}th{background:#111;color:#fff}.wl{table-layout:fixed}.scroll{overflow-x:auto}li{margin:0 0 14px}s{color:#c8102e}
+textarea,input[type=text]{width:100%;border:2px solid #777;border-radius:8px;padding:8px;font:inherit;margin-top:4px;background:#fff;color:#111}textarea{min-height:260px}
+input.gap{display:inline-block;width:12em;max-width:75%;padding:2px 8px;margin:2px 4px;text-align:center}
+.btn{border:0;background:#111;color:#fff;border-radius:8px;padding:10px 18px;font:700 16px/1.2 'Atkinson Hyperlegible',system-ui,sans-serif}
+.opt,.chip{border:2px solid #111;background:#fff;color:#111;border-radius:7px;padding:5px 12px;margin:2px;font:inherit;cursor:pointer}.opt.sel,.chip.sel{background:#111;color:#fff}
+.grp{display:block;margin-top:4px}
+#bank{border:3px solid #0b7a3b;border-radius:10px;padding:8px;margin:0 0 14px;position:sticky;top:96px;background:#fff;z-index:2}.chip.used{display:none}
+.drop{display:inline-block;min-width:6.5em;min-height:34px;border:2px dashed #111;border-radius:7px;background:#fff;color:#111;font:inherit;padding:2px 10px;margin:2px;vertical-align:middle}.drop.full{border-style:solid;font-weight:700}
+.ok{background:#0b7a3b!important;border-color:#0b7a3b!important;color:#fff!important}.no{background:#c8102e!important;border-color:#c8102e!important;color:#fff!important}.score{font-weight:700;margin-left:10px}
+.note{font-size:.95rem;color:#444}
+#curtain{position:fixed;inset:0 0 auto 0;max-height:85vh;overflow:auto;background:#fff;border-bottom:6px solid #0b7a3b;padding:16px;padding-top:calc(16px + env(safe-area-inset-top,0px));z-index:30;transform:translateY(-110%);visibility:hidden;transition:transform .25s,visibility .25s}#curtain.open{transform:none;visibility:visible}#curtain>div{max-width:760px;margin:0 auto}
+#curtain h2{color:#0b7a3b}#curtain .warn{border-color:#0b7a3b}#curtain s{color:#555}#curtain th{background:#0b7a3b}#curtain .card{border-color:#0b7a3b;margin-top:14px}#close{background:#0b7a3b;position:sticky;top:0}
+@media (prefers-reduced-motion:reduce){#curtain{transition:none}}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #0b7a3b;outline-offset:2px}
+</style></head><body>
+<div id="curtain"><div><button class="btn" id="close">Close ▲</button><div id="peek"></div></div></div>
+<div id="top"><button id="pull">▼ Pull down: rules and words</button><nav id="nav"></nav></div><main>
+
+<section data-tab="Welcome"><h1>Homework: Past Simple or Present Perfect?</h1>
+<div class="card"><h2>In this homework</h2><ul>
+<li><b>Vocabulary:</b> types of movies and words from the last lesson</li>
+<li><b>Grammar:</b> <b>I saw</b> or <b>I have seen</b>? Negatives and questions</li>
+<li><b>Writing:</b> a very strange morning</li></ul></div>
+<div class="rule warn"><b>Open this page in Safari or Chrome</b>, not in the Telegram browser.</div>
+<div class="rule"><b>Your answers are saved</b> in this browser. You can change tabs and come back.</div>
+<div class="rule"><b>Tap the green bar at the top</b> to see the rules and words again.</div>
+<div class="rule warn"><b>At the end, tap “Copy my answers”</b> and <b>send them to your teacher</b>.</div></section>
+
+<section data-tab="Vocabulary">
+<div class="card" id="words"><h2>Reminder. Wordlist</h2><h3>Movies</h3><div class="scroll"><table class="wl">
+<tr><td><b>documentary</b></td><td>документальный фильм</td></tr><tr><td><b>comedy</b></td><td>комедия</td></tr><tr><td><b>horror movie / horror film</b></td><td>фильм ужасов</td></tr><tr><td><b>adventure film</b></td><td>приключенческий фильм</td></tr><tr><td><b>drama</b></td><td>драма</td></tr><tr><td><b>action film</b></td><td>боевик</td></tr><tr><td><b>romantic comedy, romcom</b></td><td>романтическая комедия</td></tr><tr><td><b>mystery</b></td><td>детектив</td></tr><tr><td><b>biopic</b></td><td>биографический фильм</td></tr><tr><td><b>animation</b></td><td>мультфильм</td></tr></table></div>
+<h3>More words</h3><div class="scroll"><table class="wl">
+<tr><td><b>female friend</b></td><td>подруга</td></tr><tr><td><b>male friend</b></td><td>друг</td></tr><tr><td><b>late</b></td><td>поздно</td></tr><tr><td><b>break</b></td><td>перерыв</td></tr><tr><td><b>during</b></td><td>во время</td></tr><tr><td><b>during my lunch break</b></td><td>во время моего обеденного перерыва</td></tr><tr><td><b>again</b></td><td>снова, опять</td></tr><tr><td><b>because of</b></td><td>из-за</td></tr></table></div></div>
+<div class="card" data-name="Vocabulary Ex 1" data-id="v2"><h2>Vocabulary Ex 1. Complete the sentences.</h2><p>Drag a word to the gap, or tap the word and then tap the gap. Tap a full gap to take the word back.</p><div id="bank"></div><ol id="v2"></ol><button class="btn" data-check="v2">Check</button><span class="score" id="s-v2"></span></div>
+</section>
+
+<section data-tab="Grammar">
+<div class="card" id="rules"><h2>Reminder. Grammar</h2>
+<h3>Which tense?</h3>
+<div class="rule"><b>PAST SIMPLE</b>: время <b>закончилось</b>. Мы знаем или спрашиваем <b>когда</b>.<br>yesterday · last week · in 2019 · two days ago · When …?<br>I <b>saw</b> this movie <b>last week</b>.</div>
+<div class="rule"><b>PRESENT PERFECT</b>: есть связь с <b>сейчас</b>.<br><b>Опыт в жизни:</b> I <b>have seen</b> this movie twice.<br><b>Период ещё идёт:</b> today · this week · so far<br><b>Началось раньше и продолжается:</b> since 2020 · for ten years</div>
+<div class="rule"><b>Сначала новость, потом детали:</b><br>“<b>Have</b> you <b>been</b> to Turkey?” “Yes, I <b>have</b>.”<br>“When <b>did</b> you <b>go</b>?” “I <b>went</b> in May.”</div>
+<h3>Helper words</h3>
+<div class="scroll"><table>
+<tr><th></th><th>Past Simple</th><th>Present Perfect</th></tr>
+<tr><td><b>+</b></td><td>I <b>worked</b>. She <b>went</b>.</td><td>I <b>have</b> worked. She <b>has</b> gone.</td></tr>
+<tr><td><b>−</b></td><td>I <b>didn't</b> work. She <b>didn't</b> go.</td><td>I <b>haven't</b> worked. She <b>hasn't</b> gone.</td></tr>
+<tr><td><b>?</b></td><td><b>Did</b> you work? <b>Did</b> she go?</td><td><b>Have</b> you worked? <b>Has</b> she gone?</td></tr>
+<tr><td><b>Short answer</b></td><td>Yes, I <b>did</b>. No, she <b>didn't</b>.</td><td>Yes, I <b>have</b>. No, she <b>hasn't</b>.</td></tr></table></div>
+<div class="rule warn"><b>did / didn't + 1-я форма:</b> Did you <b>go</b>? <s>Did you went?</s><br><b>have / has + 3-я форма:</b> I haven't <b>seen</b>. <s>I haven't saw.</s></div>
+<h3>Irregular verbs</h3>
+<div class="scroll"><table><tr><th>1</th><th>2</th><th>3</th></tr>
+<tr><td>be</td><td>was / were</td><td>been</td></tr><tr><td>buy</td><td>bought</td><td>bought</td></tr><tr><td>come</td><td>came</td><td>come</td></tr><tr><td>do</td><td>did</td><td>done</td></tr><tr><td>drink</td><td>drank</td><td>drunk</td></tr><tr><td>eat</td><td>ate</td><td>eaten</td></tr><tr><td>get</td><td>got</td><td>gotten</td></tr><tr><td>go</td><td>went</td><td>gone</td></tr><tr><td>have</td><td>had</td><td>had</td></tr><tr><td>know</td><td>knew</td><td>known</td></tr><tr><td>ride</td><td>rode</td><td>ridden</td></tr><tr><td>see</td><td>saw</td><td>seen</td></tr><tr><td>wake up</td><td>woke up</td><td>woken up</td></tr><tr><td>write</td><td>wrote</td><td>written</td></tr></table></div></div>
+<div class="card" data-name="Grammar Ex 1" data-id="v1"><h2>Grammar Ex 1. Choose the right form.</h2><ol id="v1"></ol><button class="btn" data-check="v1">Check</button><span class="score" id="s-v1"></span></div>
+<div class="card" data-name="Grammar Ex 2" data-id="g2"><h2>Grammar Ex 2. Negatives and questions.</h2><p>Write the verb in <b>Past Simple</b> or <b>Present Perfect</b>. Use the words in brackets.</p><ol id="g2"></ol><button class="btn" data-check="g2">Check</button><span class="score" id="s-g2"></span></div>
+<div class="card" data-name="Grammar Ex 3" data-id="g3"><h2>Grammar Ex 3. Find the mistake.</h2><p>Every sentence has <b>one mistake</b>. Write the <b>whole sentence</b> correctly.</p><ol id="g3"></ol><button class="btn" data-check="g3">Check</button><span class="score" id="s-g3"></span></div></section>
+
+<section data-tab="Writing">
+<div class="card" data-name="Writing Ex 1" data-id="wr"><h2>Writing Ex 1. A very strange morning</h2>
+<div class="rule">You wake up on a sofa in a <b>movie studio</b>. Your hair is <b>green</b>. There is a <b>wedding cake</b> on the floor and a <b>penguin</b> is wearing your jacket. Your phone has <b>57 new messages</b>.</div>
+<p>Write a message to your best friend. What has happened? What did you do yesterday? Write <b>8 sentences or more</b>.</p>
+<ul><li><b>3 sentences</b> in Present Perfect. Make one negative.</li><li><b>3 sentences</b> in Past Simple. Make one negative.</li><li><b>2 questions</b> for your friend.</li><li><b>3 words</b> from the wordlist.</li></ul>
+<div class="rule"><b>You can start like this:</b> You won't believe it! Something very strange has happened …</div>
+<textarea id="wr" aria-label="Your message"></textarea><p class="note"><b id="cnt"></b> Check every <b>did</b>, <b>have</b> and <b>has</b>: what form is the verb after it?</p></div></section>
+
+<section data-tab="Send">
+<div class="card"><h2>Send your answers</h2><p><b>This step is required.</b> Tap the button, paste your answers into the chat with your teacher and send them.</p>
+<button class="btn" id="copy">Copy my answers</button><span class="score" id="copied"></span><textarea id="out" hidden readonly rows="14"></textarea></div></section></main>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const KEY='hw-past-simple-present-perfect-2026-12-29';let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+S.ord=S.ord||{};S.first=S.first||{};S.v2=S.v2||{};
+const order=(k,w)=>{S.ord[k]=S.ord[k]||mix(w);save();return S.ord[k]};
+const addLi=(id,html)=>{const li=document.createElement('li');li.innerHTML=html;$('#'+id).appendChild(li);return li};
+const norm=s=>(s||'').toLowerCase().replace(/[‘’ʼ`´]/g,"'").replace(/[,.?!"“”…;:]/g,' ').replace(/\s+/g,' ').trim();
+const attrs='type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"';
+
+const V1=[["My aunt ____ in Astana in 2015.",["lived","has lived"],"lived"],
+["I ____ three cups of coffee so far today.",["drank","have drunk"],"have drunk"],
+["We ____ our neighbors for ten years. They still live next door.",["knew","have known"],"have known"],
+["When ____ your first phone?",["did you get","have you gotten"],"did you get"],
+["My aunt ____ in Almaty since 2019. She still lives there.",["lived","has lived"],"has lived"],
+["Shakespeare ____ many famous plays.",["wrote","has written"],"wrote"],
+["My brother ____ home very late last night.",["came","has come"],"came"],
+["This is the third time I ____ this movie.",["saw","have seen"],"have seen"],
+["I ____ two cups of tea yesterday morning.",["drank","have drunk"],"drank"],
+["She is a young writer. She ____ two books so far.",["wrote","has written"],"has written"]];
+V1.forEach((r,i)=>addLi('v1','<b>'+r[0]+'</b><span class="grp" data-k="v1:'+i+'">'+r[1].map(x=>'<button class="opt">'+x+'</button>').join('')+'</span>'));
+
+const V2=[["We watched a "," about how penguins live in Antarctica.","documentary"],["Please don’t talk "," the movie.","during"],["Don’t watch that "," alone at night. The monster is really scary.","horror movie"],["I didn’t hear you. Can you say it ","?","again"],["Nobody knows who took the ring until the last scene. I love a good ",".","mystery"],["We were late "," the traffic.","because of"],["An actor plays a famous boxer and shows his real life. It’s a ",".","biopic"],["I have worked for five hours. I need a ",".","break"],["The cartoon pictures in this "," are beautiful.","animation"],["The actors tell joke after joke. It’s a great ",".","comedy"]];
+V2.forEach((r,i)=>addLi('v2',r[0]+'<button class="drop" data-i="'+i+'" aria-label="gap"></button>'+r[1]));
+let pick=null;
+order('bank',V2.map(r=>r[2])).forEach(w=>{const b=document.createElement('button');b.className='chip';b.textContent=w;b.draggable=true;
+ b.onclick=()=>{pick=pick===w?null:w;draw()};b.ondragstart=e=>e.dataTransfer.setData('text/plain',w);$('#bank').appendChild(b)});
+const put=(i,w)=>{if(!V2.some(r=>r[2]===w))return;for(const k in S.v2)if(S.v2[k]===w)delete S.v2[k];S.v2[i]=w;pick=null;save();draw();$$('.drop')[i].classList.remove('ok','no')};
+function draw(){const used=Object.values(S.v2);$$('.chip').forEach(c=>{c.classList.toggle('used',used.includes(c.textContent));c.classList.toggle('sel',c.textContent===pick)});
+ $$('.drop').forEach((d,i)=>{const w=S.v2[i]||'';if(d.textContent!==w)d.classList.remove('ok','no');d.textContent=w;d.classList.toggle('full',!!w)})}
+$$('.drop').forEach((d,i)=>{d.onclick=()=>{if(pick)put(i,pick);else if(S.v2[i]){delete S.v2[i];save();draw()}};d.ondragover=e=>e.preventDefault();d.ondrop=e=>{e.preventDefault();put(i,e.dataTransfer.getData('text/plain'))}});draw();
+
+const G2=[["I "," (not / see) her yesterday.",["didn't see","did not see"]],
+["We "," (not / finish) the project so far. We are still working on it.",["haven't finished","have not finished"]],
+[""," (your sister / call) you last night?",["did your sister call"]],
+["How many times "," (you / ride) a horse in your life?",["have you ridden"]],
+["My dad "," (not / cook) anything since Monday.",["hasn't cooked","has not cooked"]],
+["What time "," (you / wake up) yesterday?",["did you wake up"]],
+["He "," (not / come) to work last Friday.",["didn't come","did not come"]],
+["How long "," (she / have) this cat? She still loves it.",["has she had"]],
+[""," (they / visit) you when you were in the hospital?",["did they visit"]],
+["My boss "," (not / answer) a single email this week. We are still waiting.",["hasn't answered","has not answered"]]];
+G2.forEach((r,i)=>addLi('g2',r[0]+'<input class="gap" '+attrs+' data-s="g2:'+i+'">'+r[1]));
+const G3=[["Did you went to the gym yesterday?",["did you go to the gym yesterday"]],
+["I haven’t saw this movie.",["i haven't seen this movie","i have not seen this movie","i didn't see this movie","i did not see this movie"]],
+["She didn’t had breakfast yesterday.",["she didn't have breakfast yesterday","she did not have breakfast yesterday"]],
+["Have you did your homework?",["have you done your homework","did you do your homework"]],
+["He has never be to Japan.",["he has never been to japan","he's never been to japan"]],
+["When have you bought this jacket?",["when did you buy this jacket"]],
+["They didn’t came to my party last Saturday.",["they didn't come to my party last saturday","they did not come to my party last saturday"]],
+["Has your parents ever tried Thai food?",["have your parents ever tried thai food","did your parents ever try thai food"]],
+["I don’t have seen him since June.",["i haven't seen him since june","i have not seen him since june"]],
+["Why you didn’t call me last night?",["why didn't you call me last night","why did you not call me last night"]]];
+G3.forEach((r,i)=>addLi('g3',r[0]+'<input '+attrs+' data-s="g3:'+i+'">'));
+const KEYS={g2:G2,g3:G3};
+
+$$('.grp').forEach(g=>$$('.opt',g).forEach(b=>{const k=g.dataset.k;if(S[k]===b.textContent)b.classList.add('sel');b.onclick=()=>{$$('.opt',g).forEach(x=>x.classList.remove('sel','ok','no'));b.classList.add('sel');S[k]=b.textContent;save()}}));
+$$('input[data-s]').forEach(t=>{const k=t.dataset.s;t.value=S[k]||'';t.oninput=()=>{t.classList.remove('ok','no');S[k]=t.value;save()}});
+const wr=$('#wr'),count=()=>{const n=wr.value.split(/[.!?…]+|\n+/).filter(x=>/[a-zа-я]/i.test(x)).length;$('#cnt').textContent='Sentences: '+n+' / 8.'};
+wr.value=S.wr||'';wr.oninput=()=>{S.wr=wr.value;save();count()};count();
+
+function evalEx(id){
+ if(KEYS[id])return $$('#'+id+' input').map((el,i)=>({el,ans:el.value.trim(),ok:KEYS[id][i][KEYS[id][i].length-1].map(norm).includes(norm(el.value))}));
+ if(id==='v2')return $$('#v2 .drop').map((el,i)=>({el:S.v2[i]?el:null,ans:S.v2[i]||'',ok:S.v2[i]===V2[i][2]}));
+ return $$('#v1 .grp').map((g,i)=>{const s=$('.sel',g);return{el:s,ans:s?s.textContent:'',ok:!!s&&s.textContent===V1[i][2]}})}
+const showScore=(id,n,t)=>{$('#s-'+id).textContent=n+' / '+t};
+$$('[data-check]').forEach(btn=>btn.onclick=()=>{const id=btn.dataset.check,r=evalEx(id);
+ if(!r.some(x=>x.ans)){$('#s-'+id).textContent='Write your answers first.';return}
+ let n=0;r.forEach(x=>{if(x.ok)n++;if(x.el){x.el.classList.remove('ok','no');x.el.classList.add(x.ok?'ok':'no')}});
+ if(!S.first[id]){S.first[id]={n,t:r.length,a:r.map(x=>({a:x.ans,ok:x.ok}))};save()}
+ showScore(id,n,r.length)});
+
+const secs=$$('section');function show(i){secs.forEach((s,j)=>s.classList.toggle('on',i===j));$$('#nav button').forEach((b,j)=>b.classList.toggle('on',i===j));S.tab=i;save();scrollTo(0,0)}
+secs.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.dataset.tab;b.onclick=()=>show(i);$('#nav').appendChild(b)});
+['rules','words'].forEach(id=>{const c=$('#'+id).cloneNode(true);c.removeAttribute('id');$('#peek').appendChild(c)});
+const cur=$('#curtain');let y=null;$('#pull').onclick=()=>cur.classList.add('open');$('#close').onclick=()=>cur.classList.remove('open');
+$('#pull').ontouchstart=e=>y=e.touches[0].clientY;$('#pull').ontouchmove=e=>{if(y!==null&&e.touches[0].clientY-y>25)cur.classList.add('open')};
+$('#copy').onclick=()=>{let o='Homework: Past Simple or Present Perfect?\nFirst try first. An arrow shows the final answer.\n';
+ $$('.card[data-name]').forEach(c=>{const id=c.dataset.id;o+='\n'+c.dataset.name+'\n';
+  if(id==='wr'){o+=(wr.value.trim()||'____')+'\n';return}
+  const cu=evalEx(id),f=S.first[id];
+  if(!f){o+='Not checked. Answers:\n';cu.forEach((x,i)=>o+=(i+1)+'. '+(x.ans||'____')+(x.tail||'')+'\n');return}
+  o+='First try: '+f.n+' / '+f.t+'\n';
+  f.a.forEach((x,i)=>{const a=x.a||'____',fin=cu[i].ans||'____';o+=(i+1)+'. '+a+(cu[i].tail||'')+(x.ok?' ✓':' ✗')+(fin!==a?' → '+fin:'')+'\n'})});
+ const out=$('#out'),fail=()=>{out.hidden=false;out.value=o;out.select();$('#copied').textContent='Select the text below and copy it.'};
+ if(navigator.clipboard)navigator.clipboard.writeText(o).then(()=>$('#copied').textContent='Copied! Now send it to your teacher.',fail);else fail()};
+show(S.tab||0);
+</script></body></html>
