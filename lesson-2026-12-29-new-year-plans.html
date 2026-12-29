@@ -1,0 +1,158 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>New Year, new plans</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;800&display=swap">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#111;font:17px/1.55 'Atkinson Hyperlegible',system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#111;z-index:20}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.2;margin:0 0 10px}h1{font-size:1.7rem}h2{font-size:1.2rem;color:#c8102e}h3{font-size:1.1rem;margin-top:20px;color:#0b7a3b}
+#top{position:sticky;top:env(safe-area-inset-top,0px);background:#111;z-index:5}#pull{width:100%;border:0;background:#0b7a3b;color:#fff;font:700 15px/1.2 'Atkinson Hyperlegible',system-ui,sans-serif;padding:11px;touch-action:none}
+nav{display:flex;gap:4px;overflow-x:auto;padding:8px 12px;max-width:760px;margin:0 auto}nav button{flex:none;border:2px solid #fff;background:none;color:#fff;border-radius:99px;padding:6px 13px;font:700 15px/1.2 'Atkinson Hyperlegible',system-ui,sans-serif}nav button.on{background:#fff;color:#111}
+main{max-width:760px;margin:0 auto;padding:18px 14px 60px}section{display:none}section.on{display:block}
+.card{border:2px solid #111;border-radius:12px;padding:16px;margin:0 0 16px;min-width:0}.rule{border:3px solid #0b7a3b;border-radius:10px;padding:12px 14px;margin:12px 0}.warn{border-color:#c8102e}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #111;padding:6px 8px;text-align:left;vertical-align:top}th{background:#111;color:#fff}.wl{table-layout:fixed}.scroll{overflow-x:auto}li{margin:0 0 14px}s{color:#c8102e}
+textarea,input[type=text]{width:100%;border:2px solid #777;border-radius:8px;padding:8px;font:inherit;margin-top:4px;background:#fff;color:#111}textarea{min-height:260px}
+input.gap{display:inline-block;width:12em;max-width:75%;padding:2px 8px;margin:2px 4px;text-align:center}
+.btn{border:0;background:#111;color:#fff;border-radius:8px;padding:10px 18px;font:700 16px/1.2 'Atkinson Hyperlegible',system-ui,sans-serif}
+.opt,.chip{border:2px solid #111;background:#fff;color:#111;border-radius:7px;padding:5px 12px;margin:2px;font:inherit;cursor:pointer}.opt.sel,.chip.sel{background:#111;color:#fff}
+.grp{display:block;margin-top:4px}
+#bank{border:3px solid #0b7a3b;border-radius:10px;padding:8px;margin:0 0 14px;position:sticky;top:96px;background:#fff;z-index:2}.chip.used{display:none}
+.drop{display:inline-block;min-width:6.5em;min-height:34px;border:2px dashed #111;border-radius:7px;background:#fff;color:#111;font:inherit;padding:2px 10px;margin:2px;vertical-align:middle}.drop.full{border-style:solid;font-weight:700}
+.ok{background:#0b7a3b!important;border-color:#0b7a3b!important;color:#fff!important}.no{background:#c8102e!important;border-color:#c8102e!important;color:#fff!important}.score{font-weight:700;margin-left:10px}
+.note{font-size:.95rem;color:#444}
+#curtain{position:fixed;inset:0 0 auto 0;max-height:85vh;overflow:auto;background:#fff;border-bottom:6px solid #0b7a3b;padding:16px;padding-top:calc(16px + env(safe-area-inset-top,0px));z-index:30;transform:translateY(-110%);visibility:hidden;transition:transform .25s,visibility .25s}#curtain.open{transform:none;visibility:visible}#curtain>div{max-width:760px;margin:0 auto}
+#curtain h2{color:#0b7a3b}#curtain .warn{border-color:#0b7a3b}#curtain s{color:#555}#curtain th{background:#0b7a3b}#curtain .card{border-color:#0b7a3b;margin-top:14px}#close{background:#0b7a3b;position:sticky;top:0}
+@media (prefers-reduced-motion:reduce){#curtain{transition:none}}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #0b7a3b;outline-offset:2px}
+.video{position:relative;padding-top:56.25%;border:2px solid #111;border-radius:12px;overflow:hidden;margin:0 0 12px}.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}#wr{min-height:160px}</style></head><body>
+<div id="curtain"><div><button class="btn" id="close">Close ▲</button><div id="peek"></div></div></div>
+<div id="top"><button id="pull">▼ Pull down: rules and words</button><nav id="nav"></nav></div><main>
+
+<section data-tab="Welcome"><h1>New Year, new plans</h1>
+<div class="card"><h2>In this lesson</h2><ul><li><b>Vocabulary:</b> goals and New Year’s resolutions</li><li><b>Video and reading:</b> plans for the new year</li><li><b>Grammar:</b> <b>be going to</b> and 4 ways to talk about the future</li><li><b>Speaking:</b> your 2026 and your 2027</li></ul></div>
+<div class="rule warn"><b>Open this page in Safari or Chrome</b>, not in the Telegram browser.</div>
+<div class="rule"><b>Your answers are saved</b> in this browser. You can change tabs and come back.</div>
+<div class="rule"><b>Tap the green bar at the top</b> to see the rules and words again.</div>
+<div class="rule warn"><b>At the end, tap “Copy my answers”</b> and <b>send them to your teacher</b>.</div></section>
+<section data-tab="Warm-up"><div class="card"><h2>Warm-up Ex 1. Talk with your teacher.</h2><ol><li>What was the best day of your 2026?</li><li>What have you learned this year?</li><li>Did you make any promises to yourself last January? Did you keep them?</li><li>Do people in your family make plans for the new year?</li></ol></div></section>
+<section data-tab="Vocabulary"><div class="card" id="words"><h2>New Year. Wordlist</h2><div class="scroll"><table class="wl"><tr><td><b>New Year’s resolution</b></td><td>новогоднее обещание себе</td></tr><tr><td><b>make / keep a resolution</b></td><td>дать / сдержать обещание себе</td></tr><tr><td><b>goal</b></td><td>цель</td></tr><tr><td><b>achieve</b></td><td>достигать</td></tr><tr><td><b>motivated</b></td><td>мотивированный</td></tr><tr><td><b>take up</b></td><td>начать заниматься чем-то новым</td></tr><tr><td><b>half marathon</b></td><td>полумарафон</td></tr><tr><td><b>honeymoon</b></td><td>медовый месяц</td></tr><tr><td><b>jealous of</b></td><td>завидующий</td></tr><tr><td><b>appreciate</b></td><td>ценить</td></tr><tr><td><b>wish your life away</b></td><td>торопить жизнь, не ценить настоящее</td></tr></table></div></div>
+<div class="card"><h2>Vocabulary Ex 1. Explain these words in English.</h2><p><b>resolution · honeymoon · jealous · motivated · take up</b></p></div>
+<div class="card" data-name="Vocabulary Ex 2" data-id="v2"><h2>Vocabulary Ex 2. Complete the sentences.</h2><p>Drag a word to the gap, or tap the word and then tap the gap. Tap a full gap to take the word back.</p><div id="bank"></div><ol id="v2"></ol><button class="btn" data-check="v2">Check</button><span class="score" id="s-v2"></span></div></section>
+<section data-tab="Video"><div class="card"><h2>Video. Plans for the new year</h2><div class="video"><iframe src="https://www.youtube.com/embed/u5AHBqh2Ujs" title="Real Easy English" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p>The video does not play? <a href="https://www.youtube.com/watch?v=u5AHBqh2Ujs" target="_blank" rel="noopener">Open it on YouTube</a>.</p><p class="note">Georgie and Neil from BBC Learning English talk about the start of <b>2026</b>.</p></div>
+<div class="card" data-name="Video Ex 1" data-id="c1"><h2>Video Ex 1. Choose the right answer.</h2><p>Watch and choose.</p><ol id="c1"></ol><button class="btn" data-check="c1">Check</button><span class="score" id="s-c1"></span></div>
+<div class="card"><h2>Video Ex 2. Talk with your teacher.</h2><ol><li>Whose plans do you like more, Georgie’s or Neil’s? Why?</li><li>Is it better to make one resolution or ten?</li><li>Which months do you never enjoy? What can you do about it?</li></ol></div></section>
+<section data-tab="Reading"><div class="card" id="text"><h2>Reading. One kitchen, three plans</h2>
+<p>It is December 31. Mia, Leo and Nora are eating tangerines in a small kitchen and talking about next year.</p>
+<p>Mia has a big plan. “I’m going to run a half marathon in May,” she says. “I’ve bought new sneakers, and I’m meeting my trainer on Monday.” Leo laughs. Last January he bought sneakers too. They are still in the box.</p>
+<p>“I’m not going to make ten resolutions again,” Leo says. “I have only one goal. I’m going to take up cooking.” “Really?” asks Nora. “Then I’ll buy you a cookbook!”</p>
+<p>Nora doesn’t have a plan. She worked so much this year that she forgot to rest. Mia looks at her phone. “There’s a cheap flight to Istanbul. It leaves at six in the morning on January 2.” Nora puts down her tangerine. “OK,” she says. “I’ll pack my bag!”</p></div>
+<div class="card" data-name="Reading Ex 1" data-id="c2"><h2>Reading Ex 1. Answer the questions.</h2><p>Choose the right answer.</p><ol id="c2"></ol><button class="btn" data-check="c2">Check</button><span class="score" id="s-c2"></span></div></section>
+<section data-tab="Grammar"><div class="card" id="rules"><h2>The future. Grammar</h2>
+<h3>4 ways to talk about the future</h3><div class="scroll"><table><tr><th>Form</th><th>When</th><th>Example</th></tr>
+<tr><td><b>be going to</b></td><td>план, намерение; видим, что сейчас произойдёт</td><td>I’m <b>going to learn</b> Spanish.</td></tr>
+<tr><td><b>will</b></td><td>решил прямо сейчас; обещание; мнение о будущем</td><td>I’m cold. I’<b>ll make</b> some tea.</td></tr>
+<tr><td><b>Present Continuous</b></td><td>уже договорились: есть время, место, билеты</td><td>I’<b>m flying</b> to Rome on Friday. I have my ticket.</td></tr>
+<tr><td><b>Present Simple</b></td><td>расписание</td><td>The bus <b>leaves</b> at 9:15.</td></tr></table></div>
+<h3>Be going to</h3><div class="rule"><b>am / is / are + going to + 1-я форма глагола</b></div>
+<div class="scroll"><table><tr><th></th><th>I</th><th>he / she / it</th><th>you / we / they</th></tr>
+<tr><td><b>+</b></td><td>I <b>am</b> going to rest.</td><td>She <b>is</b> going to rest.</td><td>We <b>are</b> going to rest.</td></tr>
+<tr><td><b>−</b></td><td>I’<b>m not</b> going to rest.</td><td>She <b>isn’t</b> going to rest.</td><td>We <b>aren’t</b> going to rest.</td></tr>
+<tr><td><b>?</b></td><td><b>Am</b> I going to rest?</td><td><b>Is</b> she going to rest?</td><td><b>Are</b> you going to rest?</td></tr>
+<tr><td><b>Short answer</b></td><td>Yes, I <b>am</b>. No, I’<b>m not</b>.</td><td>Yes, she <b>is</b>. No, she <b>isn’t</b>.</td><td>Yes, we <b>are</b>. No, we <b>aren’t</b>.</td></tr></table></div>
+<div class="rule warn"><b>Нужны все части:</b> be + going to + глагол.<br>She <b>is</b> going to call. <s>She going to call.</s><br><b>Are</b> you going to call? <s>Do you going to call?</s><br>I’m going to <b>call</b>. <s>I’m going to calling.</s></div></div>
+<div class="card" data-name="Grammar Ex 1" data-id="g1"><h2>Grammar Ex 1. Be going to.</h2><p>Use <b>be going to</b> and the words in brackets.</p><ol id="g1"></ol><button class="btn" data-check="g1">Check</button><span class="score" id="s-g1"></span></div>
+<div class="card" data-name="Grammar Ex 2" data-id="g2"><h2>Grammar Ex 2. Find the mistake.</h2><p>Every sentence has <b>one mistake</b>. Write the <b>whole sentence</b> correctly with <b>be going to</b>.</p><ol id="g2"></ol><button class="btn" data-check="g2">Check</button><span class="score" id="s-g2"></span></div>
+<div class="card" data-name="Grammar Ex 3" data-id="c3"><h2>Grammar Ex 3. Which future is it?</h2><p>Why do we use this form? Choose the reason.</p><ol id="c3"></ol><button class="btn" data-check="c3">Check</button><span class="score" id="s-c3"></span></div></section>
+<section data-tab="Speaking"><div class="card"><h2>Speaking Ex 1. Your 2026</h2><p>Tell your teacher <b>three things you have done</b> this year. Your teacher asks: When? Where? How was it?</p><div class="rule">This year I <b>have</b> … · I <b>did</b> it in …</div></div>
+<div class="card"><h2>Speaking Ex 2. Your 2027</h2><p>Talk about <b>three things you are going to do</b> and <b>two things you aren’t going to do</b>. Say why.</p><p><b>work · health · travel · family · money · English</b></p></div>
+<div class="card"><h2>Speaking Ex 3. Interview your teacher.</h2><p>Ask your teacher <b>five questions</b> about 2027.</p><div class="rule"><b>Are</b> you going to …? · What <b>are</b> you going to …?</div></div>
+<div class="card"><h2>Speaking Ex 4. What will you say?</h2><p>Decide now. Use <b>I’ll …</b></p><ol><li>Your friend has a lot of heavy bags.</li><li>It’s 11 p.m. on December 31 and you have no food at home.</li><li>Your phone is at 2%.</li><li>Your neighbor’s party is very loud, but they invite you.</li></ol></div></section>
+<section data-tab="Cool-down"><div class="card" data-name="Cool-down Ex 1" data-id="wr"><h2>Cool-down Ex 1. One resolution</h2><p>Write your New Year’s resolution. Write <b>3 sentences or more</b>. What are you going to do? Why? How are you going to keep it?</p><textarea id="wr" aria-label="Your resolution"></textarea><p class="note"><b id="cnt"></b> Check <b>am / is / are</b> before every <b>going to</b>.</p></div>
+<div class="rule"><b>Happy New Year!</b> See you in 2027.</div></section>
+<section data-tab="Send">
+<div class="card"><h2>Send your answers</h2><p><b>This step is required.</b> Tap the button, paste your answers into the chat with your teacher and send them.</p>
+<button class="btn" id="copy">Copy my answers</button><span class="score" id="copied"></span><textarea id="out" hidden readonly rows="14"></textarea></div></section></main>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const KEY='lesson-new-year-plans-2026-12-29';let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+S.ord=S.ord||{};S.first=S.first||{};S.v2=S.v2||{};
+const order=(k,w)=>{S.ord[k]=S.ord[k]||mix(w);save();return S.ord[k]};
+const addLi=(id,html)=>{const li=document.createElement('li');li.innerHTML=html;$('#'+id).appendChild(li);return li};
+const norm=s=>(s||'').toLowerCase().replace(/[‘’ʼ`´]/g,"'").replace(/[,.?!"“”…;:]/g,' ').replace(/\s+/g,' ').trim();
+const attrs='type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"';
+
+const C={c1:[["One of them is going to start the year with a big ____.",["party","trip"],"trip"],
+["The family is going to ____.",["South Africa","South America"],"South Africa"],
+["Who lived there in the past?",["Mom","Dad"],"Mom"],
+["Last year Georgie made too ____ resolutions.",["few","many"],"many"],
+["Georgie thinks she is going to book a ____.",["half marathon","Spanish trip"],"half marathon"],
+["Neil usually doesn’t like ____.",["November and December","January and February"],"January and February"],
+["Neil doesn’t want to ____.",["take up something new","get better at Spanish"],"take up something new"],
+["Neil plays the ____.",["piano","guitar"],"guitar"]],
+c2:[["What is Mia doing on Monday?",["She is running a half marathon.","She is meeting her trainer."],"She is meeting her trainer."],
+["What did Leo do last January?",["He bought sneakers.","He ran every day."],"He bought sneakers."],
+["Why does Nora need a vacation?",["She doesn’t like her friends.","She worked too much."],"She worked too much."]],
+c3:[["I’m hungry. I think I’ll order a pizza.","decision now"],["The concert starts at 8:00 on Saturday.","timetable"],["I’m having dinner with my boss on Friday at 7:00. We have a table.","arrangement"],["I’m going to learn to drive this year.","plan"],["It’s cold in here. I’ll close the window.","decision now"],["We’re meeting at the café at noon tomorrow. Everybody knows.","arrangement"],["She’s going to quit her job in the spring.","plan"],["My flight lands at 10:40 tomorrow.","timetable"]].map(r=>[r[0],["plan","arrangement","timetable","decision now"],r[1]])};
+for(const id in C)C[id].forEach((r,i)=>addLi(id,'<b>'+r[0]+'</b><span class="grp" data-k="'+id+':'+i+'">'+r[1].map(x=>'<button class="opt">'+x+'</button>').join('')+'</span>'));
+
+const V2=[["They went to Italy on their "," after the wedding.","honeymoon"],["I want to "," painting. I have never tried it before.","take up"],["It’s easy to make a promise, but it’s hard to "," it.","keep"],["He is "," of my new car. He wants one too.","jealous"],["The team has one ",": to win the game.","goal"],["A "," is 21 kilometers long.","half marathon"],["I want to go running now! Your story made me feel ",".","motivated"],["My New Year’s "," is to drink less coffee.","resolution"],["She worked hard for years to "," her dream.","achieve"],["We often don’t "," our health until we get sick.","appreciate"]];
+V2.forEach((r,i)=>addLi('v2',r[0]+'<button class="drop" data-i="'+i+'" aria-label="gap"></button>'+r[1]));
+let pick=null;
+order('bank',V2.map(r=>r[2])).forEach(w=>{const b=document.createElement('button');b.className='chip';b.textContent=w;b.draggable=true;
+ b.onclick=()=>{pick=pick===w?null:w;draw()};b.ondragstart=e=>e.dataTransfer.setData('text/plain',w);$('#bank').appendChild(b)});
+const put=(i,w)=>{if(!V2.some(r=>r[2]===w))return;for(const k in S.v2)if(S.v2[k]===w)delete S.v2[k];S.v2[i]=w;pick=null;save();draw();$$('.drop')[i].classList.remove('ok','no')};
+function draw(){const used=Object.values(S.v2);$$('.chip').forEach(c=>{c.classList.toggle('used',used.includes(c.textContent));c.classList.toggle('sel',c.textContent===pick)});
+ $$('.drop').forEach((d,i)=>{const w=S.v2[i]||'';if(d.textContent!==w)d.classList.remove('ok','no');d.textContent=w;d.classList.toggle('full',!!w)})}
+$$('.drop').forEach((d,i)=>{d.onclick=()=>{if(pick)put(i,pick);else if(S.v2[i]){delete S.v2[i];save();draw()}};d.ondragover=e=>e.preventDefault();d.ondrop=e=>{e.preventDefault();put(i,e.dataTransfer.getData('text/plain'))}});draw();
+
+const G1=[["I "," (take up) yoga in January.",["am going to take up","'m going to take up"]],
+["My sister "," (not / work) tomorrow. She is on vacation.",["isn't going to work","is not going to work","'s not going to work"]],
+[""," (you / cook) something special on December 31?",["are you going to cook"]],
+["We "," (not / make) a big salad this year. Nobody eats it.",["aren't going to make","are not going to make","'re not going to make"]],
+["What "," (she / wear) to the party?",["is she going to wear"]],
+["Look at those clouds! It "," (snow).",["is going to snow","'s going to snow"]],
+["My parents "," (visit) us next weekend.",["are going to visit"]],
+[""," (your boss / give) you a day off?",["is your boss going to give"]]];
+G1.forEach((r,i)=>addLi('g1',r[0]+'<input class="gap" '+attrs+' data-s="g1:'+i+'">'+r[1]));
+const G2=[["She going to buy a new phone.",["she is going to buy a new phone","she's going to buy a new phone"]],
+["Are you going to working tomorrow?",["are you going to work tomorrow"]],
+["I don’t going to call him.",["i'm not going to call him","i am not going to call him"]],
+["Do they going to move to Astana?",["are they going to move to astana"]],
+["He is going to plays the guitar tonight.",["he is going to play the guitar tonight","he's going to play the guitar tonight"]],
+["What you are going to do on Friday?",["what are you going to do on friday"]]];
+G2.forEach((r,i)=>addLi('g2',r[0]+'<input '+attrs+' data-s="g2:'+i+'">'));
+const KEYS={g1:G1,g2:G2};
+
+$$('.grp').forEach(g=>$$('.opt',g).forEach(b=>{const k=g.dataset.k;if(S[k]===b.textContent)b.classList.add('sel');b.onclick=()=>{$$('.opt',g).forEach(x=>x.classList.remove('sel','ok','no'));b.classList.add('sel');S[k]=b.textContent;save()}}));
+$$('input[data-s]').forEach(t=>{const k=t.dataset.s;t.value=S[k]||'';t.oninput=()=>{t.classList.remove('ok','no');S[k]=t.value;save()}});
+const wr=$('#wr'),count=()=>{const n=wr.value.split(/[.!?…]+|\n+/).filter(x=>/[a-zа-я]/i.test(x)).length;$('#cnt').textContent='Sentences: '+n+' / 3.'};
+wr.value=S.wr||'';wr.oninput=()=>{S.wr=wr.value;save();count()};count();
+
+function evalEx(id){
+ if(KEYS[id])return $$('#'+id+' input').map((el,i)=>({el,ans:el.value.trim(),ok:KEYS[id][i][KEYS[id][i].length-1].map(norm).includes(norm(el.value))}));
+ if(id==='v2')return $$('#v2 .drop').map((el,i)=>({el:S.v2[i]?el:null,ans:S.v2[i]||'',ok:S.v2[i]===V2[i][2]}));
+ return $$('#'+id+' .grp').map((g,i)=>{const s=$('.sel',g);return{el:s,ans:s?s.textContent:'',ok:!!s&&s.textContent===C[id][i][2]}})}
+const showScore=(id,n,t)=>{$('#s-'+id).textContent=n+' / '+t};
+$$('[data-check]').forEach(btn=>btn.onclick=()=>{const id=btn.dataset.check,r=evalEx(id);
+ if(!r.some(x=>x.ans)){$('#s-'+id).textContent='Write your answers first.';return}
+ let n=0;r.forEach(x=>{if(x.ok)n++;if(x.el){x.el.classList.remove('ok','no');x.el.classList.add(x.ok?'ok':'no')}});
+ if(!S.first[id]){S.first[id]={n,t:r.length,a:r.map(x=>({a:x.ans,ok:x.ok}))};save()}
+ showScore(id,n,r.length)});
+
+const secs=$$('section');function show(i){secs.forEach((s,j)=>s.classList.toggle('on',i===j));$$('#nav button').forEach((b,j)=>b.classList.toggle('on',i===j));S.tab=i;save();scrollTo(0,0)}
+secs.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.dataset.tab;b.onclick=()=>show(i);$('#nav').appendChild(b)});
+['rules','words','text'].forEach(id=>{const c=$('#'+id).cloneNode(true);c.removeAttribute('id');$('#peek').appendChild(c)});
+const cur=$('#curtain');let y=null;$('#pull').onclick=()=>cur.classList.add('open');$('#close').onclick=()=>cur.classList.remove('open');
+$('#pull').ontouchstart=e=>y=e.touches[0].clientY;$('#pull').ontouchmove=e=>{if(y!==null&&e.touches[0].clientY-y>25)cur.classList.add('open')};
+$('#copy').onclick=()=>{let o='Lesson: New Year, new plans\nFirst try first. An arrow shows the final answer.\n';
+ $$('.card[data-name]').forEach(c=>{const id=c.dataset.id;o+='\n'+c.dataset.name+'\n';
+  if(id==='wr'){o+=(wr.value.trim()||'____')+'\n';return}
+  const cu=evalEx(id),f=S.first[id];
+  if(!f){o+='Not checked. Answers:\n';cu.forEach((x,i)=>o+=(i+1)+'. '+(x.ans||'____')+(x.tail||'')+'\n');return}
+  o+='First try: '+f.n+' / '+f.t+'\n';
+  f.a.forEach((x,i)=>{const a=x.a||'____',fin=cu[i].ans||'____';o+=(i+1)+'. '+a+(cu[i].tail||'')+(x.ok?' ✓':' ✗')+(fin!==a?' → '+fin:'')+'\n'})});
+ const out=$('#out'),fail=()=>{out.hidden=false;out.value=o;out.select();$('#copied').textContent='Select the text below and copy it.'};
+ if(navigator.clipboard)navigator.clipboard.writeText(o).then(()=>$('#copied').textContent='Copied! Now send it to your teacher.',fail);else fail()};
+show(S.tab||0);
+</script></body></html>
